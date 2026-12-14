@@ -23,7 +23,7 @@ export type GameEvent =
   | { t: 'turn'; side: Side; round: number }
   | { t: 'noMana'; side: Side }
   | { t: 'discard'; side: Side; card: string }
-  | { t: 'cast'; side: Side; hero: string; card: string; target: string | null; fizzle?: 1 }
+  | { t: 'cast'; side: Side; hero: string; card: string; target: string | null; fizzle?: 1; crit?: 1 }
   | { t: 'prepare'; side: Side; hero: string; uid: number }
   | { t: 'trigger'; side: Side; card: string; on: string }
   | { t: 'hit'; id: string; v: number; abs: number; adv: number; poison?: 1; bleed?: 1 }
@@ -34,6 +34,8 @@ export type GameEvent =
   | { t: 'miss'; id: string }
   | { t: 'exhaust'; side: Side }
   | { t: 'ghost'; id: string }
+  /** el Fantasma pierde vidas: left = las que le quedan */
+  | { t: 'soul'; id: string; v: number; left: number }
   | { t: 'revive'; id: string; hp: number }
   | { t: 'out'; id: string }
   | ({ t: 'end' } & GameOver);
@@ -82,6 +84,8 @@ export function newGame(pTeam: ClassId[], eTeam: ClassId[], seed: number, opts: 
 export const other = (s: Side): Side => (s === 'p' ? 'e' : 'p');
 export const hero = (S: State, id: string): Hero => S.sides[id[0] as Side].heroes.find((h) => h.id === id)!;
 export const alive = (S: State, side: Side) => S.sides[side].heroes.filter((h) => h.state === 'alive');
+/** a quién le pueden pegar: con lastStand, también a los Fantasmas */
+const hittable = (S: State, side: Side) => S.sides[side].heroes.filter((h) => h.state === 'alive' || (S.rules.lastStand && h.state === 'ghost'));
 
 function draw(S: State, side: Side, n: number, ev: GameEvent[]) {
   const P = S.sides[side];
@@ -110,7 +114,7 @@ export function startTurn(S: State, side: Side): GameEvent[] {
     for (const h of alive(S, side)) {
       const v = Math.min(v0, h.hp); h.hp -= v;
       ev.push({ t: 'hit', id: h.id, v, abs: 0, adv: 0, bleed: 1 });
-      if (h.hp <= 0) fall(S, h, ev);
+      if (h.hp <= 0) fall(S, h, ev, 0, true);
     }
     check(S, ev);
     if (S.over) return ev;
@@ -125,7 +129,7 @@ export function effCost(S: State, c: CardInst, h: Hero): number {
   return k;
 }
 function enemyTargets(S: State, side: Side): Hero[] {
-  const foes = alive(S, other(side));
+  const foes = hittable(S, other(side));
   const t = foes.filter((h) => h.st.taunt); if (t.length) return t;
   const vis = foes.filter((h) => !h.st.invis); return vis.length ? vis : foes;
 }
@@ -146,7 +150,7 @@ export function whyNot(S: State, side: Side, c: CardInst): string | null {
   if (S.over) return 'La partida terminó';
   if (S.turn !== side) return 'No es tu turno';
   if (h.state === 'out') return 'El héroe cayó';
-  if (h.state === 'ghost' && card.cost > 0) return 'Un Fantasma solo juega cartas de costo 0';
+  if (h.state === 'ghost' && card.cost > 0 && !S.rules.lastStand) return 'Un Fantasma solo juega cartas de costo 0';
   if (effCost(S, c, h) > P.mana) return 'Falta maná';
   if (card.melee && h.st.root) return 'Inmovilizado: no puede usar cuerpo a cuerpo';
   if (card.id === 'resucitar' && P.reviveUsed) return 'Resucitar ya se usó en esta partida';
@@ -176,15 +180,29 @@ function takePrepared(S: State, side: Side, on: CardDef['prep']): CardInst | nul
   if (i < 0) return null;
   const [c] = P.prepared.splice(i, 1); P.discard.push(c); return c;
 }
-/** El héroe llegó a 0: Último aliento lo deja en 1; si no, queda Fantasma. */
-function fall(S: State, h: Hero, ev: GameEvent[]) {
+/** El héroe llegó a 0: Último aliento lo deja en 1; si no, queda Fantasma (o sale, con lastStand, si fue veneno/sangrado o el golpe sobró mucho). */
+function fall(S: State, h: Hero, ev: GameEvent[], excess = 0, dot = false) {
   const saved = takePrepared(S, h.side, 'allyDying');
   if (saved) { h.hp = 1; ev.push({ t: 'trigger', side: h.side, card: saved.card, on: h.id }); return; }
-  h.hp = 0; h.shield = 0; h.st = {}; h.state = 'ghost'; h.ghost = S.rules.ghostTurns;
+  h.hp = 0; h.shield = 0; h.st = {};
+  if (S.rules.lastStand && (dot || excess > h.max * S.rules.lastStandCut)) return goOut(S, h, ev);
+  h.state = 'ghost'; h.ghost = S.rules.lastStand ? CLASSES[h.cls].souls : S.rules.ghostTurns;
   ev.push({ t: 'ghost', id: h.id });
 }
+function goOut(S: State, h: Hero, ev: GameEvent[]) {
+  const P = S.sides[h.side], keep = (c: CardInst) => c.owner !== h.id;
+  h.state = 'out'; h.ghost = 0; ev.push({ t: 'out', id: h.id });
+  P.hand = P.hand.filter(keep); P.deck = P.deck.filter(keep); P.discard = P.discard.filter(keep); P.prepared = P.prepared.filter(keep);
+}
+/** El Fantasma pierde vidas; en 0 sale. */
+function loseSouls(S: State, h: Hero, v: number, ev: GameEvent[]) {
+  if (h.state !== 'ghost') return;
+  h.ghost = Math.max(0, h.ghost - v); ev.push({ t: 'soul', id: h.id, v, left: h.ghost });
+  if (!h.ghost) goOut(S, h, ev);
+}
 /** Orden del cálculo: escuela, raza, Furia, bono de la carta, Vulnerable/Bendecido, redondeo, escudo. */
-function damage(S: State, src: Hero, tgt: Hero, card: CardDef, base: number, opts: { pierce?: number; bonus?: number }, ev: GameEvent[]) {
+function damage(S: State, src: Hero, tgt: Hero, card: CardDef, base: number, opts: { pierce?: number; bonus?: number; crit?: boolean }, ev: GameEvent[]) {
+  if (tgt.state === 'ghost' && S.rules.lastStand) { loseSouls(S, tgt, 2, ev); return 0; }
   if (tgt.state !== 'alive') return 0;
   let m = 1, adv = 0; const a = card.school, d = CLASSES[tgt.cls].school;
   if (SCHOOLS[a].beats === d) { m *= 1.15; adv = 1; } else if (SCHOOLS[d].beats === a) { m *= .85; adv = -1; }
@@ -192,14 +210,17 @@ function damage(S: State, src: Hero, tgt: Hero, card: CardDef, base: number, opt
   if (src.race === 'orco' && a === 'acero') m *= 1.1;
   if (src.st.rally) m *= 1 + src.st.rally;
   if (opts.bonus) m *= 1 + opts.bonus;
+  if (S.rules.crits) m *= CLASSES[src.cls].force;
+  if (opts.crit) m *= S.rules.critMult;
   if (tgt.st.vuln) { m *= 1.2; delete tgt.st.vuln; }
   if (tgt.st.bless) { m *= .8; delete tgt.st.bless; }
   let dmg = Math.round(base * m);
   const usable = Math.floor(tgt.shield * (1 - (opts.pierce || 0)));
   const abs = Math.min(usable, dmg); tgt.shield -= abs; dmg -= abs;
+  const excess = dmg - tgt.hp;
   dmg = Math.min(dmg, tgt.hp); tgt.hp -= dmg;
   ev.push({ t: 'hit', id: tgt.id, v: dmg, abs, adv });
-  if (tgt.hp <= 0) fall(S, tgt, ev);
+  if (tgt.hp <= 0) fall(S, tgt, ev, excess);
   return dmg;
 }
 
@@ -218,11 +239,13 @@ export function playCard(S: State, side: Side, uid: number, targetId?: string | 
   if (cost < card.cost) h.gnomeUsed = true;
   P.mana -= cost; P.hand = P.hand.filter((x) => x !== c); P.discard.push(c);
   h.acted = true;
+  // cada carta que juega un Fantasma le cuesta una vida; si era la última, la carta igual se resuelve
+  if (S.rules.lastStand && h.state === 'ghost') loseSouls(S, h, 1, ev);
   // veneno al actuar
   if (h.st.poison && h.state === 'alive') {
     const v = Math.min(h.hp, h.st.poison * S.rules.poisonPerStack); h.hp -= v;
     ev.push({ t: 'hit', id: h.id, v, abs: 0, adv: 0, poison: 1 });
-    if (h.hp <= 0) { fall(S, h, ev); if (h.state !== 'alive') { ev.unshift({ t: 'cast', side, hero: h.id, card: card.id, target: null, fizzle: 1 }); check(S, ev); return ev; } }
+    if (h.hp <= 0) { fall(S, h, ev, 0, true); if (h.state !== 'alive') { ev.unshift({ t: 'cast', side, hero: h.id, card: card.id, target: null, fizzle: 1 }); check(S, ev); return ev; } }
   }
   if (h.st.para) {
     delete h.st.para;
@@ -255,9 +278,13 @@ export function playCard(S: State, side: Side, uid: number, targetId?: string | 
     ev.push({ t: 'prepare', side, hero: h.id, uid: c.uid });
     return ev;
   }
-  ev.push({ t: 'cast', side, hero: h.id, card: card.id, target: tg && tg.id });
+  // un solo tiro por carta; solo con crits, para no tocar el azar de las reglas viejas
+  const crit = S.rules.crits && !!(card.dmg || card.heal) && random(S) < CLASSES[h.cls].crit;
+  ev.push({ t: 'cast', side, hero: h.id, card: card.id, target: tg && tg.id, ...(crit ? { crit: 1 as const } : {}) });
   const fx = card.fx;
-  const foes = card.target === 'enemies' ? alive(S, foe) : (card.target === 'enemy' ? [tg!] : []);
+  const foes = card.target === 'enemies' ? hittable(S, foe) : (card.target === 'enemy' ? [tg!] : []);
+  // a un Fantasma cualquier ataque solo le saca 2 vidas
+  if (S.rules.lastStand && !card.dmg) for (const f of foes) if (f.state === 'ghost') loseSouls(S, f, 2, ev);
   if (card.dmg) {
     if (h.st.invis) { delete h.st.invis; ev.push({ t: 'status', id: h.id, k: 'invis' }); }
     for (const f of foes) {
@@ -265,7 +292,7 @@ export function playCard(S: State, side: Side, uid: number, targetId?: string | 
       if (fx.bonusActed && f.acted) bonus = fx.bonusActed;
       if (fx.bonusCC && (f.st.para || f.st.root)) bonus = fx.bonusCC;
       const hadShield = f.shield > 0;
-      damage(S, h, f, card, card.dmg, { pierce: fx.pierce, bonus }, ev);
+      damage(S, h, f, card, card.dmg, { pierce: fx.pierce, bonus, crit }, ev);
       if (f.state !== 'alive') continue;
       if (fx.paraIfNoShield && !hadShield) setSt(f, 'para', 1, ev);
       if (fx.poison) { f.st.poison = (f.st.poison || 0) + fx.poison; ev.push({ t: 'status', id: f.id, k: 'poison' }); }
@@ -275,12 +302,12 @@ export function playCard(S: State, side: Side, uid: number, targetId?: string | 
     }
     if (h.st.rally) { delete h.st.rally; ev.push({ t: 'status', id: h.id, k: 'rally' }); }
   }
-  if (fx.paralyze && tg) {
+  if (fx.paralyze && tg && tg.state === 'alive') {
     if (fx.failIfFaster && tg.spd > h.spd) ev.push({ t: 'miss', id: tg.id });
     else setSt(tg, 'para', 1, ev);
   }
   if (card.shield) gainShield(h, card.shield, ev);
-  if (card.heal && tg) { let v = card.heal; if (fx.lowBonus && tg.hp < tg.max / 2) v += fx.lowBonus; heal(tg, v, ev); }
+  if (card.heal && tg) { let v = card.heal; if (fx.lowBonus && tg.hp < tg.max / 2) v += fx.lowBonus; heal(tg, crit ? Math.round(v * S.rules.critMult) : v, ev); }
   if (fx.cleansePoison && tg) { const n = tg.st.poison || 0; delete tg.st.poison; ev.push({ t: 'status', id: tg.id, k: 'poison' }); if (n) heal(tg, n * fx.cleansePoison, ev); }
   if (fx.cleanseCC && tg) { delete tg.st.para; delete tg.st.root; ev.push({ t: 'status', id: tg.id, k: 'para' }); }
   if (fx.bless && tg) setSt(tg, 'bless', 1, ev);
@@ -299,7 +326,7 @@ export function playCard(S: State, side: Side, uid: number, targetId?: string | 
 
 function check(S: State, ev: GameEvent[]) {
   if (S.over) return;
-  for (const s of ['p', 'e'] as const) if (!alive(S, s).length) { S.over = { winner: other(s), reason: 'wipe' }; ev.push({ t: 'end', ...S.over }); return; }
+  for (const s of ['p', 'e'] as const) if (!hittable(S, s).length) { S.over = { winner: other(s), reason: 'wipe' }; ev.push({ t: 'end', ...S.over }); return; }
 }
 
 export function endTurn(S: State, side: Side): GameEvent[] {
@@ -313,12 +340,8 @@ export function endTurn(S: State, side: Side): GameEvent[] {
       if (h.st.para) { delete h.st.para; ev.push({ t: 'status', id: h.id, k: 'para' }); }
       if (h.st.wound) { delete h.st.wound; ev.push({ t: 'status', id: h.id, k: 'wound' }); }
     } else if (h.state === 'ghost') {
-      h.ghost--;
-      if (h.ghost <= 0) {
-        h.state = 'out'; ev.push({ t: 'out', id: h.id });
-        const keep = (c: CardInst) => c.owner !== h.id;
-        P.hand = P.hand.filter(keep); P.deck = P.deck.filter(keep); P.discard = P.discard.filter(keep); P.prepared = P.prepared.filter(keep);
-      }
+      if (S.rules.lastStand) { if (!h.acted) loseSouls(S, h, 1, ev); }
+      else if (--h.ghost <= 0) goOut(S, h, ev);
     }
   }
   check(S, ev);

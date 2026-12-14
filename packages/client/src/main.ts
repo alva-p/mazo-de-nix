@@ -25,10 +25,11 @@ const log: string[] = [];
 // ---------- texto ----------
 const heroName = (id: string) => { const h = E.hero(S!, id); return E.CLASSES[h.cls].n + (h.side === ME ? '' : ' rival'); };
 const cardName = (id: string) => E.cardOf(S!, id).n;
+const souls = (n: number) => `${n} vida${n === 1 ? '' : 's'}`;
 function fmt(e: E.GameEvent): string | null {
   switch (e.t) {
     case 'turn': return `Ronda ${e.round}: ${e.side === ME ? 'tu turno' : 'turno del rival'}`;
-    case 'cast': return `${heroName(e.hero)} juega ${cardName(e.card)}${e.target && e.target !== e.hero ? ' sobre ' + heroName(e.target) : ''}${e.fizzle ? ' y se pierde' : ''}.`;
+    case 'cast': return `${heroName(e.hero)} juega ${cardName(e.card)}${e.target && e.target !== e.hero ? ' sobre ' + heroName(e.target) : ''}${e.fizzle ? ' y se pierde' : ''}.${e.crit ? ' ¡Crítico!' : ''}`;
     case 'hit': return e.poison ? `${heroName(e.id)} pierde ${e.v} por Veneno.` : e.bleed ? `${heroName(e.id)} sangra ${e.v}.`
       : `${heroName(e.id)} recibe ${e.v}${e.abs ? ` (${e.abs} al escudo)` : ''}${e.adv > 0 ? ', con ventaja de escuela' : e.adv < 0 ? ', con desventaja de escuela' : ''}.`;
     case 'heal': return e.v ? `${heroName(e.id)} se cura ${e.v}.` : null;
@@ -40,7 +41,8 @@ function fmt(e: E.GameEvent): string | null {
     case 'discard': return e.side === ME ? `Mano llena: se descarta ${cardName(e.card)}.` : 'Mano llena: el rival descarta una carta.';
     case 'prepare': return e.side === ME ? `Preparás ${cardName(S!.sides[ME].prepared.find((c) => c.uid === e.uid)?.card ?? '')} boca abajo.` : 'El rival prepara una carta boca abajo.';
     case 'trigger': return `¡${cardName(e.card)}! se activa sobre ${heroName(e.on)}.`;
-    case 'ghost': return `${heroName(e.id)} cae y queda Fantasma.`;
+    case 'ghost': return `${heroName(e.id)} cae y queda Fantasma con ${souls(E.hero(S!, e.id).ghost)}.`;
+    case 'soul': return `${heroName(e.id)} pierde ${souls(e.v)} de Fantasma${e.left ? `; le quedan ${e.left}` : ''}.`;
     case 'revive': return `${heroName(e.id)} vuelve con ${e.hp} de vida.`;
     case 'out': return `${heroName(e.id)} sale de la partida.`;
     case 'end': return e.winner === ME ? '¡Ganaste!' : 'Perdiste.';
@@ -169,7 +171,7 @@ async function animate(ev: E.GameEvent[]) {
       await Promise.all(fxTargets(a.on, cast, ev).map((id) => playFx(a.fx!, id)));
     } else if (!a.melee) await sleep(350);
   }
-  if (ev.some((e) => e.t === 'ghost')) playSound(M.sounds.muerte);
+  if (ev.some((e) => e.t === 'ghost' || e.t === 'out')) playSound(M.sounds.muerte);
   render();
   let k = 0;
   for (const e of ev) {
@@ -180,6 +182,8 @@ async function animate(ev: E.GameEvent[]) {
     else if (e.t === 'miss') float(e.id, '¡Falla!', 'info', d);
     else if (e.t === 'immune') float(e.id, 'Inmune', 'info', d);
     else if (e.t === 'ghost') float(e.id, 'Fantasma', 'info', d);
+    else if (e.t === 'soul') float(e.id, `−${souls(e.v)}`, 'info', d);
+    else if (e.t === 'cast' && e.crit) float(e.target ?? e.hero, '¡Crítico!', 'crit', d);
     else if (e.t === 'cast' && e.fizzle) float(e.hero, 'Se pierde', 'info', d);
     else if (e.t === 'prepare') float(e.hero, 'Preparada', 'info', d);
     else if (e.t === 'trigger') float(e.on, cardName(e.card), 'info', d);
@@ -279,7 +283,7 @@ function heroHTML(h: E.Hero, targets: string[]) {
   return `<button class="hero ${h.state}${isTarget ? ' target' : ''}${h.st.invis ? ' invis' : ''}" data-id="${h.id}" ${isTarget ? '' : 'tabindex="-1"'} aria-label="${name}${h.side === ME ? '' : ' rival'}: ${h.hp} de ${h.max}">
     ${heroSprite(h)}
     <span class="plate"><b>${name}</b><span class="bar"><i style="width:${h.hp / h.max * 100}%"></i></span>
-    <span class="hp">${h.state === 'ghost' ? `Fantasma · ${h.ghost}` : h.state === 'out' ? 'Fuera' : `${h.hp}/${h.max}`}${h.shield ? ` <em>🛡 ${h.shield}</em>` : ''}</span>
+    <span class="hp">${h.state === 'ghost' ? `Fantasma · ${souls(h.ghost)}` : h.state === 'out' ? 'Fuera' : `${h.hp}/${h.max}`}${h.shield ? ` <em>🛡 ${h.shield}</em>` : ''}</span>
     <span class="chips">${chips}</span></span></button>`;
 }
 function cardHTML(c: E.CardInst) {

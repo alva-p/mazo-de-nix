@@ -24,6 +24,8 @@ export function botPlan(S: State, side: Side, rand: () => number): Plan | null {
       } else {
         const foes = card.target === 'enemies' ? alive(S, other(side)) : (card.target === 'enemy' ? [t!] : []);
         for (const f of foes) {
+          // a un Fantasma solo se le sacan 2 vidas: vale mucho si lo saca de la partida
+          if (f.state === 'ghost') { sc += f.ghost <= 2 ? 130 : 45; continue; }
           const eff = Math.max(0, (card.dmg || 0) - f.shield * (1 - (fx.pierce || 0)));
           sc += Math.min(eff, f.hp); if (eff >= f.hp) sc += 140;
           if (fx.poison) sc += fx.poison * 12;

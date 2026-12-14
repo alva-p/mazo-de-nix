@@ -16,7 +16,8 @@ Elegís tres clases, te sentás frente al rival en Nix, Ullathorpe o el muelle d
 - **Tu turno:** jugás las cartas que te alcancen con el maná y terminás el turno.
 - **Escuelas:** Arcana le gana a Acero, Acero a Sombra y Sombra a Arcana: +15 % de daño a favor y −15 % en contra. Fe no le gana ni le pierde a nadie.
 - **Estados:** Paralizado, Inmovilizado (no usa cartas cuerpo a cuerpo), Veneno, Vulnerable, Invisible, Herido, Bendito, Agotado.
-- **Fantasma:** el héroe que llega a 0 queda como fantasma. Se lo puede resucitar una vez por partida.
+- **Fantasma:** el héroe que llega a 0 queda como fantasma con 2 o 3 vidas según la clase. Sigue jugando sus cartas, pero cada carta le cuesta 1 vida, cada ataque que recibe le saca 2 y si pasa el turno sin jugar pierde 1. Si murió por veneno o sangrado, o el golpe lo pasó por mucho, sale directo. Se lo puede resucitar una vez por partida.
+- **Críticos:** cada carta puede salir crítica y hace 1,5 veces el daño o la curación. Los que pegan cuerpo a cuerpo critean más pero pegan un poco menos y tienen menos vidas de fantasma: Asesino 20 %, Guerrero 12 %, Paladín 8 %, Mago, Druida y Clérigo 6 %.
 - **Sangrado:** desde la ronda 15 todos pierden vida al empezar su turno, para que ninguna partida sea eterna.
 - **Ganás** cuando el rival se queda sin héroes en pie.
 
@@ -31,7 +32,7 @@ Elegís tres clases, te sentás frente al rival en Nix, Ullathorpe o el muelle d
 
 Cada raza cambia la vida, la velocidad y suma un rasgo: por ejemplo, el Enano es inmune a Inmovilizado y el Gnomo paga 1 menos su primera carta de Arcana.
 
-El balance se mide con simulaciones de 20.000 partidas máquina contra máquina: el que empieza gana el 50,7 % y las seis clases quedan entre 47 y 54 % (`docs/sim/`).
+El balance se mide con simulaciones de 20.000 partidas máquina contra máquina: el que empieza gana el 50,0 % y las seis clases quedan entre 47 y 54 % (`docs/sim/`).
 
 ## Correrlo
 

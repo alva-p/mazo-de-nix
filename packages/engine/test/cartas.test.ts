@@ -235,7 +235,7 @@ describe('cálculo de daño', () => {
 });
 
 describe('etapa 4 (reglas actuales)', () => {
-  const nueva = (p?: Parameters<typeof mesa>[0], e?: Parameters<typeof mesa>[1]) => mesa(p, e, RULES);
+  const nueva = (p?: Parameters<typeof mesa>[0], e?: Parameters<typeof mesa>[1]) => mesa(p, e, { ...RULES, crits: false }); // sin el azar de los críticos (los prueba fantasma.test.ts)
   const turnoRival = (S: ReturnType<typeof mesa>) => { endTurn(S, 'p'); startTurn(S, 'e'); S.sides.e.mana = 10; S.sides.e.hand = []; };
 
   it('Guerrero Enano: 450 de vida, inmune a Inmovilizado, sin bono de Orco', () => {
@@ -305,7 +305,7 @@ describe('etapa 4 (reglas actuales)', () => {
     expect(motivo(S, 'p1', 'ultimoAliento')).toBe('Ya tenés esa carta preparada');
     jugar(S, 'p1', 'trampaEspinas');
     expect(motivo(S, 'p0', 'contrahechizo')).toBe('Máximo 2 cartas preparadas');
-    Object.assign(h(S, 'p1'), { hp: 0, state: 'ghost', ghost: 1 });
+    Object.assign(h(S, 'p1'), { hp: 0, state: 'ghost', ghost: 1, acted: false });  // pasa el turno sin jugar: pierde su última vida
     endTurn(S, 'p');
     expect(S.sides.p.prepared).toEqual([]);
   });
