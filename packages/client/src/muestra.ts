@@ -1,7 +1,7 @@
 // Muestra de todo el arte y el sonido que usa el juego. Sale del manifiesto: lo que se agrega ahí aparece solo.
 import * as E from '@te/engine';
 import './style.css';
-import { animLayers, figure, M, setManifest, type Gear, type Manifest, type Slot, type View } from './figuras';
+import { animLayers, cardFace, figure, M, setManifest, type Gear, type Manifest, type Slot, type View } from './figuras';
 
 const app = document.getElementById('app')!;
 const SLOTS: [Slot, string][] = [['cuerpo', 'Ropa'], ['cabeza', 'Caras'], ['casco', 'Cascos'], ['arma', 'Armas'], ['escudo', 'Escudos']];
@@ -18,12 +18,6 @@ function fxStrip(key: string, box: number) {
   const f = M.fx[key], s = Math.min(3, box / Math.max(...f.frame));
   return `<i data-fxkey="${key}" style="width:${f.frame[0] * s}px;height:${f.frame[1] * s}px;background-image:url(${f.sheet});background-size:${f.frame[0] * s * f.frames}px ${f.frame[1] * s}px"></i>`;
 }
-function cardArt(id: string) {
-  const a = M.cards[id]?.art;
-  if (a?.fx) { const f = M.fx[a.fx], s = 56 / Math.max(...f.frame); return `<span class="frame" style="width:${f.frame[0] * s}px;height:${f.frame[1] * s}px;background-image:url(${f.sheet});background-size:${f.frame[0] * s * f.frames}px ${f.frame[1] * s}px;background-position:-${f.frame[0] * s * (a.frame ?? 0)}px 0"></span>`; }
-  return a?.icon ? `<img src="${a.icon}" alt="">` : '';
-}
-
 async function main() {
   setManifest(await fetch('/manifest.json').then((r) => r.json()) as Manifest);
   const sounds: { id: number; evento: string | null; archivo?: string; segundos: number }[] = await fetch('/catalogo/sonidos.json').then((r) => r.json());
@@ -48,8 +42,9 @@ async function main() {
       fig({ ...M.heroes[c].default, [s]: n }, 'front', 1.6, s === 'cabeza' ? `Cara ${i + 1}` : P[s][n].n)).join('')}</div>`).join('')}</details>`).join('')}
 
   <h2 id="cartas">Cartas <small>${Object.keys(M.cards).length}, con su dibujo, su efecto y su sonido de AO</small></h2>
-  <div class="mrow">${Object.entries(M.cards).map(([id, c]) => `<button class="mcard" data-card="${id}"><span class="art">${cardArt(id)}</span><b>${E.CARD[id]?.n ?? id}</b>
-    <span class="fxbox">${c.fx ? fxStrip(c.fx, 110) : c.melee ? '<em>⚔ cuerpo a cuerpo</em>' : ''}</span><small>${[c.fx && `efecto ${c.fx}`, c.sound && 'con sonido', c.melee && 'golpe'].filter(Boolean).join(' · ')}</small></button>`).join('')}</div>
+  <div class="mrow">${Object.entries(M.cards).map(([id, c]) => { const d = E.CARD[id], cls = E.CLASS_IDS.find((k) => E.classCards(E.RULES, k).includes(id))!;
+    return `<div class="mcard" data-card="${id}"><button class="card s-${d.school} r-${d.rar}" title="${E.CLASSES[cls].n}">${cardFace(d, d.cost, figure(M.heroes[cls].default, 'front', 0, .8), E.SCHOOLS[d.school].n)}</button>
+    <span class="fxbox">${c.fx ? fxStrip(c.fx, 110) : c.melee ? '<em>⚔ cuerpo a cuerpo</em>' : ''}</span><small>${[E.CLASSES[cls].n, c.fx && `efecto ${c.fx}`, c.sound && 'con sonido', c.melee && 'golpe'].filter(Boolean).join(' · ')}</small></div>`; }).join('')}</div>
 
   <h2 id="sonidos">Sonidos <small>${sounds.filter((s) => s.archivo).length} de AO Libre en el proyecto</small></h2>
   <ul class="msounds">${sounds.filter((s) => s.archivo).map((s) => { const src = 'catalogo/' + s.archivo; return `<li><button data-sound="${src}">▶ ${s.id}</button><span>${s.evento ?? 'Sin nombre en AO'} <small>${s.segundos.toFixed(1)} s</small></span>${uses[src] ? `<em>${uses[src].join(', ')}</em>` : ''}</li>`; }).join('')}</ul>

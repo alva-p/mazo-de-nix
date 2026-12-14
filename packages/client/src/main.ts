@@ -2,7 +2,7 @@
 // Modo práctica: el motor corre en el navegador y el rival es botPlan. Todo el arte sale de /manifest.json.
 import * as E from '@te/engine';
 import './style.css';
-import { animLayers, figure, M, setManifest, type CardArt, type Gear, type Manifest, type Slot, type View } from './figuras';
+import { animLayers, cardFace, figure, M, setManifest, type CardArt, type Gear, type Manifest, type Slot, type View } from './figuras';
 
 const ME: E.Side = 'p', BOT: E.Side = 'e';
 const app = document.getElementById('app')!, fxLayer = document.getElementById('fx')!, toastEl = document.getElementById('toast')!;
@@ -53,16 +53,6 @@ function toast(msg: string) {
 }
 
 // ---------- arte ----------
-function sheetFrame(key: string, frame: number, box: number) {
-  const f = M.fx[key], s = box / Math.max(...f.frame);
-  return `<span class="frame" style="width:${f.frame[0] * s}px;height:${f.frame[1] * s}px;background-image:url(${f.sheet});background-size:${f.frame[0] * s * f.frames}px ${f.frame[1] * s}px;background-position:-${f.frame[0] * s * frame}px 0"></span>`;
-}
-function cardArt(id: string) {
-  const a = M.cards[id]?.art;
-  if (a?.fx) return sheetFrame(a.fx, a.frame ?? 0, 72);
-  if (a?.icon) return `<img src="${a.icon}" alt="">`;
-  return '';
-}
 // lo guardado que ya no está entre las opciones (p. ej. ropas sacadas al elfo oscuro) vuelve al de siempre
 const gearOf = (cls: string) => ({ ...M.heroes[cls].default, ...Object.fromEntries(Object.entries(gear[cls] ?? {}).filter(([s, n]) => n === null || M.heroes[cls].opciones?.[s as Slot]?.includes(n as number))) });
 const heroGear = (h: E.Hero) => h.state !== 'alive' ? M.heroes.fantasma.default : h.side === ME ? gearOf(h.cls) : M.heroes[h.cls].default;
@@ -295,11 +285,9 @@ function heroHTML(h: E.Hero, targets: string[]) {
 function cardHTML(c: E.CardInst) {
   const card = E.cardOf(S!, c.card), h = E.hero(S!, c.owner), cost = E.effCost(S!, c, h);
   const why = busy ? 'Esperá tu turno' : E.whyNot(S!, ME, c);
-  const stats = [card.dmg && `<i class="dmg">${card.dmg}</i>`, card.shield && `<i class="sh">${card.shield}</i>`, card.heal && `<i class="heal">${card.heal}</i>`].filter(Boolean).join('');
-  return `<button class="card s-${card.school}${selected === c.uid ? ' sel' : ''}${why ? ' off' : ''}" data-uid="${c.uid}" aria-disabled="${!!why}" title="${why ?? ''}">
-    <span class="cost${cost < card.cost ? ' cheap' : ''}">${cost}</span><span class="stats">${stats}</span>
-    <span class="art">${cardArt(c.card)}</span><b>${card.n}</b><small>${card.prep ? '<em>Preparada.</em> ' : ''}${card.text.replace(/^Preparada\. /, '')}</small>
-    <span class="owner" title="${E.CLASSES[h.cls].n}">${figure(h.side === ME ? gearOf(h.cls) : M.heroes[h.cls].default, 'front', 0, .7)}</span></button>`;
+  const owner = figure(h.side === ME ? gearOf(h.cls) : M.heroes[h.cls].default, 'front', 0, .8);
+  return `<button class="card s-${card.school} r-${card.rar}${selected === c.uid ? ' sel' : ''}${why ? ' off' : ''}" data-uid="${c.uid}" aria-disabled="${!!why}" title="${why ?? E.CLASSES[h.cls].n}">
+    ${cardFace(card, cost, owner, E.SCHOOLS[card.school].n)}</button>`;
 }
 function render() {
   if (!S) return;

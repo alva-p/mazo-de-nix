@@ -114,31 +114,52 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 /* si no entran, las cartas se superponen (--n = cartas en mano) en vez de esconderse detrás de Terminar turno */
 .hand { flex: 1; min-width: 0; display: flex; padding: 14px 8px 4px; }
 .card + .card { margin-left: min(8px, (100% - var(--n) * var(--cw)) / (var(--n) - 1)); }
+/* ---------- cartas: marco de metal según rareza, cara teñida por escuela; todo en cqw para que escale con --cw ---------- */
 .card {
-  position: relative; flex: none; width: var(--cw); height: var(--ch); padding: 8px 8px 6px; border-radius: 10px; text-align: center;
-  background: linear-gradient(#2c2219, #17110b); border: 2px solid var(--school, var(--gold)); display: grid; grid-template-rows: 76px auto 1fr; gap: 3px;
-  transition: transform .15s;
+  position: relative; flex: none; width: var(--cw); height: var(--ch); padding: 0; border: 0; border-radius: 8px; text-align: center;
+  container-type: size; --metal: #b08a4e; --metal2: #5a4020;
+  background: linear-gradient(160deg, var(--metal), var(--metal2) 45%, var(--metal) 75%, var(--metal2));
+  box-shadow: 0 4px 10px #000a; transition: transform .15s;
 }
-.card.sel { transform: translateY(-12px); z-index: 2; }
+.r-rara { --metal: #dfe6ef; --metal2: #6f7c8c; }
+.r-epica { --metal: #ffe08a; --metal2: #a8711c; }
+.r-epica::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, #fff6 50%, transparent 60%) 0 0 / 250% 100%; animation: shine 3.5s linear infinite; }
+@keyframes shine { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+.card .face { position: absolute; inset: 3cqw; border-radius: 6px; overflow: hidden;
+  background: radial-gradient(120% 60% at 50% 100%, color-mix(in srgb, var(--school) 30%, transparent), transparent), linear-gradient(#241a12, #120c08); }
+.card .art { position: absolute; left: 4cqw; right: 4cqw; top: 4cqw; height: 50cqh; display: grid; place-items: center; overflow: hidden;
+  border-radius: 5px; box-shadow: inset 0 0 0 1px var(--metal), inset 0 0 14cqw #000;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--school) 55%, transparent), transparent), linear-gradient(#0007, #000b), var(--map) center / 400% #1a120b; }
+.card .art img { width: 56%; image-rendering: pixelated; filter: drop-shadow(0 0 3cqw var(--school)) drop-shadow(0 2cqw 1cqw #000a); transition: transform .2s; }
+.card .art .fx { display: block; width: 100%; image-rendering: pixelated; background-repeat: no-repeat;
+  background-size: calc(var(--n) * 100%) 100%; background-position-x: calc(var(--f) / (var(--n) - 1) * 100%); filter: drop-shadow(0 0 2cqw var(--school)); }
+.card:is(:hover, .sel) .art .fx { animation: fxplay calc(var(--n) * 80ms) steps(var(--n), jump-none) infinite; }
+.card:is(:hover, .sel) .art img { transform: scale(1.12) rotate(-6deg); }
+@keyframes fxplay { from { background-position-x: 0%; } to { background-position-x: 100%; } }
+.card .name { position: absolute; left: 1cqw; right: 1cqw; top: calc(4cqw + 50cqh - 7cqw); padding: 1.5cqw 4cqw; font-size: 8.8cqw; line-height: 1.05; color: #fff; text-wrap: balance;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--school) 70%, #000) 12%, color-mix(in srgb, var(--school) 70%, #000) 88%, transparent);
+  text-shadow: 0 1px 2px #000, 0 0 6px #000; }
+.card .text { position: absolute; left: 6cqw; right: 6cqw; top: calc(4cqw + 50cqh + 10cqw); bottom: 10cqw; display: grid; place-content: center;
+  font-size: 7.8cqw; line-height: 1.2; color: var(--ink); overflow: hidden; }
+.card .text em { color: color-mix(in srgb, var(--school) 45%, #fff); font-style: normal; font-weight: bold; }
+.card .tag { position: absolute; left: 0; right: 0; bottom: 3cqw; font-size: 6.4cqw; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+.card .cost { position: absolute; top: -1cqw; left: -1cqw; width: 25cqw; height: 25cqw; border-radius: 50%; display: grid; place-content: center; z-index: 1;
+  background: radial-gradient(circle at 35% 30%, #c6ecff, #2f7fd0 45%, #0d2c5a); border: 2px solid var(--metal); font-size: 14cqw; font-weight: bold; text-shadow: 0 1px 2px #000; box-shadow: 0 2px 4px #000a; }
+.card .cost.cheap { background: radial-gradient(circle at 35% 30%, #dcffe0, #35a447 45%, #0e4a1a); }
+.card .owner { position: absolute; top: -1cqw; right: -1cqw; width: 25cqw; height: 25cqw; border-radius: 50%; overflow: hidden; z-index: 1;
+  border: 2px solid var(--metal); background: radial-gradient(#3a2e1f, #120c08); display: grid; justify-items: center; align-content: start; box-shadow: 0 2px 4px #000a; }
+.card .owner .fig { animation: none; filter: none; margin-top: -1px; }
+.card .stats { position: absolute; left: 1cqw; top: 27cqw; display: grid; gap: 1.5cqw; z-index: 1; }
+.stats i { font-style: normal; font-size: 8.8cqw; font-weight: bold; min-width: 21cqw; padding: .5cqw 1.5cqw; border-radius: 3px 10px 10px 3px; text-align: left;
+  border: 1px solid #0008; text-shadow: 0 1px 1px #000; box-shadow: 0 1px 3px #000a; }
+.stats .dmg { background: linear-gradient(#c0392b, #7a1d14); } .stats .sh { background: linear-gradient(#3f6fb5, #1e3a66); } .stats .heal { background: linear-gradient(#3f9a52, #1d5a2a); }
+.stats .dmg::before { content: '\2694\FE0E '; } .stats .sh::before { content: '\26E8\FE0E '; } .stats .heal::before { content: '\271A\FE0E '; }
+.card.sel { transform: translateY(-12px); z-index: 2; box-shadow: 0 0 0 2px #fff, 0 0 22px var(--school); }
 /* solo con mouse: en pantallas táctiles el hover queda pegado a la última carta tocada */
-@media (hover: hover) { .card:hover { transform: translateY(-12px); z-index: 2; } }
-.card.sel { box-shadow: 0 0 0 2px #fff, 0 0 18px var(--school); }
+@media (hover: hover) { .card:hover { transform: translateY(-12px) scale(1.04); z-index: 2; } }
 .card.off { filter: saturate(.3) brightness(.7); }
 .s-arcana { --school: var(--arcana); } .s-acero { --school: var(--acero); } .s-sombra { --school: var(--sombra); } .s-fe { --school: var(--fe); }
-.card .cost { position: absolute; top: -10px; left: -10px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-content: center;
-  background: radial-gradient(#8fd8ff, #2563a8); border: 2px solid var(--gold); font-weight: bold; }
-.card .cost.cheap { background: radial-gradient(#b5ffbf, #2a8a3a); }
-.card .stats { position: absolute; left: 4px; top: 24px; display: grid; gap: 2px; }
-.stats i { font-style: normal; font-size: 12px; font-weight: bold; padding: 0 4px; border-radius: 4px; }
-.stats .dmg { background: #8a2a22; } .stats .sh { background: #2a4a7a; } .stats .heal { background: #2a6a3a; }
-.card .art { display: grid; place-items: center; background: radial-gradient(#ffffff14, transparent 70%); border-radius: 6px; }
-.card .art img { width: 56px; height: 56px; image-rendering: pixelated; }
-.card .art .frame { display: block; }
-.card b { font-size: 13px; color: var(--gold); }
-.card small { font-size: 10.5px; color: var(--ink); line-height: 1.25; }
-.card small em { color: var(--gold); font-style: normal; }
-.card .owner { position: absolute; right: -8px; top: -10px; width: 30px; height: 40px; border-radius: 6px; border: 1px solid var(--gold); background: #17110b; display: grid; place-items: end center; overflow: hidden; }
-.card .owner .fig { animation: none; filter: none; }
 .endturn { flex: none; padding: 14px 20px; font-size: 16px; letter-spacing: 1px; }
 .endturn:not(:disabled) { box-shadow: 0 0 14px #d9b45a88; }
 .hint { position: absolute; left: 50%; top: 52px; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--gold); border-radius: 8px; padding: 6px 14px; margin: 0; }
@@ -169,14 +190,7 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 /* celular: cartas chicas */
 @media (max-width: 700px), (max-height: 500px) {
   :root { --cw: 92px; --ch: 136px; }
-  .card { grid-template-rows: 44px auto 1fr; padding: 6px 4px 4px; }
-  .card .art img { width: 38px; height: 38px; }
-  .card b { font-size: 11px; line-height: 1.1; }
-  .card small { font-size: 9.5px; line-height: 1.15; }
-  .card .cost { width: 24px; height: 24px; top: -8px; left: -8px; font-size: 13px; }
-  .card .stats { top: 18px; }
-  .stats i { font-size: 10px; }
-  .card .owner { zoom: .75; }
+  .card .owner .fig { zoom: .75; }
   .plate { width: 112px; padding: 3px 5px; }
   .plate b { font-size: 12px; }
   .hp, .chip { font-size: 10px; }
@@ -242,10 +256,8 @@ body.muestra { overflow: auto; }
 .mclass .views { display: flex; align-items: flex-end; }
 .mclass small { color: var(--dim); }
 .mrow:has(.mcard) { align-items: stretch; }
-.mcard { width: 150px; display: grid; align-content: start; justify-items: center; gap: 4px; padding: 8px; border-radius: 10px; background: var(--panel); border: 1px solid #ffffff1a; }
-.mcard .art img { width: 48px; height: 48px; image-rendering: pixelated; }
-.mcard .art .frame { display: block; }
-.mcard b { color: var(--gold); font-size: 13px; }
+.mcard { width: 170px; display: grid; align-content: start; justify-items: center; gap: 6px; padding: 10px; border-radius: 10px; background: var(--panel); border: 1px solid #ffffff1a; cursor: pointer; }
+.mcard .card { --cw: 150px; --ch: 218px; }
 .mcard .fxbox { min-height: 60px; display: grid; place-items: center; }
 .mcard .fxbox i { display: block; image-rendering: pixelated; background-repeat: no-repeat; }
 .mcard small { color: var(--dim); font-size: 11px; }

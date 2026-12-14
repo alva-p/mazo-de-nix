@@ -49,3 +49,22 @@ export async function animLayers(el: HTMLElement, g: Gear, view: View, slots: Sl
     await new Promise((r) => setTimeout(r, ms));
   }
 }
+
+// ---------- cartas ----------
+const SCHOOL_MAP: Record<string, string> = { arcana: 'inferno', acero: 'minas', sombra: 'catacumbas', fe: 'ullathorpe' };
+const KEYWORDS = /\b(Paraliz\w*|Parálisis|Inmoviliz\w*|Veneno|Vulnerables?|Invisible|Bendice|Agotado|Herid[ao]|Fantasma|Furia)\b/g;
+export function cardArt(id: string) {
+  const a = M.cards[id]?.art;
+  if (a?.fx) { const f = M.fx[a.fx]; return `<i class="fx" style="--n:${f.frames};--f:${a.frame ?? 0};aspect-ratio:${f.frame[0]}/${f.frame[1]};background-image:url(${f.sheet})"></i>`; }
+  return a?.icon ? `<img src="${a.icon}" alt="">` : '';
+}
+export interface CardInfo { id: string; n: string; cost: number; dmg?: number; shield?: number; heal?: number; school: string; rar: string; melee?: number; prep?: unknown; text: string }
+/** Cara de una carta. `cost` es el costo de este turno (menor que el impreso = rebajada); `owner`, la figura de quien la juega. */
+export function cardFace(c: CardInfo, cost = c.cost, owner = '', schoolName = '') {
+  const stats = [c.dmg && `<i class="dmg" title="Daño">${c.dmg}</i>`, c.shield && `<i class="sh" title="Escudo">${c.shield}</i>`, c.heal && `<i class="heal" title="Curación">${c.heal}</i>`].filter(Boolean).join('');
+  const text = c.text.replace(/^Preparada\. /, '').replace(KEYWORDS, '<em>$1</em>');
+  const tag = c.prep ? 'Preparada' : c.melee ? 'Cuerpo a cuerpo' : schoolName;  // la escuela ya la dice el color
+  return `<span class="face"><span class="art" style="--map:url(${M.maps.find((m) => m.id === SCHOOL_MAP[c.school])?.background ?? ''})">${cardArt(c.id)}</span>
+    <b class="name">${c.n}</b><small class="text"><span>${text}</span></small><span class="tag">${tag}</span></span>
+    <span class="cost${cost < c.cost ? ' cheap' : ''}">${cost}</span>${owner ? `<span class="owner">${owner}</span>` : ''}<span class="stats">${stats}</span>`;
+}
