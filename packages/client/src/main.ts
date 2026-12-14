@@ -136,7 +136,6 @@ async function animate(ev: E.GameEvent[]) {
     else if (e.t === 'trigger') float(e.on, cardName(e.card), 'info', d);
   }
   if (k) await sleep(450);
-  if (S!.over) endScreen();
 }
 
 // ---------- flujo ----------
@@ -199,14 +198,6 @@ function selectScreen() {
     <p class="credits">Gráficos y sonidos de <a href="https://github.com/ao-libre" target="_blank" rel="noopener">Argentum Online Libre</a> (AGPL-3.0).</p>
   </section>`;
 }
-function endScreen() {
-  const win = S!.over!.winner === ME;
-  const d = document.createElement('div');
-  d.className = 'endscreen';
-  d.innerHTML = `<div><h2>${win ? '¡Victoria!' : 'Derrota'}</h2><p>Ronda ${S!.round}</p><button class="primary" data-again>Jugar de nuevo</button></div>`;
-  app.append(d);
-  d.querySelector('button')!.focus();
-}
 function heroHTML(h: E.Hero, targets: string[]) {
   const isTarget = targets.includes(h.id), name = E.CLASSES[h.cls].n;
   const chips = Object.entries(h.st).map(([k, v]) => `<span class="chip st-${k}" title="${E.STATUS[k as E.StatusId].d}">${E.STATUS[k as E.StatusId].n}${k === 'poison' ? ' ' + v : ''}</span>`).join('');
@@ -251,7 +242,10 @@ function render() {
       <button id="end" class="endturn" ${mine ? '' : 'disabled'}>Terminar turno</button>
     </footer>
     ${sel ? `<p class="hint">Elegí el objetivo de ${cardName(sel.card)} · Esc para cancelar</p>` : ''}
-  </div>`;
+  </div>
+  ${S.over ? `<div class="endscreen"><div><h2>${S.over.winner === ME ? '¡Victoria!' : 'Derrota'}</h2><p>Ronda ${S.round}</p><button class="primary" data-again>Jugar de nuevo</button></div></div>` : ''}`;
+  // el cartel de fin es parte de la mesa: si se dibujara aparte, el próximo render lo borraría
+  if (S.over) app.querySelector<HTMLElement>('[data-again]')!.focus();
   const lg = app.querySelector('.log'); if (lg) lg.scrollTop = lg.scrollHeight;
 }
 
