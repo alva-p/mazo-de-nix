@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { endTurn, newGame, startTurn } from '../src';
+import { endTurn, newGame, PROTO_RULES, startTurn } from '../src';
 import { h, jugar, mesa, motivo } from './helpers';
 
 describe('turnos', () => {
   it('maná: 3, +3 por turno, tope 10, lo no gastado se guarda', () => {
-    const S = newGame(['mago', 'clerigo', 'guerrero'], ['clerigo', 'druida', 'paladin'], 7);
+    const S = newGame(['mago', 'clerigo', 'guerrero'], ['clerigo', 'druida', 'paladin'], 7, { rules: PROTO_RULES });
     const manas: number[] = [];
     startTurn(S, 'p'); manas.push(S.sides.p.mana);
     for (let i = 0; i < 4; i++) { endTurn(S, 'p'); startTurn(S, 'e'); endTurn(S, 'e'); startTurn(S, 'p'); manas.push(S.sides.p.mana); }
     expect(manas).toEqual([3, 6, 9, 10, 10]);
   });
   it('robo: 5 el primer turno, 4 después; mano máxima 10 y lo demás se descarta', () => {
-    const S = newGame(['mago', 'clerigo', 'guerrero'], ['clerigo', 'druida', 'paladin'], 7);
+    const S = newGame(['mago', 'clerigo', 'guerrero'], ['clerigo', 'druida', 'paladin'], 7, { rules: PROTO_RULES });
     startTurn(S, 'p'); expect(S.sides.p.hand).toHaveLength(5);
     endTurn(S, 'p'); startTurn(S, 'e'); endTurn(S, 'e');
     const ev = startTurn(S, 'p'); expect(S.sides.p.hand).toHaveLength(9);
@@ -22,7 +22,7 @@ describe('turnos', () => {
     expect(ev2.filter((e) => e.t === 'discard')).toHaveLength(3);
   });
   it('mazo: 2 copias de las 4 cartas de cada héroe', () => {
-    const S = newGame(['mago', 'clerigo', 'guerrero'], ['clerigo', 'druida', 'paladin'], 7);
+    const S = newGame(['mago', 'clerigo', 'guerrero'], ['clerigo', 'druida', 'paladin'], 7, { rules: PROTO_RULES });
     expect(S.sides.p.deck).toHaveLength(24);
     expect(S.sides.p.deck.filter((c) => c.card === 'dardo')).toHaveLength(2);
   });
@@ -37,7 +37,7 @@ describe('turnos', () => {
     const S = mesa(); expect(S.round).toBe(1);
     endTurn(S, 'p'); startTurn(S, 'e'); expect(S.round).toBe(1);
     endTurn(S, 'e'); startTurn(S, 'p'); expect(S.round).toBe(2);
-    const T = newGame(['mago'], ['mago'], 1, { first: 'e' });
+    const T = newGame(['mago'], ['mago'], 1, { first: 'e', rules: PROTO_RULES });
     startTurn(T, 'e'); expect(T.round).toBe(1);
   });
 });
@@ -104,5 +104,26 @@ describe('fin de partida', () => {
     const S = mesa(); S.round = 20; endTurn(S, 'p'); expect(S.over).toBeNull();
     startTurn(S, 'e'); h(S, 'p0').hp = 1;
     expect(endTurn(S, 'e').at(-1)).toMatchObject({ t: 'end', winner: 'e', reason: 'rounds' });
+  });
+});
+
+describe('etapa 4: turnos (reglas actuales)', () => {
+  it('el que empieza arranca con 2 de maná y 4 cartas; el otro con 3 y 5', () => {
+    const S = newGame(['mago', 'clerigo', 'guerrero'], ['clerigo', 'druida', 'paladin'], 7);
+    startTurn(S, 'p'); expect([S.sides.p.mana, S.sides.p.hand.length]).toEqual([2, 4]);
+    endTurn(S, 'p'); startTurn(S, 'e'); expect([S.sides.e.mana, S.sides.e.hand.length]).toEqual([3, 5]);
+  });
+  it('desde la ronda 15 cada héroe pierde 20 al empezar su turno, +10 por ronda; sin desempate en la 20', () => {
+    const S = newGame(['mago', 'clerigo', 'guerrero'], ['clerigo', 'druida', 'paladin'], 7);
+    startTurn(S, 'p'); S.round = 13; endTurn(S, 'p'); startTurn(S, 'e'); endTurn(S, 'e');
+    startTurn(S, 'p'); expect(S.sides.p.heroes.map((x) => x.hp)).toEqual([300, 380, 450]); // ronda 14
+    endTurn(S, 'p'); startTurn(S, 'e'); endTurn(S, 'e');
+    const ev = startTurn(S, 'p'); // ronda 15
+    expect(ev.filter((e) => e.t === 'hit')).toHaveLength(3);
+    expect(S.sides.p.heroes.map((x) => x.hp)).toEqual([280, 360, 430]);
+    endTurn(S, 'p'); startTurn(S, 'e'); expect(S.sides.e.heroes.map((x) => x.hp)).toEqual([360, 320, 430]);
+    endTurn(S, 'e'); startTurn(S, 'p'); expect(S.sides.p.heroes.map((x) => x.hp)).toEqual([250, 330, 400]); // ronda 16: 30
+    S.round = 20; endTurn(S, 'p'); startTurn(S, 'e'); endTurn(S, 'e');
+    expect(S.over).toBeNull();
   });
 });

@@ -10,12 +10,19 @@ const proto = require('../../../legacy/engine-proto.cjs');
 
 describe('igual al prototipo', () => {
   it('mismas tablas de datos', () => {
-    for (const k of ['SCHOOLS', 'RACES', 'CLASSES', 'CARDS', 'STATUS', 'RULES'] as const) expect(E[k]).toEqual(proto[k]);
+    for (const k of ['SCHOOLS', 'RACES', 'CLASSES'] as const) expect(E[k]).toEqual(proto[k]);
+    for (const c of proto.CARDS) expect(E.CARD[c.id]).toEqual(c);
+    for (const [k, v] of Object.entries(proto.STATUS)) expect(E.STATUS[k as E.StatusId]).toEqual(v);
+    for (const [k, v] of Object.entries(proto.RULES)) expect(E.PROTO_RULES[k as keyof E.Rules]).toEqual(v);
   });
 
-  it('400 partidas con semilla: mismos eventos y mismo estado en cada paso', () => {
+  it('con PROTO_RULES, 400 partidas con semilla: mismos eventos y mismo estado en cada paso', () => {
     // compatibilidad: el bot del prototipo usaba el mismo azar que la partida
-    const api = { ...E, botPlan: (S: E.State, side: E.Side) => E.botPlan(S, side, () => E.random(S)) };
+    const api = {
+      ...E,
+      newGame: (A: E.ClassId[], B: E.ClassId[], seed: number) => E.newGame(A, B, seed, { rules: E.PROTO_RULES }),
+      botPlan: (S: E.State, side: E.Side) => E.botPlan(S, side, () => E.random(S)),
+    };
     const got = CASES.map(({ A, B, seed }: any) => ({ A, B, seed, ...traceGame(api, A, B, seed) }));
     expect(golden).toHaveLength(400);
     const diff = got.filter((g: any, i: number) => g.hash !== golden[i].hash);

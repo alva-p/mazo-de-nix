@@ -1,15 +1,17 @@
 // ===== MOTOR ===== Puro: sin DOM ni red. Todo el azar sale de S.rng, así la partida se reproduce con semilla + jugadas.
-import { CARD, CLASSES, RACES, RULES, SCHOOLS, type CardDef, type ClassId, type Rules, type StatusId } from './data';
+import { CARD, CLASSES, EXTRA_CARDS, PREP_CARDS, RACES, RULES, SCHOOLS, type CardDef, type ClassId, type RaceId, type Rules, type StatusId } from './data';
 
 export type Side = 'p' | 'e';
 export type HeroState = 'alive' | 'ghost' | 'out';
 export interface Hero {
-  id: string; side: Side; cls: ClassId; hp: number; max: number; spd: number; shield: number;
+  id: string; side: Side; cls: ClassId; race: RaceId; hp: number; max: number; spd: number; shield: number;
   st: Partial<Record<StatusId, number>>; state: HeroState; ghost: number; acted: boolean; gnomeUsed: boolean;
 }
 export interface CardInst { uid: number; card: string; owner: string }
 export interface SideState {
   heroes: Hero[]; deck: CardInst[]; hand: CardInst[]; discard: CardInst[];
+  /** cartas preparadas, boca abajo para el rival */
+  prepared: CardInst[];
   mana: number; turns: number; exhausted: boolean; reviveUsed: boolean;
 }
 export interface GameOver { winner: Side; reason: 'wipe' | 'rounds'; totals?: [number, number] }
@@ -22,7 +24,9 @@ export type GameEvent =
   | { t: 'noMana'; side: Side }
   | { t: 'discard'; side: Side; card: string }
   | { t: 'cast'; side: Side; hero: string; card: string; target: string | null; fizzle?: 1 }
-  | { t: 'hit'; id: string; v: number; abs: number; adv: number; poison?: 1 }
+  | { t: 'prepare'; side: Side; hero: string; uid: number }
+  | { t: 'trigger'; side: Side; card: string; on: string }
+  | { t: 'hit'; id: string; v: number; abs: number; adv: number; poison?: 1; bleed?: 1 }
   | { t: 'status'; id: string; k: StatusId }
   | { t: 'immune'; id: string; k: StatusId }
   | { t: 'shield'; id: string; v: number }
@@ -47,17 +51,31 @@ function shuffle<T>(arr: T[], S: State): T[] {
   return arr;
 }
 
+// Carta con los retoques de balance (rules.cardMods) aplicados. Cache por objeto de reglas.
+const modded = new WeakMap<Rules, Record<string, CardDef>>();
+export function cardOf(S: State, id: string): CardDef {
+  const mods = S.rules.cardMods;
+  if (!mods[id]) return CARD[id];
+  let t = modded.get(S.rules);
+  if (!t) modded.set(S.rules, t = {});
+  return t[id] ??= { ...CARD[id], ...mods[id], fx: { ...CARD[id].fx, ...mods[id].fx } };
+}
+export function classCards(rules: Rules, cls: ClassId): string[] {
+  return [...CLASSES[cls].cards, ...(rules.extraCards ? EXTRA_CARDS[cls] ?? [] : []), ...(rules.prepCards ? PREP_CARDS[cls] ?? [] : [])];
+}
+
 export interface GameOptions { rules?: Partial<Rules>; first?: Side }
 export function newGame(pTeam: ClassId[], eTeam: ClassId[], seed: number, opts: GameOptions = {}): State {
-  const S: State = { round: 0, turn: null, over: null, uid: 0, rng: seed >>> 0, first: opts.first ?? 'p', rules: { ...RULES, ...opts.rules }, sides: {} as State['sides'] };
+  const rules: Rules = { ...RULES, ...opts.rules };
+  const S: State = { round: 0, turn: null, over: null, uid: 0, rng: seed >>> 0, first: opts.first ?? 'p', rules, sides: {} as State['sides'] };
   for (const [side, team] of [['p', pTeam], ['e', eTeam]] as const) {
     const heroes: Hero[] = team.map((cls, i) => {
-      const r = RACES[CLASSES[cls].race];
-      return { id: side + i, side, cls, hp: r.hp, max: r.hp, spd: r.spd, shield: 0, st: {}, state: 'alive', ghost: 0, acted: false, gnomeUsed: false };
+      const race = rules.races[cls] ?? CLASSES[cls].race, r = RACES[race];
+      return { id: side + i, side, cls, race, hp: r.hp, max: r.hp, spd: r.spd, shield: 0, st: {}, state: 'alive', ghost: 0, acted: false, gnomeUsed: false };
     });
     const deck: CardInst[] = [];
-    heroes.forEach((h) => CLASSES[h.cls].cards.forEach((c) => { deck.push({ uid: ++S.uid, card: c, owner: h.id }); deck.push({ uid: ++S.uid, card: c, owner: h.id }); }));
-    S.sides[side] = { heroes, deck: shuffle(deck, S), hand: [], discard: [], mana: 0, turns: 0, exhausted: false, reviveUsed: false };
+    heroes.forEach((h) => classCards(rules, h.cls).forEach((c) => { deck.push({ uid: ++S.uid, card: c, owner: h.id }); deck.push({ uid: ++S.uid, card: c, owner: h.id }); }));
+    S.sides[side] = { heroes, deck: shuffle(deck, S), hand: [], discard: [], prepared: [], mana: 0, turns: 0, exhausted: false, reviveUsed: false };
   }
   return S;
 }
@@ -80,18 +98,30 @@ export function startTurn(S: State, side: Side): GameEvent[] {
   S.turn = side; if (side === S.first) S.round++;
   P.turns++;
   ev.push({ t: 'turn', side, round: S.round });
-  const gain = P.turns === 1 ? R.startMana : (P.exhausted ? 0 : R.manaPerTurn);
+  const opening = side === S.first ? R.firstMana : R.startMana;
+  const gain = P.turns === 1 ? opening : (P.exhausted ? 0 : R.manaPerTurn);
   if (P.exhausted) ev.push({ t: 'noMana', side });
   P.exhausted = false;
   P.mana = Math.min(R.maxMana, P.mana + gain);
   for (const h of P.heroes) { h.shield = 0; delete h.st.taunt; h.acted = false; }
-  draw(S, side, P.turns === 1 ? R.firstDraw : R.draw, ev);
+  // final de partida: sangrado creciente desde bleedFrom
+  if (R.bleedFrom && S.round >= R.bleedFrom) {
+    const v0 = R.bleedBase + R.bleedStep * (S.round - R.bleedFrom);
+    for (const h of alive(S, side)) {
+      const v = Math.min(v0, h.hp); h.hp -= v;
+      ev.push({ t: 'hit', id: h.id, v, abs: 0, adv: 0, bleed: 1 });
+      if (h.hp <= 0) fall(S, h, ev);
+    }
+    check(S, ev);
+    if (S.over) return ev;
+  }
+  draw(S, side, P.turns === 1 ? (side === S.first ? R.firstHand : R.firstDraw) : R.draw, ev);
   return ev;
 }
 
 export function effCost(S: State, c: CardInst, h: Hero): number {
-  const card = CARD[c.card]; let k = card.cost;
-  if (CLASSES[h.cls].race === 'gnomo' && card.school === 'arcana' && !h.gnomeUsed) k = Math.max(0, k - 1);
+  const card = cardOf(S, c.card); let k = card.cost;
+  if (h.race === 'gnomo' && card.school === 'arcana' && !h.gnomeUsed) k = Math.max(0, k - 1);
   return k;
 }
 function enemyTargets(S: State, side: Side): Hero[] {
@@ -99,9 +129,9 @@ function enemyTargets(S: State, side: Side): Hero[] {
   const t = foes.filter((h) => h.st.taunt); if (t.length) return t;
   const vis = foes.filter((h) => !h.st.invis); return vis.length ? vis : foes;
 }
-const needsTarget = (card: CardDef) => card.target === 'enemy' || card.target === 'ally' || card.target === 'allyGhost';
+export const needsTarget = (card: CardDef) => card.target === 'enemy' || card.target === 'ally' || card.target === 'allyGhost';
 export function targetsFor(S: State, side: Side, c: CardInst): string[] {
-  const card = CARD[c.card], h = hero(S, c.owner);
+  const card = cardOf(S, c.card), h = hero(S, c.owner);
   switch (card.target) {
     case 'enemy': return enemyTargets(S, side).map((x) => x.id);
     case 'ally': return alive(S, side).map((x) => x.id);
@@ -112,7 +142,7 @@ export function targetsFor(S: State, side: Side, c: CardInst): string[] {
 }
 /** null si se puede jugar; si no, el motivo para mostrar. */
 export function whyNot(S: State, side: Side, c: CardInst): string | null {
-  const P = S.sides[side], card = CARD[c.card], h = hero(S, c.owner);
+  const P = S.sides[side], card = cardOf(S, c.card), h = hero(S, c.owner);
   if (S.over) return 'La partida terminó';
   if (S.turn !== side) return 'No es tu turno';
   if (h.state === 'out') return 'El héroe cayó';
@@ -120,24 +150,36 @@ export function whyNot(S: State, side: Side, c: CardInst): string | null {
   if (effCost(S, c, h) > P.mana) return 'Falta maná';
   if (card.melee && h.st.root) return 'Inmovilizado: no puede usar cuerpo a cuerpo';
   if (card.id === 'resucitar' && P.reviveUsed) return 'Resucitar ya se usó en esta partida';
+  if (card.prep && P.prepared.some((x) => x.card === card.id)) return 'Ya tenés esa carta preparada';
+  if (card.prep && P.prepared.length >= S.rules.maxPrepared) return `Máximo ${S.rules.maxPrepared} cartas preparadas`;
   if (needsTarget(card) && !targetsFor(S, side, c).length) return card.target === 'allyGhost' ? 'No hay aliados Fantasma' : 'No hay objetivo válido';
   return null;
 }
 
 function setSt(h: Hero, k: StatusId, v: number, ev: GameEvent[]) {
-  if (k === 'root' && CLASSES[h.cls].race === 'enano') { ev.push({ t: 'immune', id: h.id, k }); return; }
+  if (k === 'root' && h.race === 'enano') { ev.push({ t: 'immune', id: h.id, k }); return; }
   h.st[k] = v; ev.push({ t: 'status', id: h.id, k });
 }
 function gainShield(h: Hero, v: number, ev: GameEvent[]) {
   if (!v) return;
-  if (CLASSES[h.cls].race === 'humano') v = Math.round(v * 1.1);
+  if (h.race === 'humano') v = Math.round(v * 1.1);
   h.shield += v; ev.push({ t: 'shield', id: h.id, v });
 }
 function heal(h: Hero, v: number, ev: GameEvent[]) {
-  if (CLASSES[h.cls].race === 'elfo') v = Math.round(v * 1.1);
+  if (h.race === 'elfo') v = Math.round(v * 1.1);
+  if (h.st.wound) v = Math.round(v * .5);
   const a = Math.min(v, h.max - h.hp); h.hp += a; ev.push({ t: 'heal', id: h.id, v: a }); return a;
 }
-function toGhost(S: State, h: Hero, ev: GameEvent[]) {
+/** Saca la primera carta preparada del lado con ese disparador. */
+function takePrepared(S: State, side: Side, on: CardDef['prep']): CardInst | null {
+  const P = S.sides[side], i = P.prepared.findIndex((c) => cardOf(S, c.card).prep === on);
+  if (i < 0) return null;
+  const [c] = P.prepared.splice(i, 1); P.discard.push(c); return c;
+}
+/** El héroe llegó a 0: Último aliento lo deja en 1; si no, queda Fantasma. */
+function fall(S: State, h: Hero, ev: GameEvent[]) {
+  const saved = takePrepared(S, h.side, 'allyDying');
+  if (saved) { h.hp = 1; ev.push({ t: 'trigger', side: h.side, card: saved.card, on: h.id }); return; }
   h.hp = 0; h.shield = 0; h.st = {}; h.state = 'ghost'; h.ghost = S.rules.ghostTurns;
   ev.push({ t: 'ghost', id: h.id });
 }
@@ -146,9 +188,8 @@ function damage(S: State, src: Hero, tgt: Hero, card: CardDef, base: number, opt
   if (tgt.state !== 'alive') return 0;
   let m = 1, adv = 0; const a = card.school, d = CLASSES[tgt.cls].school;
   if (SCHOOLS[a].beats === d) { m *= 1.15; adv = 1; } else if (SCHOOLS[d].beats === a) { m *= .85; adv = -1; }
-  const race = CLASSES[src.cls].race;
-  if (race === 'elfoOscuro' && a === 'sombra') m *= 1.1;
-  if (race === 'orco' && a === 'acero') m *= 1.1;
+  if (src.race === 'elfoOscuro' && a === 'sombra') m *= 1.1;
+  if (src.race === 'orco' && a === 'acero') m *= 1.1;
   if (src.st.rally) m *= 1 + src.st.rally;
   if (opts.bonus) m *= 1 + opts.bonus;
   if (tgt.st.vuln) { m *= 1.2; delete tgt.st.vuln; }
@@ -158,7 +199,7 @@ function damage(S: State, src: Hero, tgt: Hero, card: CardDef, base: number, opt
   const abs = Math.min(usable, dmg); tgt.shield -= abs; dmg -= abs;
   dmg = Math.min(dmg, tgt.hp); tgt.hp -= dmg;
   ev.push({ t: 'hit', id: tgt.id, v: dmg, abs, adv });
-  if (tgt.hp <= 0) toGhost(S, tgt, ev);
+  if (tgt.hp <= 0) fall(S, tgt, ev);
   return dmg;
 }
 
@@ -167,7 +208,7 @@ export function playCard(S: State, side: Side, uid: number, targetId?: string | 
   const P = S.sides[side], c = P.hand.find((x) => x.uid === uid);
   if (!c) throw new Error('carta inexistente');
   const why = whyNot(S, side, c); if (why) throw new Error(why);
-  const card = CARD[c.card], h = hero(S, c.owner), ev: GameEvent[] = [];
+  const card = cardOf(S, c.card), h = hero(S, c.owner), ev: GameEvent[] = [];
   let tg: Hero | null = null;
   if (needsTarget(card)) {
     if (!targetId || !targetsFor(S, side, c).includes(targetId)) throw new Error('objetivo inválido');
@@ -181,7 +222,7 @@ export function playCard(S: State, side: Side, uid: number, targetId?: string | 
   if (h.st.poison && h.state === 'alive') {
     const v = Math.min(h.hp, h.st.poison * S.rules.poisonPerStack); h.hp -= v;
     ev.push({ t: 'hit', id: h.id, v, abs: 0, adv: 0, poison: 1 });
-    if (h.hp <= 0) { toGhost(S, h, ev); ev.unshift({ t: 'cast', side, hero: h.id, card: card.id, target: null, fizzle: 1 }); check(S, ev); return ev; }
+    if (h.hp <= 0) { fall(S, h, ev); if (h.state !== 'alive') { ev.unshift({ t: 'cast', side, hero: h.id, card: card.id, target: null, fizzle: 1 }); check(S, ev); return ev; } }
   }
   if (h.st.para) {
     delete h.st.para;
@@ -189,9 +230,34 @@ export function playCard(S: State, side: Side, uid: number, targetId?: string | 
     ev.push({ t: 'status', id: h.id, k: 'para' });
     return ev;
   }
+  // cartas preparadas del rival
+  const foe = other(side);
+  if (card.school === 'arcana') {
+    const counter = takePrepared(S, foe, 'enemyArcana');
+    if (counter) {
+      ev.push({ t: 'trigger', side: foe, card: counter.card, on: h.id });
+      ev.push({ t: 'cast', side, hero: h.id, card: card.id, target: tg && tg.id, fizzle: 1 });
+      return ev;
+    }
+  }
+  if (card.melee) {
+    const trap = takePrepared(S, foe, 'enemyMelee');
+    if (trap) {
+      const tc = cardOf(S, trap.card);
+      ev.push({ t: 'trigger', side: foe, card: trap.card, on: h.id });
+      damage(S, hero(S, trap.owner), h, tc, tc.fx.thorns!, {}, ev);
+      if (h.state !== 'alive') { ev.push({ t: 'cast', side, hero: h.id, card: card.id, target: tg && tg.id, fizzle: 1 }); check(S, ev); return ev; }
+      if (tc.fx.root) setSt(h, 'root', 1, ev);
+    }
+  }
+  if (card.prep) {
+    P.discard.pop(); P.prepared.push(c);
+    ev.push({ t: 'prepare', side, hero: h.id, uid: c.uid });
+    return ev;
+  }
   ev.push({ t: 'cast', side, hero: h.id, card: card.id, target: tg && tg.id });
   const fx = card.fx;
-  const foes = card.target === 'enemies' ? alive(S, other(side)) : (card.target === 'enemy' ? [tg!] : []);
+  const foes = card.target === 'enemies' ? alive(S, foe) : (card.target === 'enemy' ? [tg!] : []);
   if (card.dmg) {
     if (h.st.invis) { delete h.st.invis; ev.push({ t: 'status', id: h.id, k: 'invis' }); }
     for (const f of foes) {
@@ -205,6 +271,7 @@ export function playCard(S: State, side: Side, uid: number, targetId?: string | 
       if (fx.poison) { f.st.poison = (f.st.poison || 0) + fx.poison; ev.push({ t: 'status', id: f.id, k: 'poison' }); }
       if (fx.vuln) setSt(f, 'vuln', 1, ev);
       if (fx.root) setSt(f, 'root', 1, ev);
+      if (fx.wound) setSt(f, 'wound', 1, ev);
     }
     if (h.st.rally) { delete h.st.rally; ev.push({ t: 'status', id: h.id, k: 'rally' }); }
   }
@@ -244,16 +311,19 @@ export function endTurn(S: State, side: Side): GameEvent[] {
       if (h.st.root) { delete h.st.root; ev.push({ t: 'status', id: h.id, k: 'root' }); }
       // la parálisis dura hasta que el héroe juega una carta o termina su turno
       if (h.st.para) { delete h.st.para; ev.push({ t: 'status', id: h.id, k: 'para' }); }
+      if (h.st.wound) { delete h.st.wound; ev.push({ t: 'status', id: h.id, k: 'wound' }); }
     } else if (h.state === 'ghost') {
       h.ghost--;
       if (h.ghost <= 0) {
         h.state = 'out'; ev.push({ t: 'out', id: h.id });
-        const keep = (c: CardInst) => c.owner !== h.id; P.hand = P.hand.filter(keep); P.deck = P.deck.filter(keep); P.discard = P.discard.filter(keep);
+        const keep = (c: CardInst) => c.owner !== h.id;
+        P.hand = P.hand.filter(keep); P.deck = P.deck.filter(keep); P.discard = P.discard.filter(keep); P.prepared = P.prepared.filter(keep);
       }
     }
   }
   check(S, ev);
-  if (!S.over && side !== S.first && S.round >= S.rules.maxRounds) {
+  // sin sangrado, en la ronda tope gana quien tiene más vida total
+  if (!S.over && !S.rules.bleedFrom && side !== S.first && S.round >= S.rules.maxRounds) {
     const tot = (s: Side) => S.sides[s].heroes.reduce((a, h) => a + h.hp, 0), a = tot('p'), b = tot('e');
     S.over = { winner: a >= b ? 'p' : 'e', reason: 'rounds', totals: [a, b] };
     ev.push({ t: 'end', ...S.over });

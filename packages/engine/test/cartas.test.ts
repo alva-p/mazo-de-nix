@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { CARDS, endTurn, startTurn, targetsFor } from '../src';
+import { CARDS, endTurn, RULES, startTurn, targetsFor } from '../src';
 import { h, jugar, mesa, motivo } from './helpers';
 
 describe('cartas', () => {
@@ -231,5 +231,82 @@ describe('cálculo de daño', () => {
     const S = mesa(); h(S, 'e0').hp = 10; h(S, 'e0').st.poison = 2;
     jugar(S, 'p0', 'dardo', 'e0');
     expect(h(S, 'e0')).toMatchObject({ hp: 0, state: 'ghost', ghost: 2, st: {} });
+  });
+});
+
+describe('etapa 4 (reglas actuales)', () => {
+  const nueva = (p?: Parameters<typeof mesa>[0], e?: Parameters<typeof mesa>[1]) => mesa(p, e, RULES);
+  const turnoRival = (S: ReturnType<typeof mesa>) => { endTurn(S, 'p'); startTurn(S, 'e'); S.sides.e.mana = 10; S.sides.e.hand = []; };
+
+  it('Guerrero Enano: 450 de vida, inmune a Inmovilizado, sin bono de Orco', () => {
+    const S = nueva();
+    expect(h(S, 'p2')).toMatchObject({ race: 'enano', hp: 450, spd: 28 });
+    jugar(S, 'p2', 'tajo', 'e0'); expect(h(S, 'e0').hp).toBe(310);
+  });
+  it('Apuñalar: +30 % (antes 50 %)', () => {
+    const S = nueva(); h(S, 'e0').acted = true;
+    jugar(S, 'p0', 'apunalar', 'e0'); expect(h(S, 'e0').hp).toBe(380 - 117);
+  });
+  it('Chispa: 40, costo 0, la juega un Fantasma y no gasta el descuento del Gnomo', () => {
+    const S = nueva(); Object.assign(h(S, 'p0'), { hp: 0, state: 'ghost', ghost: 2 });
+    jugar(S, 'p0', 'chispa', 'e0');
+    expect([h(S, 'e0').hp, S.sides.p.mana, h(S, 'p0').gnomeUsed]).toEqual([340, 10, false]);
+  });
+  it('Plegaria: cura 20 y quita Parálisis', () => {
+    const S = nueva(); h(S, 'p2').hp = 300; h(S, 'p2').st.para = 1;
+    jugar(S, 'p1', 'plegaria', 'p2');
+    expect([h(S, 'p2').hp, h(S, 'p2').st.para]).toEqual([320, undefined]);
+  });
+  it('Golpe de pomo: 25 cuerpo a cuerpo y 15 de escudo', () => {
+    const S = nueva(); jugar(S, 'p0', 'pomo', 'e0');
+    expect([h(S, 'e0').hp, h(S, 'p0').shield]).toEqual([355, 15]);
+  });
+  it('Corte profundo: 20 y Herida (cura la mitad) hasta el final del turno del herido', () => {
+    const S = nueva(); jugar(S, 'p0', 'corteProfundo', 'e0');
+    expect([h(S, 'e0').hp, h(S, 'e0').st.wound]).toEqual([360, 1]);
+    turnoRival(S); h(S, 'e0').hp = 300;
+    jugar(S, 'e0', 'curarHeridas', 'e0'); expect(h(S, 'e0').hp).toBe(350); // 100 a la mitad
+    endTurn(S, 'e'); expect(h(S, 'e0').st.wound).toBeUndefined();
+  });
+  it('Contrahechizo: queda boca abajo y anula la próxima Arcana del rival, que la paga igual', () => {
+    const S = nueva();
+    const ev = jugar(S, 'p1', 'contrahechizo');
+    expect(ev).toEqual([{ t: 'prepare', side: 'p', hero: 'p1', uid: S.uid }]);
+    expect(S.sides.p.prepared.map((c) => c.card)).toEqual(['contrahechizo']);
+    turnoRival(S);
+    const ev2 = jugar(S, 'e0', 'descarga', 'p2');
+    expect(ev2).toContainEqual({ t: 'trigger', side: 'p', card: 'contrahechizo', on: 'e0' });
+    expect([h(S, 'p2').hp, S.sides.e.mana, S.sides.p.prepared.length]).toEqual([450, 8, 0]);
+    jugar(S, 'e0', 'descarga', 'p2'); expect(h(S, 'p2').hp).toBeLessThan(450);
+  });
+  it('Trampa de espinas: el que juega cuerpo a cuerpo recibe 60 e Inmovilizado; su carta igual sale', () => {
+    const S = nueva(); jugar(S, 'p1', 'trampaEspinas');
+    turnoRival(S);
+    jugar(S, 'e0', 'tajo', 'p0');
+    expect([h(S, 'e0').hp, h(S, 'e0').st.root, h(S, 'p0').hp]).toEqual([320, 1, 300 - Math.round(70 * .85)]);
+  });
+  it('Trampa de espinas que mata: la carta del rival se pierde', () => {
+    const S = nueva(); jugar(S, 'p1', 'trampaEspinas');
+    turnoRival(S); h(S, 'e0').hp = 10;
+    const ev = jugar(S, 'e0', 'tajo', 'p0');
+    expect(ev).toContainEqual(expect.objectContaining({ t: 'cast', fizzle: 1 }));
+    expect([h(S, 'e0').state, h(S, 'p0').hp]).toEqual(['ghost', 300]);
+  });
+  it('Último aliento: el aliado que iba a caer queda con 1', () => {
+    const S = nueva(); jugar(S, 'p1', 'ultimoAliento');
+    turnoRival(S); h(S, 'p0').hp = 50;
+    const ev = jugar(S, 'e0', 'luz', 'p0');
+    expect(ev).toContainEqual({ t: 'trigger', side: 'p', card: 'ultimoAliento', on: 'p0' });
+    expect(h(S, 'p0')).toMatchObject({ hp: 1, state: 'alive' });
+  });
+  it('preparadas: máximo 2, sin repetir, y se van si su dueño sale de la partida', () => {
+    const S = nueva();
+    jugar(S, 'p1', 'ultimoAliento');
+    expect(motivo(S, 'p1', 'ultimoAliento')).toBe('Ya tenés esa carta preparada');
+    jugar(S, 'p1', 'trampaEspinas');
+    expect(motivo(S, 'p0', 'contrahechizo')).toBe('Máximo 2 cartas preparadas');
+    Object.assign(h(S, 'p1'), { hp: 0, state: 'ghost', ghost: 1 });
+    endTurn(S, 'p');
+    expect(S.sides.p.prepared).toEqual([]);
   });
 });

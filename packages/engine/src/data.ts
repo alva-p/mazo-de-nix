@@ -2,7 +2,9 @@
 export type SchoolId = 'arcana' | 'acero' | 'sombra' | 'fe';
 export type RaceId = 'humano' | 'elfo' | 'elfoOscuro' | 'enano' | 'gnomo' | 'orco';
 export type ClassId = 'mago' | 'clerigo' | 'guerrero' | 'asesino' | 'druida' | 'paladin';
-export type StatusId = 'poison' | 'para' | 'root' | 'invis' | 'vuln' | 'bless' | 'rally' | 'taunt';
+export type StatusId = 'poison' | 'para' | 'root' | 'invis' | 'vuln' | 'bless' | 'rally' | 'taunt' | 'wound';
+/** Cartas preparadas: se juegan boca abajo y se activan solas en el turno del rival. */
+export type PrepTrigger = 'enemyArcana' | 'enemyMelee' | 'allyDying';
 export type Target = 'enemy' | 'ally' | 'allyGhost' | 'self' | 'enemies' | 'allies';
 export type Rarity = 'comun' | 'rara' | 'epica';
 
@@ -11,10 +13,12 @@ export interface Fx {
   poison?: number; cleansePoison?: number; lowBonus?: number; revive?: number; cleanseCC?: number;
   invis?: number; bonusActed?: number; taunt?: number; bonusCC?: number; rally?: number;
   healLowest?: number; root?: number; vuln?: number; bless?: number;
+  wound?: number; thorns?: number;
 }
 export interface CardDef {
   id: string; n: string; cost: number; dmg?: number; shield?: number; heal?: number;
   school: SchoolId; rar: Rarity; target: Target; melee?: number; fx: Fx; art: string; text: string; nuevo?: number;
+  prep?: PrepTrigger;
 }
 
 export const SCHOOLS: Record<SchoolId, { n: string; c: string; beats: SchoolId | null }> = {
@@ -65,7 +69,18 @@ export const CARDS: CardDef[] = [
   { id: 'tajo', n: 'Tajo', cost: 1, dmg: 70, shield: 20, school: 'acero', rar: 'comun', target: 'enemy', melee: 1, fx: {}, art: 'sword', text: 'Un golpe firme y sin vueltas.', nuevo: 1 },
   { id: 'embestida', n: 'Embestida', cost: 2, dmg: 70, school: 'acero', rar: 'rara', target: 'enemy', melee: 1, fx: { root: 1 }, art: 'burst', text: 'Inmoviliza al objetivo.', nuevo: 1 },
   { id: 'golpeSagrado', n: 'Golpe sagrado', cost: 2, dmg: 80, school: 'acero', rar: 'rara', target: 'enemy', melee: 1, fx: { healLowest: 40 }, art: 'sunhammer', text: 'Cura 40 a tu aliado con menos vida.', nuevo: 1 },
+  // etapa 4: costo 0 para las clases que no tenían (juegan como Fantasma)
+  { id: 'chispa', n: 'Chispa', cost: 0, dmg: 30, school: 'arcana', rar: 'comun', target: 'enemy', fx: {}, art: 'spark', text: 'Un destello arcano.' },
+  { id: 'plegaria', n: 'Plegaria', cost: 0, heal: 20, school: 'fe', rar: 'comun', target: 'ally', fx: { cleanseCC: 1 }, art: 'pray', text: 'Cura 20 y quita Parálisis e Inmovilizado a un aliado.' },
+  { id: 'pomo', n: 'Golpe de pomo', cost: 0, dmg: 25, shield: 15, school: 'acero', rar: 'comun', target: 'enemy', melee: 1, fx: {}, art: 'pommel', text: 'Golpe corto con la empuñadura.' },
+  { id: 'corteProfundo', n: 'Corte profundo', cost: 0, dmg: 20, school: 'sombra', rar: 'comun', target: 'enemy', melee: 1, fx: { wound: 1 }, art: 'cut', text: 'Deja Herido: cura 50 % menos hasta el final de su próximo turno.' },
+  // etapa 4: cartas preparadas
+  { id: 'contrahechizo', n: 'Contrahechizo', cost: 2, school: 'arcana', rar: 'rara', target: 'self', prep: 'enemyArcana', fx: {}, art: 'counter', text: 'Preparada. Anula la próxima carta de Arcana del rival (la paga igual).' },
+  { id: 'trampaEspinas', n: 'Trampa de espinas', cost: 1, school: 'sombra', rar: 'rara', target: 'self', prep: 'enemyMelee', fx: { thorns: 60, root: 1 }, art: 'thorns', text: 'Preparada. Cuando un enemigo juega cuerpo a cuerpo, recibe 60 y queda Inmovilizado.' },
+  { id: 'ultimoAliento', n: 'Último aliento', cost: 1, school: 'fe', rar: 'rara', target: 'self', prep: 'allyDying', fx: {}, art: 'lastbreath', text: 'Preparada. Cuando un aliado va a quedar Fantasma, queda con 1 de vida.' },
 ];
+export const EXTRA_CARDS: Partial<Record<ClassId, string[]>> = { mago: ['chispa'], clerigo: ['plegaria'], guerrero: ['pomo'], asesino: ['corteProfundo'] };
+export const PREP_CARDS: Partial<Record<ClassId, string[]>> = { mago: ['contrahechizo'], druida: ['trampaEspinas'], paladin: ['ultimoAliento'] };
 export const CARD: Record<string, CardDef> = Object.fromEntries(CARDS.map((c) => [c.id, c]));
 
 export const STATUS: Record<StatusId, { n: string; d: string }> = {
@@ -77,10 +92,43 @@ export const STATUS: Record<StatusId, { n: string; d: string }> = {
   bless: { n: 'Bendecido', d: 'Recibe 20 % menos de daño del próximo golpe.' },
   rally: { n: 'Furia', d: 'Su próximo ataque hace 20 % más de daño.' },
   taunt: { n: 'Juramento', d: 'Los ataques a un solo objetivo tienen que ir a este héroe.' },
+  wound: { n: 'Herida', d: 'Cura 50 % menos hasta el final de su próximo turno.' },
 };
 
 export interface Rules {
   startMana: number; manaPerTurn: number; maxMana: number; firstDraw: number; draw: number;
   maxHand: number; ghostTurns: number; maxRounds: number; poisonPerStack: number;
+  /** maná y robo del primer turno del que empieza */
+  firstMana: number; firstHand: number;
+  /** desde esta ronda cada héroe pierde bleedBase (+bleedStep por ronda) al empezar su turno; 0 = apagado y desempate por vida */
+  bleedFrom: number; bleedBase: number; bleedStep: number;
+  extraCards: boolean; prepCards: boolean; maxPrepared: number;
+  /** cambia la raza de una clase */
+  races: Partial<Record<ClassId, RaceId>>;
+  /** retoques de cartas para balance: { apunalar: { fx: { bonusActed: .3 } } } */
+  cardMods: Record<string, Partial<Omit<CardDef, 'fx'>> & { fx?: Fx }>;
 }
-export const RULES: Rules = { startMana: 3, manaPerTurn: 3, maxMana: 10, firstDraw: 5, draw: 4, maxHand: 10, ghostTurns: 2, maxRounds: 20, poisonPerStack: 6 };
+/** Reglas del prototipo, sin ningún cambio de la etapa 4. */
+export const PROTO_RULES: Rules = {
+  startMana: 3, manaPerTurn: 3, maxMana: 10, firstDraw: 5, draw: 4, maxHand: 10, ghostTurns: 2, maxRounds: 20, poisonPerStack: 6,
+  firstMana: 3, firstHand: 5, bleedFrom: 0, bleedBase: 20, bleedStep: 10, extraCards: false, prepCards: false, maxPrepared: 2, races: {}, cardMods: {},
+};
+/** Reglas actuales del juego. */
+export const RULES: Rules = {
+  ...PROTO_RULES,
+  firstMana: 2, firstHand: 4,
+  bleedFrom: 15,
+  extraCards: true, prepCards: true,
+  races: { guerrero: 'enano' },
+  cardMods: {
+    apunalar: { fx: { bonusActed: .3 }, text: '+30 % de daño si el objetivo jugó una carta en su último turno.' },
+    // iteración de balance (docs/sim/04-etapa4-acumulado.md)
+    dardo: { dmg: 100 },
+    chispa: { dmg: 40 },
+    contrahechizo: { cost: 1 },
+    luz: { dmg: 80, fx: { healLowest: 30 }, text: 'Cura 30 a tu aliado con menos vida.' },
+    curarHeridas: { heal: 100 },
+    flecha: { fx: { poison: 2 }, text: 'Aplica 2 de Veneno.' },
+    emboscada: { dmg: 90 },
+  },
+};

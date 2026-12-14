@@ -1,9 +1,10 @@
-import { newGame, playCard, startTurn, whyNot, hero, type ClassId, type Side, type State } from '../src';
+import { newGame, playCard, startTurn, whyNot, hero, PROTO_RULES, type ClassId, type Rules, type Side, type State } from '../src';
 
 // p0 Mago (Gnomo 300), p1 Clérigo (Humano 380), p2 Guerrero (Orco 420)
 // e0 Clérigo (Humano 380, Fe: neutro), e1 Druida (Elfo 340, Sombra), e2 Paladín (Enano 450, Acero)
-export function mesa(p: ClassId[] = ['mago', 'clerigo', 'guerrero'], e: ClassId[] = ['clerigo', 'druida', 'paladin']): State {
-  const S = newGame(p, e, 1);
+// Por defecto con las reglas del prototipo; las pruebas de la etapa 4 pasan las suyas.
+export function mesa(p: ClassId[] = ['mago', 'clerigo', 'guerrero'], e: ClassId[] = ['clerigo', 'druida', 'paladin'], rules: Partial<Rules> = PROTO_RULES): State {
+  const S = newGame(p, e, 1, { rules });
   startTurn(S, 'p');
   S.sides.p.hand = []; S.sides.e.hand = [];
   S.sides.p.mana = 10; S.sides.e.mana = 10;
