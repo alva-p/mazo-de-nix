@@ -1,0 +1,203 @@
+{
+  "_doc": "Todo el arte y el sonido del juego. El código nunca nombra archivos sueltos: los pide acá. Rutas relativas a assets/. Origen y licencia: Argentum Online Libre (AGPL-3.0), ver Creditos-AO.txt.",
+  "board": {
+    "background": "campo/plaza.webp"
+  },
+  "heroes": {
+    "mago": {
+      "portrait": "mago.jpg",
+      "walk": {
+        "you": "campo/mago-gnomo-you-0.png",
+        "foe": "campo/mago-gnomo-foe-1.png",
+        "frame": [
+          64,
+          72
+        ],
+        "frames": 6,
+        "fps": 7
+      }
+    },
+    "clerigo": {
+      "portrait": "clerigo.jpg"
+    },
+    "guerrero": {
+      "portrait": "guerrero.jpg",
+      "walk": {
+        "you": "campo/guerrero-enano-you-0.png",
+        "foe": "campo/guerrero-enano-foe-1.png",
+        "frame": [
+          64,
+          72
+        ],
+        "frames": 6,
+        "fps": 7
+      }
+    },
+    "asesino": {
+      "portrait": "asesino.jpg"
+    },
+    "druida": {
+      "portrait": "druida.jpg",
+      "walk": {
+        "you": "campo/druida-elfo-you-0.png",
+        "foe": "campo/druida-elfo-foe-1.png",
+        "frame": [
+          64,
+          72
+        ],
+        "frames": 6,
+        "fps": 7
+      }
+    },
+    "paladin": {
+      "portrait": "paladin.jpg",
+      "walk": {
+        "you": "campo/paladin-enano-you-0.png",
+        "foe": "campo/paladin-enano-foe-1.png",
+        "frame": [
+          64,
+          72
+        ],
+        "frames": 6,
+        "fps": 7
+      }
+    }
+  },
+  "fx": {
+    "apocalipsis": {
+      "sheet": "campo/fx-13.png",
+      "frame": [
+        145,
+        145
+      ],
+      "frames": 21,
+      "fps": 18,
+      "scale": 1.6,
+      "anchor": "bottom",
+      "sound": "catalogo/sonidos/27.wav",
+      "shake": true
+    },
+    "descarga": {
+      "sheet": "campo/fx-11.png",
+      "frame": [
+        128,
+        128
+      ],
+      "frames": 15,
+      "fps": 20,
+      "scale": 1,
+      "anchor": "bottom",
+      "sound": "catalogo/sonidos/113.wav"
+    },
+    "dardo": {
+      "sheet": "campo/fx-15.png",
+      "frame": [
+        15,
+        15
+      ],
+      "frames": 8,
+      "fps": 16,
+      "scale": 4,
+      "anchor": "center",
+      "sound": "catalogo/sonidos/114.wav"
+    }
+  },
+  "cards": {
+    "apocalipsis": {
+      "fxFrame": [
+        "apocalipsis",
+        12
+      ]
+    },
+    "descarga": {
+      "fxFrame": [
+        "descarga",
+        6
+      ]
+    },
+    "dardo": {
+      "icon": "16057.png"
+    },
+    "chispa": {
+      "icon": "16057.png"
+    },
+    "tormenta": {
+      "icon": "16057.png"
+    },
+    "paralizar": {
+      "icon": "25060.png"
+    },
+    "contrahechizo": {
+      "icon": "25060.png"
+    },
+    "curarHeridas": {
+      "icon": "25016.png"
+    },
+    "resucitar": {
+      "icon": "25016.png"
+    },
+    "luz": {
+      "icon": "25016.png"
+    },
+    "bendicion": {
+      "icon": "16004.png"
+    },
+    "plegaria": {
+      "icon": "16004.png"
+    },
+    "tajo": {
+      "icon": "16052.png"
+    },
+    "embestida": {
+      "icon": "20013.png"
+    },
+    "martillo": {
+      "icon": "16051.png"
+    },
+    "grito": {
+      "icon": "20011.png"
+    },
+    "pomo": {
+      "icon": "16055.png"
+    },
+    "flecha": {
+      "icon": "25068.png"
+    },
+    "apunalar": {
+      "icon": "25068.png"
+    },
+    "invisibilidad": {
+      "icon": "25068.png"
+    },
+    "emboscada": {
+      "icon": "16052.png"
+    },
+    "corteProfundo": {
+      "icon": "25068.png"
+    },
+    "enredadera": {
+      "icon": "16000.png"
+    },
+    "nube": {
+      "icon": "16000.png"
+    },
+    "curarVeneno": {
+      "icon": "16000.png"
+    },
+    "trampaEspinas": {
+      "icon": "16000.png"
+    },
+    "juramento": {
+      "icon": "20010.png"
+    },
+    "golpeSagrado": {
+      "icon": "16055.png"
+    },
+    "removerParalisis": {
+      "icon": "20010.png"
+    },
+    "ultimoAliento": {
+      "icon": "20010.png"
+    }
+  }
+}

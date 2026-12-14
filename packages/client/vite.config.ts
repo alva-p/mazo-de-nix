@@ -1,0 +1,3 @@
+import { defineConfig } from 'vite';
+// assets/ se sirve tal cual en la raíz: /manifest.json, /campo/..., /catalogo/sonidos/...
+export default defineConfig({ publicDir: '../../assets', build: { target: 'es2022' } });
