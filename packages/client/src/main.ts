@@ -150,10 +150,9 @@ function start(team: E.ClassId[], demo = false) {
 }
 async function myTurn(demo = false) {
   const ev = E.startTurn(S!, ME);
-  if (demo) { // prueba de Apocalipsis: la carta en mano y maná lleno
+  if (demo) { // prueba de Apocalipsis: la carta en mano con el maná normal (el Gnomo la paga 3)
     const mago = S!.sides[ME].heroes.find((h) => h.cls === 'mago')!;
     if (!S!.sides[ME].hand.some((c) => c.card === 'apocalipsis')) S!.sides[ME].hand.unshift({ uid: ++S!.uid, card: 'apocalipsis', owner: mago.id });
-    S!.sides[ME].mana = 10;
   }
   await animate(ev);
 }

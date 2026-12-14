@@ -108,10 +108,10 @@ describe('fin de partida', () => {
 });
 
 describe('etapa 4: turnos (reglas actuales)', () => {
-  it('el que empieza arranca con 2 de maná y 4 cartas; el otro con 3 y 5', () => {
+  it('el que empieza arranca con 3 de maná y 4 cartas; el otro con 4 y 5', () => {
     const S = newGame(['mago', 'clerigo', 'guerrero'], ['clerigo', 'druida', 'paladin'], 7);
-    startTurn(S, 'p'); expect([S.sides.p.mana, S.sides.p.hand.length]).toEqual([2, 4]);
-    endTurn(S, 'p'); startTurn(S, 'e'); expect([S.sides.e.mana, S.sides.e.hand.length]).toEqual([3, 5]);
+    startTurn(S, 'p'); expect([S.sides.p.mana, S.sides.p.hand.length]).toEqual([3, 4]);
+    endTurn(S, 'p'); startTurn(S, 'e'); expect([S.sides.e.mana, S.sides.e.hand.length]).toEqual([4, 5]);
   });
   it('desde la ronda 15 cada héroe pierde 20 al empezar su turno, +10 por ronda; sin desempate en la 20', () => {
     const S = newGame(['mago', 'clerigo', 'guerrero'], ['clerigo', 'druida', 'paladin'], 7);

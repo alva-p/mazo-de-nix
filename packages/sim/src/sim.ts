@@ -44,7 +44,7 @@ if (values.compare) {
   const steps: [string, Partial<Rules>][] = [
     ['Prototipo', {}],
     ['+ Guerrero Enano', { races: RULES.races }],
-    ['+ Empieza con 2 y 4', { firstMana: RULES.firstMana, firstHand: RULES.firstHand }],
+    ['+ Maná inicial 3 / 4 y robo 4 / 5', { startMana: RULES.startMana, firstMana: RULES.firstMana, firstHand: RULES.firstHand }],
     ['+ Sangrado desde la 15', { bleedFrom: RULES.bleedFrom }],
     ['+ Cartas de costo 0 (con Herida y Plegaria)', { extraCards: true }],
     ['+ Apuñalar 30 %', { cardMods: { apunalar: RULES.cardMods.apunalar } }],
