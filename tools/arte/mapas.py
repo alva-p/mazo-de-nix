@@ -1,7 +1,6 @@
-"""Dibuja fondos de mesa a partir de los mapas de AO (formato de aoweb).
+"""Lee y dibuja mapas de AO (formato de aoweb). Los fondos de la mesa los arma campo.py.
 
-AO_VENDOR=<aoweb>/frontend/public python3 tools/arte/mapas.py            genera los fondos de ESCENAS
-AO_VENDOR=... python3 tools/arte/mapas.py --vista 34 61 40                mapas enteros achicados, para elegir recortes
+AO_VENDOR=<aoweb>/frontend/public python3 tools/arte/mapas.py --vista 34 61 40    mapas enteros achicados, para elegir lugares
 """
 import json
 import os
@@ -12,28 +11,14 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(__file__))
 import ao  # noqa: E402
 
-ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'assets')
-# id, nombre a mostrar, mapa, recorte en baldosas (x, y, ancho, alto); x e y empiezan en 1
-ESCENAS = [
-    ('ullathorpe', 'Ullathorpe', 1, (30, 30, 30, 14)),
-    ('nix', 'Nix', 34, (8, 28, 30, 14)),
-    ('muelle', 'Muelle de Banderbill', 61, (50, 38, 30, 14)),
-    ('catacumbas', 'Catacumbas', 42, (17, 69, 30, 14)),
-    ('inferno', 'Dungeon Inferno', 184, (28, 22, 30, 14)),
-    ('veriil', 'Dungeon Veriil', 145, (33, 17, 30, 14)),
-    ('minas', 'Minas de Hierro', 33, (13, 15, 30, 14)),
-    ('cementerio', 'Cementerio de Viejas Glorias', 159, (30, 30, 30, 14)),
-]
-
-
 def load_map(mid):
     with open(os.path.join(ao.VENDOR, 'maps', f'mapa_{mid}.json'), encoding='utf-8') as f:
         m = json.load(f)
     W, H = m['w'], m['h']
     tiles = {}
     i = 0
-    for x in range(1, W + 1):
-        for y in range(1, H + 1):
+    for y in range(1, H + 1):  # aoweb guarda fila por fila (exportFrontendOptimizedMaps.ts); al revés el mapa sale transpuesto
+        for x in range(1, W + 1):
             v = m['d'][i]
             i += 1
             if v == 0:
@@ -111,19 +96,8 @@ def paste_clip(out, im, px, py):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) > 2 and sys.argv[1] == '--vista':
-        dest = os.environ.get('VISTA_DIR', '.')
-        for mid in sys.argv[2:]:
-            im = render(int(mid))
-            im.convert('RGB').resize((800, 800), Image.LANCZOS).save(os.path.join(dest, f'mapa-{mid}.jpg'), quality=85)
-            print('vista', mid)
-    else:
-        os.makedirs(os.path.join(ROOT, 'mapas'), exist_ok=True)
-        index = []
-        for sid, name, mid, box in ESCENAS:
-            path = f'mapas/{sid}.webp'
-            render(mid, box).save(os.path.join(ROOT, path), lossless=False, quality=88)
-            index.append({'id': sid, 'name': name, 'background': path, 'map': mid})
-            print(sid, name)
-        with open(os.path.join(ROOT, 'mapas', 'mapas.json'), 'w', encoding='utf-8') as f:
-            json.dump(index, f, ensure_ascii=False, indent=1)
+    dest = os.environ.get('VISTA_DIR', '.')
+    for mid in sys.argv[2:] if len(sys.argv) > 2 and sys.argv[1] == '--vista' else []:
+        im = render(int(mid))
+        im.convert('RGB').resize((800, 800), Image.LANCZOS).save(os.path.join(dest, f'mapa-{mid}.jpg'), quality=85)
+        print('vista', mid)

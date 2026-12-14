@@ -15,9 +15,12 @@ export interface Manifest {
   fx: Record<string, Fx>;
   sounds: Record<string, string>;
   cards: Record<string, CardArt>;
-  maps: { id: string; name: string; background: string; map: number }[];
+  maps: MapInfo[];
 }
 
+
+// campo de batalla: fondo y, en baldosas del fondo, lo que se ve (x, y, ancho, alto) y dónde para cada héroe ([x, y, en barco])
+export type MapInfo = { id: string; name: string; background: string; map: number; size: XY; view: Box; you: [number, number, number][]; foe: [number, number, number][] };
 
 export let M: Manifest;
 export const setManifest = (m: Manifest) => { M = m; };

@@ -77,20 +77,23 @@ http://localhost:5173/muestra.html muestra todo el arte y el sonido del juego: c
 
   | Campo | Mapa |
   |---|---|
-  | Ullathorpe (la fuente) | 1 |
-  | Nix (con el cartel de bienvenida) | 34 |
-  | Muelle de Banderbill (con barco) | 61 |
+  | Ullathorpe (claro del bosque) | 1 |
+  | Nix | 34 |
+  | Muelle de Banderbill (tu equipo en el muelle, el rival en barcas) | 61 |
   | Catacumbas | 42 |
   | Dungeon Inferno | 184 |
-  | Dungeon Veriil (con agua) | 145 |
+  | Dungeon Veriil (en tierra y en barcas) | 145 |
   | Minas de Hierro | 33 |
   | Cementerio de Viejas Glorias | 159 |
 
-  En la pantalla de elección se elige el campo o "Al azar".
+  En la pantalla de elección se elige el campo o "Al azar". El campo va en escala de AO: cada héroe parado en una baldosa real, sin pisar paredes, lava ni cosas que lo tapen; en el agua va entero arriba de una Barca. Los carteles de nombre y vida van chicos, debajo de los pies como en AO.
+  - Los mapas se leían transpuestos (aoweb guarda fila por fila): de ahí salían los "píxeles raros" en el piso. Arreglado.
+  - Falta: acomodar el campo para el celular parado (entra, pero queda chico y los carteles se enciman).
 - **Herramientas** para regenerar el arte (`tools/arte/`):
   - `ao.py`: compone personajes y efectos con las tablas de aoweb. Los gráficos que aoweb no trae los baja del cliente de AO Libre.
   - `heroes.py`: genera las piezas de equipo por vista, con sus cuadros, y qué puede usar cada clase.
-  - `mapas.py`: dibuja los fondos. Con `--vista` muestra mapas enteros para elegir recortes.
+  - `mapas.py`: lee y dibuja mapas. Con `--vista` muestra mapas enteros.
+  - `campo.py`: arma los fondos de la mesa, la baldosa de cada héroe y la Barca. Con `--buscar <campo>` propone otro lugar del mapa y con `--prueba DIR` dibuja los héroes encima.
   - `manifest.py`: genera las tiras de efectos y escribe el manifiesto.
 
   Se corren con `AO_VENDOR=<aoweb>/frontend/public python3 tools/arte/<script>.py`.

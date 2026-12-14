@@ -2,7 +2,7 @@
 // Modo práctica: el motor corre en el navegador y el rival es botPlan. Todo el arte sale de /manifest.json.
 import * as E from '@te/engine';
 import './style.css';
-import { animLayers, cardFace, figure, M, setManifest, type CardArt, type Gear, type Manifest, type Slot, type View } from './figuras';
+import { type MapInfo, animLayers, cardFace, figure, M, setManifest, type CardArt, type Gear, type Manifest, type Slot, type View } from './figuras';
 
 const ME: E.Side = 'p', BOT: E.Side = 'e';
 const app = document.getElementById('app')!, fxLayer = document.getElementById('fx')!, toastEl = document.getElementById('toast')!;
@@ -15,7 +15,7 @@ let picked: E.ClassId[] = ['mago', 'clerigo', 'guerrero'];
 let selected: number | null = null;
 let busy = false;
 let muted = false;
-let mapPick = 'azar', board = '';
+let mapPick = 'azar', field: MapInfo, K = 2; // K: píxeles de pantalla por píxel de AO
 // equipo elegido por clase para tus héroes (solo aspecto); el rival usa el de arranque
 const gear: Record<string, Gear> = JSON.parse(localStorage.getItem('te-equipo') ?? '{}');
 let editing: string | null = null;
@@ -59,7 +59,7 @@ function toast(msg: string) {
 const gearOf = (cls: string) => ({ ...M.heroes[cls].default, ...Object.fromEntries(Object.entries(gear[cls] ?? {}).filter(([s, n]) => n === null || M.heroes[cls].opciones?.[s as Slot]?.includes(n as number))) });
 const heroGear = (h: E.Hero) => h.state !== 'alive' ? M.heroes.fantasma.default : h.side === ME ? gearOf(h.cls) : M.heroes[h.cls].default;
 const viewOf = (h: E.Hero): View => h.side === ME ? 'you' : 'foe';
-const heroSprite = (h: E.Hero) => figure(heroGear(h), viewOf(h), Number(h.id.slice(1)) + (h.side === ME ? 0 : 3));
+const heroSprite = (h: E.Hero) => figure(heroGear(h), viewOf(h), Number(h.id.slice(1)) + (h.side === ME ? 0 : 3), K);
 // pasa por los cuadros de las piezas pedidas de un héroe y vuelve al cuadro quieto
 async function animFig(id: string, slots: Slot[], ms = 65) {
   const el = heroEl(id)?.querySelector<HTMLElement>('.fig > i'), h = E.hero(S!, id);
@@ -196,7 +196,7 @@ function start(team: E.ClassId[], demo = false) {
   const seed = (Math.random() * 2 ** 32) >>> 0; // shortcut: semilla local; en online la elige el servidor
   const r = E.rngFrom(seed), foe = [...E.CLASS_IDS].sort(() => r() - .5).slice(0, 3);
   S = E.newGame(team, foe, seed, { first: demo || r() < .5 ? ME : BOT });
-  board = (M.maps.find((m) => m.id === mapPick) ?? M.maps[Math.floor(Math.random() * M.maps.length)]).background;
+  field = M.maps.find((m) => m.id === mapPick) ?? M.maps[Math.floor(Math.random() * M.maps.length)];
   botRand = E.rngFrom(seed ^ 0x9e3779b9);
   log.length = 0; selected = null; busy = false;
   render();
@@ -280,8 +280,10 @@ function cycle(cls: string, s: Slot, d: number) {
 function heroHTML(h: E.Hero, targets: string[]) {
   const isTarget = targets.includes(h.id), name = E.CLASSES[h.cls].n;
   const chips = Object.entries(h.st).map(([k, v]) => `<span class="chip st-${k}" title="${E.STATUS[k as E.StatusId].d}">${E.STATUS[k as E.StatusId].n}${k === 'poison' ? ' ' + v : ''}</span>`).join('');
-  return `<button class="hero ${h.state}${isTarget ? ' target' : ''}${h.st.invis ? ' invis' : ''}" data-id="${h.id}" ${isTarget ? '' : 'tabindex="-1"'} aria-label="${name}${h.side === ME ? '' : ' rival'}: ${h.hp} de ${h.max}">
-    ${heroSprite(h)}
+  const [tx, ty, boat] = field[h.side === ME ? 'you' : 'foe'][Number(h.id.slice(1))];
+  const barca = boat ? `<span class="barca" style="background-image:url(equipo/barca-${viewOf(h)}.png)"></span>` : '';
+  return `<button class="hero ${h.state}${isTarget ? ' target' : ''}${h.st.invis ? ' invis' : ''}${boat ? ' onboat' : ''}" style="--tx:${tx};--ty:${ty}" data-id="${h.id}" ${isTarget ? '' : 'tabindex="-1"'} aria-label="${name}${h.side === ME ? '' : ' rival'}: ${h.hp} de ${h.max}">
+    ${barca}${heroSprite(h)}${barca.replace('barca"', 'barca proa"')}
     <span class="plate"><b>${name}</b><span class="bar"><i style="width:${h.hp / h.max * 100}%"></i></span>
     <span class="hp">${h.state === 'ghost' ? `Fantasma · ${souls(h.ghost)}` : h.state === 'out' ? 'Fuera' : `${h.hp}/${h.max}`}${h.shield ? ` <em>🛡 ${h.shield}</em>` : ''}</span>
     <span class="chips">${chips}</span></span></button>`;
@@ -299,7 +301,7 @@ function render() {
   const sel = selected != null ? P.hand.find((c) => c.uid === selected) : undefined;
   const targets = sel ? E.targetsFor(S, ME, sel) : [];
   const mine = S.turn === ME && !busy && !S.over;
-  app.innerHTML = `<div class="board" style="--bg:url(${board})">
+  app.innerHTML = `<div class="board" style="--bg:url(${field.background})">
     <header class="top">
       <span class="round">Ronda <b>${S.round}</b>${S.rules.bleedFrom && S.round >= S.rules.bleedFrom ? ' <em>Sangrado</em>' : ''}</span>
       <span class="turn ${mine ? 'mine' : ''}">${S.over ? 'Fin' : S.turn === ME ? 'Tu turno' : 'Turno del rival'}</span>
@@ -324,7 +326,21 @@ function render() {
   // el cartel de fin es parte de la mesa: si se dibujara aparte, el próximo render lo borraría
   if (S.over) app.querySelector<HTMLElement>('[data-again]')!.focus();
   const lg = app.querySelector('.log'); if (lg) lg.scrollTop = lg.scrollHeight;
+  fitField();
 }
+// el fondo y los héroes en escala de AO: lo que se ve del mapa (field.view) entra entero en el campo
+function fitField() {
+  const b = app.querySelector<HTMLElement>('.board'), f = app.querySelector<HTMLElement>('.field');
+  if (!b || !f) return;
+  const r = f.getBoundingClientRect(), br = b.getBoundingClientRect(), [vx, vy, vw, vh] = field.view;
+  const k = Math.max(.5, Math.floor(Math.min(r.width / (vw * 32), r.height / (vh * 32)) * 4) / 4);
+  if (k !== K) { K = k; render(); return; } // las figuras se arman en píxeles: con otra escala hay que redibujarlas
+  const ox = r.width / 2 - (vx + vw / 2) * 32 * k, oy = r.height / 2 - (vy + vh / 2) * 32 * k;
+  f.style.cssText = `--k:${k};--ox:${ox}px;--oy:${oy}px`;
+  b.style.backgroundSize = `auto, ${field.size[0] * 32 * k}px ${field.size[1] * 32 * k}px`;
+  b.style.backgroundPosition = `0 0, ${r.left - br.left + ox}px ${r.top - br.top + oy}px`;
+}
+addEventListener('resize', () => { if (S && !busy) render(); });
 
 // ---------- entrada ----------
 app.addEventListener('click', (ev) => {
