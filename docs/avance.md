@@ -1,6 +1,6 @@
 # Tres Estandartes · avance
 
-Última actualización: 13/12/2026.
+Última actualización: 14/12/2026.
 
 ## Cómo probarlo
 
@@ -11,7 +11,7 @@ npm test           # 66 pruebas del motor
 npm run sim -- --n 50 --compare   # simulación de balance (partidas bot contra bot)
 ```
 
-`assets/avance.html` (abierto desde el servidor de desarrollo) muestra todas las figuras, efectos con sonido y mapas.
+http://localhost:5173/muestra.html muestra todo el arte y el sonido del juego: clases, todo el equipo que puede usar cada una, cartas con su efecto y sonido, sonidos y mapas. Sale del manifiesto, así que lo nuevo aparece solo.
 
 ## Lo que se hizo hoy
 
@@ -40,20 +40,23 @@ npm run sim -- --n 50 --compare   # simulación de balance (partidas bot contra 
   - Las 6 clases quedan entre 46 y 53 %.
 
 ### Lo visual (todo sale de `assets/manifest.json`)
-- **Figuras de las 6 clases**, armadas con piezas reales de AO: cuerpo, cabeza, arma, escudo y casco.
+- **Figuras de las 6 clases**, armadas con piezas reales de AO: cuerpo, cabeza, arma, escudo y casco. Equipo de arranque:
 
   | Clase | Raza | Equipo |
   |---|---|---|
   | Mago | Gnomo | Túnica de mago oscuro, vara, sombrero |
-  | Clérigo | Humano | Manto de sacerdote, garrote |
-  | Guerrero | Enano | Placas, hacha, escudo de hierro, casco |
-  | Asesino | Elfo oscuro | Túnica negra, cuchillas, capucha |
+  | Clérigo | Humano | Manto de sacerdote, Mazo del Juicio |
+  | Guerrero | Enano | Placas, Espada Mata Dragones, escudo de hierro, casco |
+  | Asesino | Elfo oscuro | Túnica negra, Daga +4, Casco de Lobo |
   | Druida | Elfo | Brial del bosque, bastón |
-  | Paladín | Enano | Placas, martillo, escudo imperial, casco de plata |
+  | Paladín | Humano | Placas, martillo, escudo imperial, casco de plata |
 
   - Están **quietas** y solo "respiran", cada una a destiempo.
   - Las tuyas miran a la derecha y las del rival a la izquierda.
-- **Caras para elegir**: entre 5 y 8 por clase, de hombre y de mujer de la misma raza (99 imágenes en total). Se cambian con las flechas ‹ › de la pantalla de elección y se usan en la partida.
+- **Equipo para elegir** con el lápiz de cada clase en la pantalla de elección: ropa, cara, casco, arma y escudo. Es solo aspecto y queda guardado en el navegador.
+  - Cada clase ve lo que AO le permite usar (`obj.dat` de AO Libre: clases prohibidas y armaduras para Enano/Gnomo): entre 36 y 62 ropas, 5 a 8 caras, 5 a 7 cascos, 7 a 22 armas y hasta 7 escudos.
+  - Las piezas se apilan en el navegador (255 piezas en `assets/equipo/`), así que cualquier combinación sale sin dibujarla antes.
+- **Animaciones con el arma**: en un golpe el héroe camina hasta el objetivo con los cuadros de caminar de AO, pega con el movimiento del arma y del escudo (el mismo que AO muestra al atacar) y vuelve. Al lanzar un hechizo se alza y mueve el arma (báculo, vara, martillo).
 - **Fantasma de AO**: aparece flotando cuando un héroe cae y suena la muerte de AO.
 - **Efecto y sonido de AO para las 30 cartas**. Cada carta usa el hechizo de AO Libre más parecido:
 
@@ -86,7 +89,7 @@ npm run sim -- --n 50 --compare   # simulación de balance (partidas bot contra 
   En la pantalla de elección se elige el campo o "Al azar".
 - **Herramientas** para regenerar el arte (`tools/arte/`):
   - `ao.py`: compone personajes y efectos con las tablas de aoweb. Los gráficos que aoweb no trae los baja del cliente de AO Libre.
-  - `heroes.py`: genera las figuras y las caras.
+  - `heroes.py`: genera las piezas de equipo por vista, con sus cuadros, y qué puede usar cada clase.
   - `mapas.py`: dibuja los fondos. Con `--vista` muestra mapas enteros para elegir recortes.
   - `manifest.py`: genera las tiras de efectos y escribe el manifiesto.
 
@@ -102,10 +105,24 @@ npm run sim -- --n 50 --compare   # simulación de balance (partidas bot contra 
 ## Lo que falta
 
 ### Pendiente inmediato
-1. **Sonido real de Apocalipsis.** Hoy suena el WAV 27 de AO Libre. Falta la muestra que ibas a mandar: dejala en la carpeta del proyecto y la comparo con las versiones de AO Libre, aoweb y Tierras del Sur.
-2. **Balance de cartas.** El balance por clase y por quién empieza está bien, pero falta mirar carta por carta: cuáles se juegan siempre, cuáles nunca y el costo contra el efecto. `npm run sim` ya cuenta todo esto; falta agregar uso y victorias por carta.
-3. **Mano llena.** Con 8 o más cartas la última queda tapada por "Terminar turno": hay que achicar las cartas o abanicarlas.
-4. **Celular.** El tablero se adapta pero no está probado en pantallas chicas.
+1. **Cazador y Bardo**: propuesta de cartas en la conversación del 14/12, falta el visto bueno.
+2. **Balance carta por carta.** `npm run sim` ya muestra cuánto se juega cada carta y cuánto gana el lado que la juega (`docs/sim/06-paladin-humano-cartas.md`). Para decidir:
+   - **Apocalipsis**: se juega en el 54 % de las partidas y, cuando se juega, ese lado gana el 42 % contra 54 % cuando no. Agotarse cuesta más de lo que rinde.
+   - **Paralizar**: se juega en el 52 % y no mejora la victoria (46 % contra 48 %).
+   - **Grito de guerra**: el Guerrero gana el 66 % de las partidas en que no lo juega. El bot lo usa cuando no tiene nada mejor; puede ser más un problema del bot que de la carta.
+   - **Curar veneno** y **Trampa de espinas** se juegan poco (58 % y 53 %), sin efecto claro.
+
+### Hecho el 14/12
+- **Paladín humano**: 380 de vida, velocidad 35 y +10 % de escudo, en lugar de enano. Usa las mismas Placas Completas +2 en su versión para humanos y tiene 7 caras humanas. En 20.000 partidas gana el **48,9 %**; como enano ganaba el 51,5 %.
+- **Mano llena**: si las cartas no entran, se superponen como un abanico; la elegida pasa adelante.
+- **Celular**:
+  - Cartas más chicas y los tres héroes de cada equipo en fila.
+  - Celular parado: el rival arriba y tus héroes abajo, cerca de la mano.
+  - Celular acostado: los dos equipos en una sola fila.
+  - Probado con partidas completas en 360×640, 390×844 y 844×390, y en la compu, sin errores.
+- **Sonido de Apocalipsis**: ahora es el del video que pasó el usuario (FuriusAO, "Apoca al hilo", segundos 7,3 a 8,9), en `assets/sonidos/apocalipsis.wav`. La voz y la música de la canción de fondo se sacaron con Demucs (separador de pistas); puede quedar algo de la batería de la canción. Antes era el WAV 27 de AO Libre.
+- **Elfo oscuro sin ropas de piel blanca**: el Asesino ya no puede elegir ropas que muestran mucha piel clara (Ropa de Pordiosero, Vestimentas Olímpicas (H), Ropa de Explorador Élfico, Cota de Piquero). `heroes.py` cuenta la piel clara de cada ropa y saca las que pasan de 40 puntos; las manos solas no cuentan. Un equipo guardado que ya no se permite vuelve al de siempre.
+- **Equipo para elegir, animaciones con el arma y página de muestra** (ver "Lo visual").
 
 ### Ideas de mecánica (de Axie Origins y Kojin Arena, sin copiar)
 - **Mantener los turnos alternados.** Son más claros y ya están balanceados.
@@ -115,7 +132,8 @@ npm run sim -- --n 50 --compare   # simulación de balance (partidas bot contra 
 - El sangrado de la ronda 15 ya cumple el papel de la "luna de sangre" de Axie. Ver con partidas reales si arranca demasiado tarde.
 
 ### Más personajes
-- **Hoy:** las caras son solo de aspecto.
+- **Hoy:** cara, ropa y equipo se eligen, pero son solo aspecto. A futuro, que el equipo se gane o se compre.
+- **Idea del 14/12: desbloquear aspectos ganando.** Ropas, cascos y armas que se van habilitando a medida que ganás partidas con esa clase. Así también podrían volver las ropas de piel blanca para el elfo oscuro como premio, si se quiere.
 - **Próximo paso:** elegir **raza por clase**, por ejemplo un Mago humano o elfo. Requiere:
   - Cuerpos de raza alta y baja (AO tiene ropas distintas para Enano/Gnomo).
   - Que el motor reciba la raza elegida. Ya lo soporta con `races` en las reglas.
@@ -135,4 +153,5 @@ npm run sim -- --n 50 --compare   # simulación de balance (partidas bot contra 
 
 ## Licencias
 - Gráficos y sonidos de **Argentum Online Libre** y **aoweb**. Damián Catanzaro confirmó que los gráficos son libres, y AO Libre se publica bajo AGPL-3.0. Ver `assets/Creditos-AO.txt` y `LICENSE`.
+- **Sonido de Apocalipsis**: recortado de un video de YouTube de FuriusAO. No es de AO Libre y no sabemos su licencia: antes de publicar el juego, confirmarla o volver al WAV 27.
 - **No se usan** los recursos de Noland Studios (`ao-org/Recursos`, CC BY-NC-ND).

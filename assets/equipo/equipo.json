@@ -1,0 +1,4785 @@
+{
+ "_doc": "Generado por tools/arte/heroes.py. frames = cuadros por vista (you, foe, front); ancla = cuánto correr cabeza y casco sobre ese cuerpo.",
+ "size": [
+  80,
+  100
+ ],
+ "tile": [
+  24,
+  76
+ ],
+ "piezas": {
+  "cuerpo": {
+   "1": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Vestimentas Comunes",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "2": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Vestimentas Comunes",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "3": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Vestimentas Comunes",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "8": {
+    "frames": [
+     3,
+     3,
+     3
+    ],
+    "n": "Fantasma",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "22": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Cuero",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "23": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica de Mago Oscuro",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "34": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica de Gnomo",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "35": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Ropa de Clan",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "38": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica Antigua",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "45": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Placas Completa",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "46": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica de Mago",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "47": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Ropa de Pordiosero",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "48": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de las Sombras",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "49": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica Azul",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "50": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica Roja Burda",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "52": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Ropa de Enano",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "54": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Placas Completa",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "56": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica de Druida",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "57": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Cota de Mallas",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "61": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica de Archimago Imperial",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "62": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura Nobilisima",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "63": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica Real Pretoriana",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "64": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura Real",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "77": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura Legionaria",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "79": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica de Monje",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "81": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura Legionaria",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "89": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Dragon",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "91": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Dragon",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "92": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Manto de Sacerdote del Imperio",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "93": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Manto de Noble",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "94": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura Legendaria",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "95": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Ropa de Estilo",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "98": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Placas Azul",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "100": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Ropa de Minero",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "101": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica Celestial",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "102": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura Real",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "105": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura Escarlata",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "106": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de la Cienaga",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "107": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Placas de Gala",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "110": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Ceramica",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "111": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Ropa de Campesino",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "112": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Ropa de Campesino",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "117": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Ropa Violeta",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "126": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Ropa Legendaria",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "130": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica Legendaria",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "131": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Gran Sacerdotisa Imperial",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "133": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica de Mago del Imperio",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "134": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Manto de Sacerdote Demoniaco",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "135": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica Roja Especial",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "136": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica Combinada",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "140": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica Negra",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "156": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Cota de Mallas",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "157": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Cuero",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "159": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica de Mago",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "160": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica de Monje",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "162": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura Infame",
+    "ancla": {
+     "you": [
+      0,
+      -2
+     ],
+     "foe": [
+      0,
+      -2
+     ],
+     "front": [
+      0,
+      -2
+     ]
+    }
+   },
+   "163": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Minusculo Pandemonium",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "164": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Ilustre Caballero",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "165": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica Avernal Reducida",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "166": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica Palatina Reducida",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "167": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica Egregia de Mago Oscuro",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "168": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura Lobrega",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "169": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Gran Sacerdote Demoniaco",
+    "ancla": {
+     "you": [
+      0,
+      -2
+     ],
+     "foe": [
+      0,
+      -2
+     ],
+     "front": [
+      0,
+      -2
+     ]
+    }
+   },
+   "170": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura Lobrega",
+    "ancla": {
+     "you": [
+      0,
+      -2
+     ],
+     "foe": [
+      0,
+      -2
+     ],
+     "front": [
+      0,
+      -2
+     ]
+    }
+   },
+   "171": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica Conspicua de Mago Imperial",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "172": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Gran Sacerdote Imperial",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "174": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Vestimenta Imperial",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "175": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Vestimenta Imperial",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "176": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Vestimenta Legionaria",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "177": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Vestimenta Legionaria",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "178": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Ilustre Caballero",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "179": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura Nobilisima",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "180": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Vestimenta de Noble",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "191": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Placas Completa +2",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "192": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Placas Completa +1",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "194": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Placas Completa +1",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "195": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Placas Completa +2",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "255": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Vestimenta de Game Master",
+    "ancla": {
+     "you": [
+      0,
+      -6
+     ],
+     "foe": [
+      0,
+      -6
+     ],
+     "front": [
+      0,
+      -6
+     ]
+    }
+   },
+   "278": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Atuendo de Gnomo",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "280": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Barragan Compuesto",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "281": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Ropaje de Eremita",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "282": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Gaban de Cuero Reducido",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "283": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Cota de Peto Purpura",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "286": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Cotas Livianas",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "287": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Cota de Mallas Enteriza",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "290": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Alifafe de Serpiente",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "291": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Ropaje de Aldeano",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "292": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Vestimenta Elegante",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "294": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Vestimenta Verde de Poblador",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "296": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Vestimenta Bordo de Poblador",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "297": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica Sirica Elegante",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "299": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Traje de Noble",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "309": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Toga de Aprendiz",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "310": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Sotana de Gran Hechicero",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "311": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica de Gran Hechicero",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "312": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica de Gala Roja",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "313": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Placas de Gala",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "314": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Anillas Con Manto Verde",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "315": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Cota de Anillas Compuesta",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "317": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Campeon",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "318": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Suprema Armadura Dorada",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "320": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Cuero de Oso Pardo",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "321": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura Liviana de Hierro",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "329": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Anillas Livianas de Aventurero",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "333": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Cota de Piquero",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "337": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Cotas de Manto Marron",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "339": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Brial del Bosque",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "342": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Manto del Dragon",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "344": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Combate Liviana (EO)",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "346": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Habito de Ritual de Hombre",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "348": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Ropa de Explorador Elfico",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "351": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Vestimentas de Poblador Elfico",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "353": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Habito Liviano de Ritual",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "356": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Placas Livianas Thor",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "357": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura Pesada de Hierro y Bronce",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "359": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura Grabada Completa",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "360": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Antigua Armadura Dorada",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "361": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Ropa de Viajero",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "362": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura Metal Oscuro",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "363": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica Dorada de Gala",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "365": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica de Mahal",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "366": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Cota de Mallas Larga",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "367": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Capa de Monje Cocida con Mithril",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "370": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Vestimenta Comun",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "371": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Tunica Elegante",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "374": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Ropaje de Luchador de Las Minas",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "376": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Ropas de Buscador",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "378": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura Maghtere Roja (EO)",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "379": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Harapos de la Cueva (EO)",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "380": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Vestimenta Esclava (EO)",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "381": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Piwafwi de Fuego (EO)",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "382": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura Melee de Explorador (EO)",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "384": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Piwafwi Alto Narbondel (EO)",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "390": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Sobrevesta Elfica",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "479": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Vestimentas Olimpicas (EO)",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "482": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Vestimentas Olimpicas (E)",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "484": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Vestimentas Olimpicas (H)",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "486": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Vestimentas Olimpicas (G)",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "488": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Asesino de 2da Jerarquia",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "496": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Clerigo de 2da Jerarquia",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "498": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Druida de 2da Jerarquia",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "501": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Guerrero de 2da Jerarquia",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "505": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Mago de 2da Jerarquia",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "506": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Paladin de 2da Jerarquia",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "510": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Asesino de 2da Jerarquia",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "518": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Clerigo de 2da Jerarquia",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "520": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Druida de 2da Jerarquia",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   },
+   "523": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Guerrero de 2da Jerarquia",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "527": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Mago de 2da Jerarquia",
+    "ancla": {
+     "you": [
+      0,
+      6
+     ],
+     "foe": [
+      0,
+      6
+     ],
+     "front": [
+      0,
+      6
+     ]
+    }
+   },
+   "528": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Armadura de Paladin de 2da Jerarquia",
+    "ancla": {
+     "you": [
+      0,
+      -4
+     ],
+     "foe": [
+      0,
+      -4
+     ],
+     "front": [
+      0,
+      -4
+     ]
+    }
+   }
+  },
+  "cabeza": {
+   "1": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 1"
+   },
+   "2": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 2"
+   },
+   "3": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 3"
+   },
+   "5": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 5"
+   },
+   "6": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 6"
+   },
+   "7": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 7"
+   },
+   "9": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 9"
+   },
+   "12": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 12"
+   },
+   "70": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 70"
+   },
+   "71": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 71"
+   },
+   "72": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 72"
+   },
+   "73": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 73"
+   },
+   "74": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 74"
+   },
+   "75": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 75"
+   },
+   "76": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 76"
+   },
+   "101": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 101"
+   },
+   "103": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 103"
+   },
+   "105": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 105"
+   },
+   "110": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 110"
+   },
+   "113": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 113"
+   },
+   "170": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 170"
+   },
+   "172": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 172"
+   },
+   "176": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 176"
+   },
+   "201": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 201"
+   },
+   "203": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 203"
+   },
+   "207": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 207"
+   },
+   "270": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 270"
+   },
+   "274": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 274"
+   },
+   "301": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 301"
+   },
+   "303": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 303"
+   },
+   "305": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 305"
+   },
+   "313": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 313"
+   },
+   "370": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 370"
+   },
+   "374": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 374"
+   },
+   "401": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 401"
+   },
+   "403": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 403"
+   },
+   "405": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 405"
+   },
+   "410": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 410"
+   },
+   "470": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 470"
+   },
+   "472": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 472"
+   },
+   "474": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Cara 474"
+   },
+   "500": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Fantasma"
+   }
+  },
+  "casco": {
+   "1": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Casco de Hierro"
+   },
+   "3": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Sombrero de Aprendiz"
+   },
+   "4": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Sombrero de Mago"
+   },
+   "5": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Laureles"
+   },
+   "6": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Casco de Hierro Completo"
+   },
+   "7": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Sombrero Magico"
+   },
+   "8": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Casco de Plata"
+   },
+   "11": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Casco de Lobo"
+   },
+   "12": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Casco de Oso"
+   },
+   "13": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Casco de Tigre"
+   },
+   "14": {
+    "frames": [
+     1,
+     1,
+     1
+    ],
+    "n": "Casco de Aguila"
+   }
+  },
+  "arma": {
+   "1": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Espada Dos Manos"
+   },
+   "3": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Hacha Larga de Guerra"
+   },
+   "4": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Garrote"
+   },
+   "5": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Cimitarra"
+   },
+   "7": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Arco Compuesto"
+   },
+   "9": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Baston Nudoso"
+   },
+   "12": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Daga"
+   },
+   "13": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Espada de Plata"
+   },
+   "14": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Espada Corta"
+   },
+   "15": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Espada Mata Dragones"
+   },
+   "19": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Hacha de Barbaro"
+   },
+   "21": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Espada Larga"
+   },
+   "24": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Hacha de Guerra Dos Filos"
+   },
+   "25": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Hacha"
+   },
+   "27": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Katana"
+   },
+   "28": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Martillo de Guerra"
+   },
+   "32": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Mazo del Juicio"
+   },
+   "34": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Daga +1"
+   },
+   "35": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Daga +2"
+   },
+   "36": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Daga +3"
+   },
+   "40": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Arco Simple"
+   },
+   "41": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Arco Simple"
+   },
+   "42": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Arco Simple Reforzado"
+   },
+   "43": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Arco Simple Reforzado"
+   },
+   "44": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Arco Compuesto Reforzado"
+   },
+   "48": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Daga"
+   },
+   "49": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Daga +1"
+   },
+   "50": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Daga +2"
+   },
+   "51": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Daga +3"
+   },
+   "52": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Daga +4"
+   },
+   "54": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Katana"
+   },
+   "55": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Espada Vikinga"
+   },
+   "58": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Vara de Mago"
+   },
+   "59": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Arco Compuesto"
+   },
+   "60": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Vara de Fresno"
+   },
+   "61": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Baston Nudoso"
+   },
+   "62": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Baculo Engarzado"
+   },
+   "63": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Espada de Plata"
+   },
+   "64": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Espada Corta"
+   },
+   "65": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Espada Mata Dragones"
+   },
+   "66": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Espada Dos Manos"
+   },
+   "67": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Hacha Larga de Guerra"
+   },
+   "70": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Garrote"
+   },
+   "71": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Cimitarra"
+   },
+   "72": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Espada Larga"
+   }
+  },
+  "escudo": {
+   "1": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Escudo Imperial"
+   },
+   "3": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Escudo de Tortuga"
+   },
+   "4": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Escudo de Hierro"
+   },
+   "5": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Escudo Legionario RM"
+   },
+   "6": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Escudo de Plata"
+   },
+   "7": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Escudo Real"
+   },
+   "9": {
+    "frames": [
+     5,
+     5,
+     6
+    ],
+    "n": "Escudo Legionario"
+   }
+  }
+ },
+ "clases": {
+  "mago": {
+   "default": {
+    "cuerpo": 23,
+    "cabeza": 401,
+    "arma": 58,
+    "casco": 7
+   },
+   "opciones": {
+    "cuerpo": [
+     23,
+     52,
+     95,
+     135,
+     133,
+     91,
+     136,
+     159,
+     160,
+     175,
+     177,
+     171,
+     167,
+     180,
+     34,
+     311,
+     278,
+     296,
+     294,
+     281,
+     291,
+     292,
+     297,
+     299,
+     309,
+     310,
+     312,
+     370,
+     371,
+     374,
+     361,
+     360,
+     376,
+     363,
+     365,
+     482,
+     486,
+     505,
+     527
+    ],
+    "cabeza": [
+     401,
+     403,
+     405,
+     410,
+     470,
+     472,
+     474
+    ],
+    "casco": [
+     7,
+     3,
+     4,
+     5,
+     14
+    ],
+    "arma": [
+     58,
+     48,
+     64,
+     49,
+     50,
+     51,
+     65,
+     12,
+     60,
+     61,
+     62
+    ],
+    "escudo": []
+   }
+  },
+  "clerigo": {
+   "default": {
+    "cuerpo": 92,
+    "cabeza": 1,
+    "arma": 32
+   },
+   "opciones": {
+    "cuerpo": [
+     92,
+     22,
+     1,
+     2,
+     3,
+     35,
+     50,
+     45,
+     46,
+     49,
+     79,
+     57,
+     38,
+     194,
+     195,
+     89,
+     100,
+     111,
+     126,
+     130,
+     134,
+     140,
+     101,
+     47,
+     63,
+     174,
+     176,
+     172,
+     169,
+     61,
+     178,
+     162,
+     255,
+     329,
+     315,
+     321,
+     337,
+     339,
+     314,
+     320,
+     333,
+     317,
+     318,
+     342,
+     390,
+     351,
+     353,
+     348,
+     346,
+     56,
+     496,
+     518,
+     484
+    ],
+    "cabeza": [
+     1,
+     3,
+     5,
+     7,
+     70,
+     72,
+     74,
+     76
+    ],
+    "casco": [
+     6,
+     1,
+     8,
+     5,
+     14,
+     11
+    ],
+    "arma": [
+     32,
+     21,
+     12,
+     27,
+     24,
+     14,
+     34,
+     35,
+     36,
+     4,
+     5,
+     28,
+     15,
+     41,
+     7,
+     43,
+     1
+    ],
+    "escudo": [
+     4,
+     6,
+     1,
+     3,
+     5,
+     9,
+     7
+    ]
+   }
+  },
+  "guerrero": {
+   "default": {
+    "cuerpo": 54,
+    "cabeza": 301,
+    "arma": 65,
+    "escudo": 4,
+    "casco": 1
+   },
+   "opciones": {
+    "cuerpo": [
+     54,
+     52,
+     81,
+     192,
+     191,
+     91,
+     95,
+     102,
+     110,
+     112,
+     117,
+     135,
+     136,
+     156,
+     157,
+     159,
+     160,
+     175,
+     177,
+     179,
+     168,
+     166,
+     165,
+     164,
+     163,
+     180,
+     34,
+     311,
+     278,
+     296,
+     294,
+     281,
+     291,
+     292,
+     282,
+     290,
+     297,
+     299,
+     280,
+     309,
+     286,
+     283,
+     312,
+     287,
+     370,
+     371,
+     374,
+     361,
+     360,
+     376,
+     359,
+     363,
+     356,
+     362,
+     365,
+     367,
+     366,
+     357,
+     482,
+     486,
+     501,
+     523
+    ],
+    "cabeza": [
+     301,
+     303,
+     305,
+     313,
+     370,
+     374
+    ],
+    "casco": [
+     1,
+     6,
+     8,
+     5,
+     14,
+     11
+    ],
+    "arma": [
+     65,
+     72,
+     25,
+     48,
+     66,
+     55,
+     54,
+     67,
+     24,
+     19,
+     64,
+     49,
+     50,
+     70,
+     71,
+     63,
+     40,
+     59,
+     12,
+     42,
+     44,
+     1
+    ],
+    "escudo": [
+     4,
+     6,
+     1,
+     3,
+     5,
+     9,
+     7
+    ]
+   }
+  },
+  "asesino": {
+   "default": {
+    "cuerpo": 140,
+    "cabeza": 201,
+    "arma": 52,
+    "casco": 11
+   },
+   "opciones": {
+    "cuerpo": [
+     140,
+     22,
+     1,
+     2,
+     3,
+     35,
+     50,
+     46,
+     49,
+     48,
+     79,
+     57,
+     77,
+     38,
+     100,
+     111,
+     126,
+     130,
+     64,
+     62,
+     131,
+     89,
+     63,
+     174,
+     176,
+     170,
+     61,
+     255,
+     329,
+     315,
+     321,
+     337,
+     339,
+     314,
+     320,
+     390,
+     351,
+     353,
+     346,
+     380,
+     379,
+     378,
+     344,
+     381,
+     382,
+     384,
+     56,
+     479,
+     101,
+     488,
+     510
+    ],
+    "cabeza": [
+     201,
+     203,
+     207,
+     270,
+     274
+    ],
+    "casco": [
+     11,
+     6,
+     1,
+     8,
+     5,
+     14
+    ],
+    "arma": [
+     52,
+     21,
+     12,
+     27,
+     14,
+     34,
+     35,
+     36,
+     4,
+     5,
+     28,
+     15,
+     41,
+     7,
+     43,
+     1,
+     32
+    ],
+    "escudo": [
+     3,
+     1,
+     5,
+     9,
+     7
+    ]
+   }
+  },
+  "druida": {
+   "default": {
+    "cuerpo": 339,
+    "cabeza": 101,
+    "arma": 9
+   },
+   "opciones": {
+    "cuerpo": [
+     339,
+     22,
+     1,
+     2,
+     3,
+     35,
+     50,
+     46,
+     49,
+     79,
+     92,
+     38,
+     111,
+     126,
+     130,
+     134,
+     140,
+     101,
+     47,
+     63,
+     174,
+     176,
+     172,
+     169,
+     61,
+     255,
+     320,
+     390,
+     351,
+     353,
+     348,
+     346,
+     56,
+     498,
+     520,
+     484
+    ],
+    "cabeza": [
+     101,
+     103,
+     105,
+     110,
+     113,
+     170,
+     172,
+     176
+    ],
+    "casco": [
+     5,
+     14,
+     11,
+     12,
+     13
+    ],
+    "arma": [
+     9,
+     12,
+     14,
+     34,
+     35,
+     36,
+     15
+    ],
+    "escudo": []
+   }
+  },
+  "paladin": {
+   "default": {
+    "cuerpo": 195,
+    "cabeza": 9,
+    "arma": 28,
+    "escudo": 1,
+    "casco": 8
+   },
+   "opciones": {
+    "cuerpo": [
+     195,
+     22,
+     1,
+     2,
+     3,
+     35,
+     50,
+     45,
+     46,
+     49,
+     79,
+     57,
+     77,
+     38,
+     194,
+     89,
+     93,
+     94,
+     98,
+     100,
+     105,
+     106,
+     107,
+     111,
+     126,
+     130,
+     64,
+     140,
+     62,
+     131,
+     47,
+     63,
+     174,
+     176,
+     170,
+     61,
+     178,
+     162,
+     255,
+     329,
+     315,
+     321,
+     337,
+     314,
+     333,
+     313,
+     317,
+     318,
+     342,
+     390,
+     351,
+     353,
+     348,
+     346,
+     56,
+     101,
+     506,
+     528,
+     484
+    ],
+    "cabeza": [
+     9,
+     2,
+     6,
+     12,
+     71,
+     73,
+     75
+    ],
+    "casco": [
+     8,
+     6,
+     1,
+     5,
+     14,
+     11
+    ],
+    "arma": [
+     28,
+     21,
+     25,
+     12,
+     1,
+     27,
+     3,
+     24,
+     19,
+     14,
+     34,
+     35,
+     36,
+     4,
+     5,
+     15,
+     13,
+     41,
+     7,
+     43,
+     32
+    ],
+    "escudo": [
+     1,
+     4,
+     6,
+     3,
+     5,
+     9,
+     7
+    ]
+   }
+  },
+  "fantasma": {
+   "default": {
+    "cuerpo": 8,
+    "cabeza": 500
+   }
+  }
+ }
+}

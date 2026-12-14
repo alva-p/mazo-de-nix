@@ -121,7 +121,7 @@ describe('etapa 4: turnos (reglas actuales)', () => {
     const ev = startTurn(S, 'p'); // ronda 15
     expect(ev.filter((e) => e.t === 'hit')).toHaveLength(3);
     expect(S.sides.p.heroes.map((x) => x.hp)).toEqual([280, 360, 430]);
-    endTurn(S, 'p'); startTurn(S, 'e'); expect(S.sides.e.heroes.map((x) => x.hp)).toEqual([360, 320, 430]);
+    endTurn(S, 'p'); startTurn(S, 'e'); expect(S.sides.e.heroes.map((x) => x.hp)).toEqual([360, 320, 360]) // Paladín humano: 380 - 20;
     endTurn(S, 'e'); startTurn(S, 'p'); expect(S.sides.p.heroes.map((x) => x.hp)).toEqual([250, 330, 400]); // ronda 16: 30
     S.round = 20; endTurn(S, 'p'); startTurn(S, 'e'); endTurn(S, 'e');
     expect(S.over).toBeNull();

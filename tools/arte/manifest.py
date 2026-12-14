@@ -10,7 +10,6 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import ao  # noqa: E402
-from heroes import FACES, HEROES  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'assets')
 SND = 'catalogo/sonidos/{}.wav'
@@ -32,7 +31,7 @@ CARDS = {
     'dardo': dict(fx=15, wav=114, on='target'),                  # Dardo Mágico
     'descarga': dict(fx=11, wav=113, on='target'),               # Descarga Eléctrica
     'paralizar': dict(fx=8, wav=16, on='target'),                # Paralizar
-    'apocalipsis': dict(fx=13, wav=27, on='target', shake=True),  # Apocalipsis
+    'apocalipsis': dict(fx=13, file='sonidos/apocalipsis.wav', on='target', shake=True),  # recortado del video que pasó el usuario (FuriusAO, seg. 7,2)
     'tormenta': dict(fx=7, wav=69, on='foes'),                   # Tormenta de Fuego
     'chispa': dict(fx=10, wav=111, on='target'),                 # Proyectil Mágico
     'contrahechizo': dict(fx=3, wav=16, on='trigger'),           # El Ojo del Demiurgo, al activarse
@@ -89,35 +88,39 @@ def main():
             c['sound'] = SND.format(a['wav'])
         if 'sound' in a:
             c['sound'] = SND.format(SOUNDS[a['sound']])
+        if 'file' in a:
+            c['sound'] = a['file']
         art = ART[cid]
         c['art'] = {'icon': f'{art[1]}.png'} if art[0] == 'icon' else {'fx': str(art[1]), 'frame': art[2]}
         cards[cid] = c
 
-    heroes = {}
-    for name in HEROES:
-        heroes[name] = {
-            'figure': {k: f'heroes/{name}-{k}.png' for k in ('front', 'you', 'foe')},
-            'size': [80, 100], 'tile': [24, 76], 'crop': [20, 46, 40, 54],  # crop: la parte de la imagen que ocupa la figura
-        }
-        if name in FACES:  # la primera cara es la figura de arriba
-            heroes[name]['faces'] = [heroes[name]['figure']] + [
-                {k: f'heroes/caras/{name}-{hd}-{k}.png' for k in ('front', 'you', 'foe')} for hd in FACES[name][1:]]
+    eq = json.load(open(os.path.join(ROOT, 'equipo', 'equipo.json'), encoding='utf-8'))  # de heroes.py
+    heroes = eq['clases']
+    for name, h in heroes.items():
         if os.path.exists(os.path.join(ROOT, f'{name}.jpg')):
-            heroes[name]['portrait'] = f'{name}.jpg'
+            h['portrait'] = f'{name}.jpg'
+    equipo = {
+        'path': 'equipo/{tipo}-{n}-{vista}.png', 'size': eq['size'], 'tile': eq['tile'],
+        # crop: la caja que ocupa la figura en la mesa; draw: lo que se dibuja (más grande, para que el arma no se corte al pegar)
+        'crop': [20, 46, 40, 54], 'draw': [4, 30, 72, 70],
+        'piezas': eq['piezas'],
+    }
 
     manifest = {
         '_doc': 'Todo el arte y el sonido del juego: el código nunca nombra archivos sueltos. Rutas relativas a assets/. '
                 'Generado por tools/arte/manifest.py. Origen: Argentum Online Libre y aoweb (gráficos libres, AGPL-3.0); ver Creditos-AO.txt.',
         'view': 'front',
         'heroes': heroes,
+        'equipo': equipo,
         'fx': fx,
         'sounds': {k: SND.format(v) for k, v in SOUNDS.items()},
         'cards': cards,
         'maps': json.load(open(os.path.join(ROOT, 'mapas', 'mapas.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'mapas', 'mapas.json')) else [],
     }
-    for h in heroes.values():
-        for f in h.get('faces', [h['figure']]):
-            assert all(os.path.exists(os.path.join(ROOT, v)) for v in f.values()), f
+    for tipo, ps in equipo['piezas'].items():
+        for n in ps:
+            for vista in ('you', 'foe', 'front'):
+                assert os.path.exists(os.path.join(ROOT, equipo['path'].format(tipo=tipo, n=n, vista=vista))), (tipo, n, vista)
     for k, v in manifest['sounds'].items():
         assert os.path.exists(os.path.join(ROOT, v)), v
     for c in cards.values():

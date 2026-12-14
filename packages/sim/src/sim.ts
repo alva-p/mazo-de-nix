@@ -4,7 +4,7 @@
 // Cada cruce de equipos (20 × 20) se juega n veces; empieza siempre el equipo A, como en el prototipo.
 import { writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
-import { autoplay, CLASS_IDS, CLASSES, PROTO_RULES, RULES, type ClassId, type Rules } from '@te/engine';
+import { autoplay, CLASS_IDS, CLASSES, PROTO_RULES, RULES, cardOf, classCards, newGame, type ClassId, type Rules } from '@te/engine';
 
 const { values } = parseArgs({ options: {
   n: { type: 'string', default: '10' }, set: { type: 'string', multiple: true, default: [] }, out: { type: 'string' },
@@ -15,13 +15,26 @@ const n = Number(values.n);
 const teams: ClassId[][] = [];
 for (let a = 0; a < 6; a++) for (let b = a + 1; b < 6; b++) for (let c = b + 1; c < 6; c++) teams.push([CLASS_IDS[a], CLASS_IDS[b], CLASS_IDS[c]]);
 
-interface Result { total: number; first: number; byRounds: number; draws: number; rounds: number; cls: Record<string, number>; teamWins: Record<string, number>; secs: number }
+// por clase:carta, contando cada lado de cada partida en que la clase juega
+interface CardStat { games: number; played: number; plays: number; winPlayed: number; winNot: number }
+interface Result { total: number; first: number; byRounds: number; draws: number; rounds: number; cls: Record<string, number>; teamWins: Record<string, number>; cards: Record<string, CardStat>; secs: number }
 function run(rules: Rules): Result {
   const wins = Object.fromEntries(CLASS_IDS.map((c) => [c, 0])), games = { ...wins }, teamWins: Record<string, number> = {};
+  const cards: Record<string, CardStat> = {};
   let total = 0, first = 0, byRounds = 0, draws = 0, rounds = 0, seed = 1;
   const t0 = Date.now();
   for (const A of teams) for (const B of teams) for (let k = 0; k < n; k++) {
-    const S = autoplay(A, B, seed++, { rules });
+    const used = { p: new Map<string, number>(), e: new Map<string, number>() };
+    const S = autoplay(A, B, seed, { rules }, undefined, (S, side, c) => {
+      const key = S.sides[side].heroes.find((h) => h.id === c.owner)!.cls + ':' + c.card;
+      used[side].set(key, (used[side].get(key) ?? 0) + 1);
+    });
+    seed++;
+    for (const [side, team] of [['p', A], ['e', B]] as const) for (const cls of team) for (const card of classCards(S.rules, cls)) {
+      const key = cls + ':' + card, st = (cards[key] ??= { games: 0, played: 0, plays: 0, winPlayed: 0, winNot: 0 }), u = used[side].get(key) ?? 0, won = S.over?.winner === side;
+      st.games++; st.plays += u;
+      if (u) { st.played++; if (won) st.winPlayed++; } else if (won) st.winNot++;
+    }
     total++; rounds += S.round; [...A, ...B].forEach((c) => games[c]++);
     if (!S.over) { draws++; continue; } // tope de 200 turnos de autoplay
     if (S.over.winner === 'p') first++;
@@ -31,7 +44,7 @@ function run(rules: Rules): Result {
     teamWins[W.join('+')] = (teamWins[W.join('+')] ?? 0) + 1;
   }
   const cls = Object.fromEntries(CLASS_IDS.map((c) => [c, wins[c] / games[c]]));
-  return { total, first: first / total, byRounds: byRounds / total, draws: draws / total, rounds: rounds / total, cls, teamWins, secs: (Date.now() - t0) / 1000 };
+  return { total, first: first / total, byRounds: byRounds / total, draws: draws / total, rounds: rounds / total, cls, teamWins, cards, secs: (Date.now() - t0) / 1000 };
 }
 
 const pct = (x: number) => (x * 100).toFixed(1) + ' %';
@@ -85,6 +98,15 @@ if (values.compare) {
     ...CLASS_IDS.map((c) => `| ${CLASSES[c].n} | ${pct(r.cls[c])}${flag(r.cls[c], .45, .55)} |`), '',
     `Mejores equipos: ${ranked.slice(0, 3).map(([t, w]) => `${name(t)} (${w})`).join(', ')}`, '',
     `Peores equipos: ${ranked.slice(-3).map(([t, w]) => `${name(t)} (${w})`).join(', ')}`, '',
+    `## Cartas`, '',
+    `Por partida en que juega la clase. "Gana" es la victoria del lado que la tiene, según si la jugó al menos una vez o nunca:`,
+    `jugarla en partidas largas sube su número, así que sirve para comparar cartas de la misma clase, no como verdad absoluta.`, '',
+    `| Clase | Carta | Costo | Veces por partida | Se juega en | Gana si la juega | Gana si no |`, `| --- | --- | --- | --- | --- | --- | --- |`,
+    ...Object.entries(r.cards).map(([key, st]) => {
+      const [cls, card] = key.split(':'), c = cardOf(newGame([], [], 0, { rules }), card);
+      return `| ${CLASSES[cls as ClassId].n} | ${c.n} | ${c.cost} | ${(st.plays / st.games).toFixed(2)} | ${pct(st.played / st.games)} | ${st.played ? pct(st.winPlayed / st.played) : '-'} | ${st.played < st.games ? pct(st.winNot / (st.games - st.played)) : '-'} |`;
+    }).sort(),
+    '',
   ].join('\n');
 }
 

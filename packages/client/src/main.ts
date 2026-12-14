@@ -2,27 +2,13 @@
 // Modo práctica: el motor corre en el navegador y el rival es botPlan. Todo el arte sale de /manifest.json.
 import * as E from '@te/engine';
 import './style.css';
-
-type XY = [number, number];
-interface Fx { sheet: string; frame: XY; frames: number; fps: number; offset: XY }
-interface CardArt {
-  fx?: string; on?: 'target' | 'self' | 'foes' | 'allies' | 'healed' | 'trigger'; melee?: boolean; hit?: string; shake?: boolean; sound?: string;
-  art: { icon?: string; fx?: string; frame?: number };
-}
-interface Manifest {
-  heroes: Record<string, { figure: Record<'front' | 'you' | 'foe', string>; faces?: Record<'front' | 'you' | 'foe', string>[]; size: XY; tile: XY; crop: [number, number, number, number]; portrait?: string }>;
-  fx: Record<string, Fx>;
-  sounds: Record<string, string>;
-  cards: Record<string, CardArt>;
-  maps: { id: string; name: string; background: string; map: number }[];
-}
+import { animLayers, figure, M, setManifest, type CardArt, type Gear, type Manifest, type Slot, type View } from './figuras';
 
 const ME: E.Side = 'p', BOT: E.Side = 'e';
 const app = document.getElementById('app')!, fxLayer = document.getElementById('fx')!, toastEl = document.getElementById('toast')!;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
 
-let M: Manifest;
 let S: E.State | null = null;
 let botRand: () => number;
 let picked: E.ClassId[] = ['mago', 'clerigo', 'guerrero'];
@@ -30,7 +16,10 @@ let selected: number | null = null;
 let busy = false;
 let muted = false;
 let mapPick = 'azar', board = '';
-const face: Record<string, number> = {}; // cara elegida por clase (solo para tus héroes)
+// equipo elegido por clase para tus héroes (solo aspecto); el rival usa el de arranque
+const gear: Record<string, Gear> = JSON.parse(localStorage.getItem('te-equipo') ?? '{}');
+let editing: string | null = null;
+const SLOTS: [Slot, string][] = [['cuerpo', 'Ropa'], ['cabeza', 'Cara'], ['casco', 'Casco'], ['arma', 'Arma'], ['escudo', 'Escudo']];
 const log: string[] = [];
 
 // ---------- texto ----------
@@ -74,14 +63,16 @@ function cardArt(id: string) {
   if (a?.icon) return `<img src="${a.icon}" alt="">`;
   return '';
 }
-const Z = 3;
-// figura quieta de AO; solo "respira" con CSS. El fantasma reemplaza a la clase mientras el héroe está caído.
-function figure(cls: string, view: 'front' | 'you' | 'foe', slot = 0, z = Z, f = 0) {
-  const a = M.heroes[cls], [cx, cy, cw, ch] = a.crop, src = (a.faces?.[f] ?? a.figure)[view];
-  return `<span class="fig" style="width:${cw * z}px;height:${ch * z}px;background-image:url(${src});background-size:${a.size[0] * z}px ${a.size[1] * z}px;background-position:-${cx * z}px -${cy * z}px;animation-delay:-${slot * .83}s"></span>`;
+// lo guardado que ya no está entre las opciones (p. ej. ropas sacadas al elfo oscuro) vuelve al de siempre
+const gearOf = (cls: string) => ({ ...M.heroes[cls].default, ...Object.fromEntries(Object.entries(gear[cls] ?? {}).filter(([s, n]) => n === null || M.heroes[cls].opciones?.[s as Slot]?.includes(n as number))) });
+const heroGear = (h: E.Hero) => h.state !== 'alive' ? M.heroes.fantasma.default : h.side === ME ? gearOf(h.cls) : M.heroes[h.cls].default;
+const viewOf = (h: E.Hero): View => h.side === ME ? 'you' : 'foe';
+const heroSprite = (h: E.Hero) => figure(heroGear(h), viewOf(h), Number(h.id.slice(1)) + (h.side === ME ? 0 : 3));
+// pasa por los cuadros de las piezas pedidas de un héroe y vuelve al cuadro quieto
+async function animFig(id: string, slots: Slot[], ms = 65) {
+  const el = heroEl(id)?.querySelector<HTMLElement>('.fig > i'), h = E.hero(S!, id);
+  if (el && !reduced) await animLayers(el, heroGear(h), viewOf(h), slots, ms);
 }
-const heroSprite = (h: E.Hero) => figure(h.state === 'alive' ? h.cls : 'fantasma', h.side === ME ? 'you' : 'foe', Number(h.id.slice(1)) + (h.side === ME ? 0 : 3), Z,
-  h.side === ME ? face[h.cls] ?? 0 : 0);
 function playSound(src?: string) {
   if (!src || muted) return;
   const a = new Audio(src); a.volume = .7; a.play().catch(() => {});
@@ -90,7 +81,7 @@ function playSound(src?: string) {
 async function playFx(key: string, id: string) {
   const f = M.fx[key], fig = heroEl(id)?.querySelector('.fig');
   if (!f || !fig) return;
-  const a = M.heroes[E.hero(S!, id).cls], r = fig.getBoundingClientRect(), z = r.width / a.crop[2];
+  const a = M.equipo, r = fig.getBoundingClientRect(), z = r.width / a.crop[2];
   const s = z * (Math.max(...f.frame) < 48 ? 2 : 1), W = f.frame[0] * s, H = f.frame[1] * s; // los efectos chicos se agrandan para que se lean
   const x = r.left + (a.tile[0] - a.crop[0] + f.offset[0]) * z + (f.frame[0] * z - W) / 2;
   const y = r.top + (a.tile[1] - a.crop[1] + f.offset[1]) * z + (f.frame[1] * z - H) / 2;
@@ -115,12 +106,25 @@ async function lunge(from: string, to: string, hit: string | undefined, missed: 
   const a = fig.getBoundingClientRect(), b = tg.getBoundingClientRect();
   const dx = (b.left - a.left) * .72, dy = (b.top - a.top) * .72;
   el.style.zIndex = '5';
-  await fig.animate([{ transform: 'none' }, { transform: `translate(${dx * -.06}px,${dy * -.06}px)`, offset: .35 }, { transform: `translate(${dx}px,${dy}px)` }],
-    { duration: 330, easing: 'ease-in', fill: 'forwards' }).finished;
+  const walk: Slot[] = ['cuerpo', 'arma', 'escudo'];
+  await Promise.all([animFig(from, walk, 66), fig.animate([{ transform: 'none' }, { transform: `translate(${dx * -.06}px,${dy * -.06}px)`, offset: .35 }, { transform: `translate(${dx}px,${dy}px)` }],
+    { duration: 330, easing: 'ease-in', fill: 'forwards' }).finished]);
+  // el golpe: el arma y el escudo hacen su movimiento de AO y el impacto cae a la mitad
+  const swing = animFig(from, ['arma', 'escudo'], 55);
+  await sleep(140);
   if (!missed) { playSound(hit); slash(to); }
-  await sleep(110);
-  await fig.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 280, easing: 'ease-out', fill: 'forwards' }).finished;
+  await swing;
+  await Promise.all([animFig(from, walk, 56), fig.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 280, easing: 'ease-out', fill: 'forwards' }).finished]);
   el.style.zIndex = '';
+}
+// lanzar una carta que no es cuerpo a cuerpo: el héroe se alza un poco y mueve el arma (el báculo, la vara, el martillo)
+async function castPose(id: string) {
+  const fig = heroEl(id)?.querySelector<HTMLElement>('.fig');
+  if (!fig || reduced) return;
+  const up = fig.animate([{ transform: 'none' }, { transform: 'translateY(-7px) scale(1.04)', offset: .4 }, { transform: 'translateY(-7px) scale(1.04)', offset: .8 }, { transform: 'none' }],
+    { duration: 520, easing: 'ease-out' });
+  await animFig(id, ['arma', 'escudo'], 70);
+  await up.finished;
 }
 function slash(id: string) {
   const r = heroEl(id)?.querySelector('.fig')?.getBoundingClientRect(); if (!r) return;
@@ -168,6 +172,7 @@ async function animate(ev: E.GameEvent[]) {
     heroEl(cast.hero)?.classList.add('acting');
     const a = M.cards[cast.card] ?? { art: {} };
     if (a.melee && cast.target) await lunge(cast.hero, cast.target, M.sounds[a.hit ?? 'impacto'], ev.some((e) => e.t === 'miss'));
+    else await castPose(cast.hero);
     playSound(a.sound);
     if (a.fx) {
       if (a.shake && !reduced) app.querySelector('.board')?.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(-6px,3px)' }, { transform: 'translate(5px,-4px)' }, { transform: 'translate(-3px,2px)' }, { transform: 'translate(0,0)' }], { duration: 500, delay: 450, iterations: 2 });
@@ -245,16 +250,38 @@ function selectScreen() {
     <h1>Tres Estandartes</h1><p>Elegí tres héroes para tu compañía.</p>
     <div class="picks">${E.CLASS_IDS.map((id) => {
       const c = E.CLASSES[id], race = E.RULES.races[id] ?? c.race;
-      return `<button class="pick" data-pick="${id}" aria-pressed="${picked.includes(id)}"><span class="stage">${figure(id, 'front', E.CLASS_IDS.indexOf(id), Z, face[id] ?? 0)}${(M.heroes[id].faces?.length ?? 0) > 1
-        ? `<span class="faces"><span role="button" tabindex="0" data-face="${id}" data-d="-1" aria-label="Cara anterior">‹</span><small>Cara ${(face[id] ?? 0) + 1}/${M.heroes[id].faces!.length}</small><span role="button" tabindex="0" data-face="${id}" data-d="1" aria-label="Cara siguiente">›</span></span>` : ''}</span><b>${c.n}</b><small>${E.RACES[race].n} · ${E.SCHOOLS[c.school].n} · ${E.RACES[race].hp} de vida</small></button>`;
+      return `<div class="pickwrap"><button class="pick" data-pick="${id}" aria-pressed="${picked.includes(id)}"><span class="stage">${figure(gearOf(id), 'front', E.CLASS_IDS.indexOf(id))}</span><b>${c.n}</b><small>${E.RACES[race].n} · ${E.SCHOOLS[c.school].n} · ${E.RACES[race].hp} de vida</small></button>`
+        + `<button class="edit" data-edit="${id}" aria-label="Cambiar el equipo del ${c.n}" title="Cambiar ropa y equipo">✎</button></div>`;
     }).join('')}</div>
     <h2>Campo de batalla</h2>
     <div class="maps"><button class="map azar" data-map="azar" aria-pressed="${mapPick === 'azar'}"><span>?</span><b>Al azar</b></button>${M.maps.map((m) =>
       `<button class="map" data-map="${m.id}" aria-pressed="${mapPick === m.id}" style="--bg:url(${m.background})"><span></span><b>${m.name}</b></button>`).join('')}</div>
     <div class="row"><button id="play" class="primary" ${picked.length === 3 ? '' : 'disabled'}>Jugar contra la máquina</button>
     <button id="demo">Probar Apocalipsis</button></div>
-    <p class="credits">Gráficos y sonidos de <a href="https://github.com/ao-libre" target="_blank" rel="noopener">Argentum Online Libre</a> (AGPL-3.0).</p>
-  </section>`;
+    <p class="credits">Gráficos y sonidos de <a href="https://github.com/ao-libre" target="_blank" rel="noopener">Argentum Online Libre</a> (AGPL-3.0). <a href="/muestra.html">Todo el arte y los sonidos</a>.</p>
+  </section>${editing ? editorHTML(editing) : ''}`;
+  if (editing) app.querySelector<HTMLElement>('.editor [data-slot]')?.focus();
+}
+// editor de equipo: cada pieza se cambia con ‹ ›; casco y escudo se pueden sacar. Solo cambia el aspecto.
+function editorHTML(cls: string) {
+  const h = M.heroes[cls], g = gearOf(cls), P = M.equipo.piezas;
+  const rows = SLOTS.filter(([s]) => (h.opciones?.[s].length ?? 0) > (s === 'casco' || s === 'escudo' ? 0 : 1)).map(([s, label]) => {
+    const name = g[s] == null ? `Sin ${label.toLowerCase()}` : s === 'cabeza' ? `Cara ${h.opciones!.cabeza.indexOf(g[s]!) + 1} de ${h.opciones!.cabeza.length}` : P[s][g[s]!].n;
+    return `<div class="slot"><span>${label}</span><button data-slot="${s}" data-d="-1" aria-label="${label} anterior">‹</button><b aria-live="polite">${name}</b><button data-slot="${s}" data-d="1" aria-label="${label} siguiente">›</button></div>`;
+  }).join('');
+  return `<div class="editor" role="dialog" aria-modal="true" aria-label="Equipo del ${E.CLASSES[cls as E.ClassId].n}"><div>
+    <h2>${E.CLASSES[cls as E.ClassId].n}</h2>
+    <div class="previews">${(['foe', 'front', 'you'] as View[]).map((v, i) => figure(g, v, i, 3.4)).join('')}</div>
+    ${rows}
+    <div class="row"><button data-reset>Volver al de siempre</button><button class="primary" data-close>Listo</button></div>
+  </div></div>`;
+}
+function cycle(cls: string, s: Slot, d: number) {
+  const opts: (number | undefined)[] = [...M.heroes[cls].opciones![s]];
+  if (s === 'casco' || s === 'escudo') opts.push(undefined);
+  const g = gearOf(cls), i = opts.indexOf(g[s] ?? undefined);
+  gear[cls] = { ...gear[cls], [s]: opts[(i + d + opts.length) % opts.length] ?? null };
+  localStorage.setItem('te-equipo', JSON.stringify(gear));
 }
 function heroHTML(h: E.Hero, targets: string[]) {
   const isTarget = targets.includes(h.id), name = E.CLASSES[h.cls].n;
@@ -272,7 +299,7 @@ function cardHTML(c: E.CardInst) {
   return `<button class="card s-${card.school}${selected === c.uid ? ' sel' : ''}${why ? ' off' : ''}" data-uid="${c.uid}" aria-disabled="${!!why}" title="${why ?? ''}">
     <span class="cost${cost < card.cost ? ' cheap' : ''}">${cost}</span><span class="stats">${stats}</span>
     <span class="art">${cardArt(c.card)}</span><b>${card.n}</b><small>${card.prep ? '<em>Preparada.</em> ' : ''}${card.text.replace(/^Preparada\. /, '')}</small>
-    <span class="owner" title="${E.CLASSES[h.cls].n}">${figure(h.cls, 'front', 0, .7, face[h.cls] ?? 0)}</span></button>`;
+    <span class="owner" title="${E.CLASSES[h.cls].n}">${figure(h.side === ME ? gearOf(h.cls) : M.heroes[h.cls].default, 'front', 0, .7)}</span></button>`;
 }
 function render() {
   if (!S) return;
@@ -296,7 +323,7 @@ function render() {
     <footer class="bottom">
       <div class="orb" aria-label="Maná ${P.mana} de ${S.rules.maxMana}"><b>${P.mana}</b><small>/${S.rules.maxMana}</small></div>
       <div class="pile">Mazo ${P.deck.length}<br>Descarte ${P.discard.length}${P.prepared.length ? `<br>Preparadas: ${P.prepared.map((c) => cardName(c.card)).join(', ')}` : ''}</div>
-      <div class="hand">${P.hand.map(cardHTML).join('')}</div>
+      <div class="hand" style="--n:${P.hand.length}">${P.hand.map(cardHTML).join('')}</div>
       <button id="end" class="endturn" ${mine ? '' : 'disabled'}>Terminar turno</button>
     </footer>
     ${sel ? `<p class="hint">Elegí el objetivo de ${cardName(sel.card)} · Esc para cancelar</p>` : ''}
@@ -310,8 +337,17 @@ function render() {
 // ---------- entrada ----------
 app.addEventListener('click', (ev) => {
   const t = ev.target as HTMLElement;
-  const fc = t.closest<HTMLElement>('[data-face]');
-  if (fc) { const id = fc.dataset.face!, n = M.heroes[id].faces!.length; face[id] = ((face[id] ?? 0) + Number(fc.dataset.d) + n) % n; return selectScreen(); }
+  const ed = t.closest<HTMLElement>('[data-edit]');
+  if (ed) { editing = ed.dataset.edit!; return selectScreen(); }
+  const sl = t.closest<HTMLElement>('[data-slot]');
+  if (sl && editing) {
+    cycle(editing, sl.dataset.slot as Slot, Number(sl.dataset.d)); selectScreen();
+    return app.querySelector<HTMLElement>(`[data-slot="${sl.dataset.slot}"][data-d="${sl.dataset.d}"]`)?.focus();
+  }
+  if (t.closest('[data-reset]') && editing) { delete gear[editing]; localStorage.setItem('te-equipo', JSON.stringify(gear)); return selectScreen(); }
+  if ((t.closest('[data-close]') || t.classList.contains('editor')) && editing) {
+    const id = editing; editing = null; selectScreen(); return app.querySelector<HTMLElement>(`[data-edit="${id}"]`)?.focus();
+  }
   const pick = t.closest<HTMLElement>('[data-pick]');
   if (pick) {
     const id = pick.dataset.pick as E.ClassId;
@@ -343,8 +379,7 @@ app.addEventListener('click', (ev) => {
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && selected != null) { selected = null; render(); }
-  const t = e.target as HTMLElement;
-  if ((e.key === 'Enter' || e.key === ' ') && t.dataset?.face) { e.preventDefault(); t.click(); }
+  if (e.key === 'Escape' && editing) app.querySelector<HTMLElement>('[data-close]')?.click();
 });
 
-fetch('/manifest.json').then((r) => r.json()).then((m: Manifest) => { M = m; selectScreen(); });
+fetch('/manifest.json').then((r) => r.json()).then((m: Manifest) => { setManifest(m); selectScreen(); });

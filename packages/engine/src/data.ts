@@ -120,7 +120,7 @@ export const RULES: Rules = {
   startMana: 4, firstMana: 3, firstHand: 4,
   bleedFrom: 15,
   extraCards: true, prepCards: true,
-  races: { guerrero: 'enano' },
+  races: { guerrero: 'enano', paladin: 'humano' },
   cardMods: {
     apunalar: { fx: { bonusActed: .3 }, text: '+30 % de daño si el objetivo jugó una carta en su último turno.' },
     // iteración de balance (docs/sim/04-etapa4-acumulado.md)
