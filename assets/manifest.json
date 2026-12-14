@@ -16,6 +16,49 @@
     24,
     76
    ],
+   "crop": [
+    20,
+    46,
+    40,
+    54
+   ],
+   "faces": [
+    {
+     "front": "heroes/mago-front.png",
+     "you": "heroes/mago-you.png",
+     "foe": "heroes/mago-foe.png"
+    },
+    {
+     "front": "heroes/caras/mago-403-front.png",
+     "you": "heroes/caras/mago-403-you.png",
+     "foe": "heroes/caras/mago-403-foe.png"
+    },
+    {
+     "front": "heroes/caras/mago-405-front.png",
+     "you": "heroes/caras/mago-405-you.png",
+     "foe": "heroes/caras/mago-405-foe.png"
+    },
+    {
+     "front": "heroes/caras/mago-410-front.png",
+     "you": "heroes/caras/mago-410-you.png",
+     "foe": "heroes/caras/mago-410-foe.png"
+    },
+    {
+     "front": "heroes/caras/mago-470-front.png",
+     "you": "heroes/caras/mago-470-you.png",
+     "foe": "heroes/caras/mago-470-foe.png"
+    },
+    {
+     "front": "heroes/caras/mago-472-front.png",
+     "you": "heroes/caras/mago-472-you.png",
+     "foe": "heroes/caras/mago-472-foe.png"
+    },
+    {
+     "front": "heroes/caras/mago-474-front.png",
+     "you": "heroes/caras/mago-474-you.png",
+     "foe": "heroes/caras/mago-474-foe.png"
+    }
+   ],
    "portrait": "mago.jpg"
   },
   "clerigo": {
@@ -31,6 +74,54 @@
    "tile": [
     24,
     76
+   ],
+   "crop": [
+    20,
+    46,
+    40,
+    54
+   ],
+   "faces": [
+    {
+     "front": "heroes/clerigo-front.png",
+     "you": "heroes/clerigo-you.png",
+     "foe": "heroes/clerigo-foe.png"
+    },
+    {
+     "front": "heroes/caras/clerigo-3-front.png",
+     "you": "heroes/caras/clerigo-3-you.png",
+     "foe": "heroes/caras/clerigo-3-foe.png"
+    },
+    {
+     "front": "heroes/caras/clerigo-5-front.png",
+     "you": "heroes/caras/clerigo-5-you.png",
+     "foe": "heroes/caras/clerigo-5-foe.png"
+    },
+    {
+     "front": "heroes/caras/clerigo-7-front.png",
+     "you": "heroes/caras/clerigo-7-you.png",
+     "foe": "heroes/caras/clerigo-7-foe.png"
+    },
+    {
+     "front": "heroes/caras/clerigo-70-front.png",
+     "you": "heroes/caras/clerigo-70-you.png",
+     "foe": "heroes/caras/clerigo-70-foe.png"
+    },
+    {
+     "front": "heroes/caras/clerigo-72-front.png",
+     "you": "heroes/caras/clerigo-72-you.png",
+     "foe": "heroes/caras/clerigo-72-foe.png"
+    },
+    {
+     "front": "heroes/caras/clerigo-74-front.png",
+     "you": "heroes/caras/clerigo-74-you.png",
+     "foe": "heroes/caras/clerigo-74-foe.png"
+    },
+    {
+     "front": "heroes/caras/clerigo-76-front.png",
+     "you": "heroes/caras/clerigo-76-you.png",
+     "foe": "heroes/caras/clerigo-76-foe.png"
+    }
    ],
    "portrait": "clerigo.jpg"
   },
@@ -48,6 +139,44 @@
     24,
     76
    ],
+   "crop": [
+    20,
+    46,
+    40,
+    54
+   ],
+   "faces": [
+    {
+     "front": "heroes/guerrero-front.png",
+     "you": "heroes/guerrero-you.png",
+     "foe": "heroes/guerrero-foe.png"
+    },
+    {
+     "front": "heroes/caras/guerrero-303-front.png",
+     "you": "heroes/caras/guerrero-303-you.png",
+     "foe": "heroes/caras/guerrero-303-foe.png"
+    },
+    {
+     "front": "heroes/caras/guerrero-305-front.png",
+     "you": "heroes/caras/guerrero-305-you.png",
+     "foe": "heroes/caras/guerrero-305-foe.png"
+    },
+    {
+     "front": "heroes/caras/guerrero-313-front.png",
+     "you": "heroes/caras/guerrero-313-you.png",
+     "foe": "heroes/caras/guerrero-313-foe.png"
+    },
+    {
+     "front": "heroes/caras/guerrero-370-front.png",
+     "you": "heroes/caras/guerrero-370-you.png",
+     "foe": "heroes/caras/guerrero-370-foe.png"
+    },
+    {
+     "front": "heroes/caras/guerrero-374-front.png",
+     "you": "heroes/caras/guerrero-374-you.png",
+     "foe": "heroes/caras/guerrero-374-foe.png"
+    }
+   ],
    "portrait": "guerrero.jpg"
   },
   "asesino": {
@@ -63,6 +192,39 @@
    "tile": [
     24,
     76
+   ],
+   "crop": [
+    20,
+    46,
+    40,
+    54
+   ],
+   "faces": [
+    {
+     "front": "heroes/asesino-front.png",
+     "you": "heroes/asesino-you.png",
+     "foe": "heroes/asesino-foe.png"
+    },
+    {
+     "front": "heroes/caras/asesino-203-front.png",
+     "you": "heroes/caras/asesino-203-you.png",
+     "foe": "heroes/caras/asesino-203-foe.png"
+    },
+    {
+     "front": "heroes/caras/asesino-207-front.png",
+     "you": "heroes/caras/asesino-207-you.png",
+     "foe": "heroes/caras/asesino-207-foe.png"
+    },
+    {
+     "front": "heroes/caras/asesino-270-front.png",
+     "you": "heroes/caras/asesino-270-you.png",
+     "foe": "heroes/caras/asesino-270-foe.png"
+    },
+    {
+     "front": "heroes/caras/asesino-274-front.png",
+     "you": "heroes/caras/asesino-274-you.png",
+     "foe": "heroes/caras/asesino-274-foe.png"
+    }
    ],
    "portrait": "asesino.jpg"
   },
@@ -80,6 +242,54 @@
     24,
     76
    ],
+   "crop": [
+    20,
+    46,
+    40,
+    54
+   ],
+   "faces": [
+    {
+     "front": "heroes/druida-front.png",
+     "you": "heroes/druida-you.png",
+     "foe": "heroes/druida-foe.png"
+    },
+    {
+     "front": "heroes/caras/druida-103-front.png",
+     "you": "heroes/caras/druida-103-you.png",
+     "foe": "heroes/caras/druida-103-foe.png"
+    },
+    {
+     "front": "heroes/caras/druida-105-front.png",
+     "you": "heroes/caras/druida-105-you.png",
+     "foe": "heroes/caras/druida-105-foe.png"
+    },
+    {
+     "front": "heroes/caras/druida-110-front.png",
+     "you": "heroes/caras/druida-110-you.png",
+     "foe": "heroes/caras/druida-110-foe.png"
+    },
+    {
+     "front": "heroes/caras/druida-113-front.png",
+     "you": "heroes/caras/druida-113-you.png",
+     "foe": "heroes/caras/druida-113-foe.png"
+    },
+    {
+     "front": "heroes/caras/druida-170-front.png",
+     "you": "heroes/caras/druida-170-you.png",
+     "foe": "heroes/caras/druida-170-foe.png"
+    },
+    {
+     "front": "heroes/caras/druida-172-front.png",
+     "you": "heroes/caras/druida-172-you.png",
+     "foe": "heroes/caras/druida-172-foe.png"
+    },
+    {
+     "front": "heroes/caras/druida-176-front.png",
+     "you": "heroes/caras/druida-176-you.png",
+     "foe": "heroes/caras/druida-176-foe.png"
+    }
+   ],
    "portrait": "druida.jpg"
   },
   "paladin": {
@@ -96,6 +306,39 @@
     24,
     76
    ],
+   "crop": [
+    20,
+    46,
+    40,
+    54
+   ],
+   "faces": [
+    {
+     "front": "heroes/paladin-front.png",
+     "you": "heroes/paladin-you.png",
+     "foe": "heroes/paladin-foe.png"
+    },
+    {
+     "front": "heroes/caras/paladin-307-front.png",
+     "you": "heroes/caras/paladin-307-you.png",
+     "foe": "heroes/caras/paladin-307-foe.png"
+    },
+    {
+     "front": "heroes/caras/paladin-310-front.png",
+     "you": "heroes/caras/paladin-310-you.png",
+     "foe": "heroes/caras/paladin-310-foe.png"
+    },
+    {
+     "front": "heroes/caras/paladin-370-front.png",
+     "you": "heroes/caras/paladin-370-you.png",
+     "foe": "heroes/caras/paladin-370-foe.png"
+    },
+    {
+     "front": "heroes/caras/paladin-374-front.png",
+     "you": "heroes/caras/paladin-374-you.png",
+     "foe": "heroes/caras/paladin-374-foe.png"
+    }
+   ],
    "portrait": "paladin.jpg"
   },
   "fantasma": {
@@ -111,6 +354,12 @@
    "tile": [
     24,
     76
+   ],
+   "crop": [
+    20,
+    46,
+    40,
+    54
    ]
   }
  },
@@ -557,7 +806,7 @@
   },
   "golpeSagrado": {
    "melee": true,
-   "on": "self",
+   "on": "healed",
    "fx": "9",
    "sound": "catalogo/sonidos/18.wav",
    "art": {
@@ -588,7 +837,7 @@
    "id": "catacumbas",
    "name": "Catacumbas",
    "background": "mapas/catacumbas.webp",
-   "map": 40
+   "map": 42
   },
   {
    "id": "inferno",
@@ -600,7 +849,13 @@
    "id": "veriil",
    "name": "Dungeon Veriil",
    "background": "mapas/veriil.webp",
-   "map": 140
+   "map": 145
+  },
+  {
+   "id": "minas",
+   "name": "Minas de Hierro",
+   "background": "mapas/minas.webp",
+   "map": 33
   },
   {
    "id": "cementerio",

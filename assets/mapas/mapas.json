@@ -21,7 +21,7 @@
   "id": "catacumbas",
   "name": "Catacumbas",
   "background": "mapas/catacumbas.webp",
-  "map": 40
+  "map": 42
  },
  {
   "id": "inferno",
@@ -33,7 +33,13 @@
   "id": "veriil",
   "name": "Dungeon Veriil",
   "background": "mapas/veriil.webp",
-  "map": 140
+  "map": 145
+ },
+ {
+  "id": "minas",
+  "name": "Minas de Hierro",
+  "background": "mapas/minas.webp",
+  "map": 33
  },
  {
   "id": "cementerio",

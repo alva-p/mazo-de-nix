@@ -10,7 +10,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import ao  # noqa: E402
-from heroes import HEROES  # noqa: E402
+from heroes import FACES, HEROES  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'assets')
 SND = 'catalogo/sonidos/{}.wav'
@@ -24,7 +24,8 @@ SOUNDS = {
 FX = [2, 3, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 20, 26, 33]
 
 # Cómo se ve y se escucha cada carta.
-#   fx: efecto sobre `on` (target = el objetivo, self = quien la juega, foes = enemigos golpeados, allies = aliados)
+#   fx: efecto sobre `on` (target = el objetivo, self = quien la juega, foes = enemigos golpeados, allies = aliados,
+#       healed = los curados, trigger = el héroe sobre el que se activa la preparada)
 #   melee: el héroe se lanza contra el objetivo con el sonido del arma
 #   wav: sonido del hechizo (número de WAV de AO Libre)
 CARDS = {
@@ -53,7 +54,7 @@ CARDS = {
     'tajo': dict(melee=True), 'embestida': dict(melee=True), 'martillo': dict(melee=True), 'pomo': dict(melee=True),
     'apunalar': dict(melee=True, hit='impacto2'), 'emboscada': dict(melee=True, hit='impacto2'),
     'corteProfundo': dict(melee=True, hit='impacto2'),
-    'golpeSagrado': dict(melee=True, fx=9, wav=18, on='self'),
+    'golpeSagrado': dict(melee=True, fx=9, wav=18, on='healed'),
 }
 # Dibujo de la carta: un ícono de objeto de AO o un cuadro de su efecto
 ART = {
@@ -96,8 +97,11 @@ def main():
     for name in HEROES:
         heroes[name] = {
             'figure': {k: f'heroes/{name}-{k}.png' for k in ('front', 'you', 'foe')},
-            'size': [80, 100], 'tile': [24, 76],
+            'size': [80, 100], 'tile': [24, 76], 'crop': [20, 46, 40, 54],  # crop: la parte de la imagen que ocupa la figura
         }
+        if name in FACES:  # la primera cara es la figura de arriba
+            heroes[name]['faces'] = [heroes[name]['figure']] + [
+                {k: f'heroes/caras/{name}-{hd}-{k}.png' for k in ('front', 'you', 'foe')} for hd in FACES[name][1:]]
         if os.path.exists(os.path.join(ROOT, f'{name}.jpg')):
             heroes[name]['portrait'] = f'{name}.jpg'
 
@@ -111,6 +115,9 @@ def main():
         'cards': cards,
         'maps': json.load(open(os.path.join(ROOT, 'mapas', 'mapas.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'mapas', 'mapas.json')) else [],
     }
+    for h in heroes.values():
+        for f in h.get('faces', [h['figure']]):
+            assert all(os.path.exists(os.path.join(ROOT, v)) for v in f.values()), f
     for k, v in manifest['sounds'].items():
         assert os.path.exists(os.path.join(ROOT, v)), v
     for c in cards.values():

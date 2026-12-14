@@ -3,13 +3,18 @@
 import * as E from '@te/engine';
 import './style.css';
 
-interface Sheet { sheet: string; frame: [number, number]; frames: number; fps: number; scale?: number; anchor?: 'bottom' | 'center'; sound?: string; shake?: boolean }
-interface Walk { you: string; foe: string; frame: [number, number]; frames: number; fps: number }
+type XY = [number, number];
+interface Fx { sheet: string; frame: XY; frames: number; fps: number; offset: XY }
+interface CardArt {
+  fx?: string; on?: 'target' | 'self' | 'foes' | 'allies' | 'healed' | 'trigger'; melee?: boolean; hit?: string; shake?: boolean; sound?: string;
+  art: { icon?: string; fx?: string; frame?: number };
+}
 interface Manifest {
-  board: { background: string };
-  heroes: Record<string, { portrait: string; walk?: Walk }>;
-  fx: Record<string, Sheet>;
-  cards: Record<string, { icon?: string; fxFrame?: [string, number] }>;
+  heroes: Record<string, { figure: Record<'front' | 'you' | 'foe', string>; faces?: Record<'front' | 'you' | 'foe', string>[]; size: XY; tile: XY; crop: [number, number, number, number]; portrait?: string }>;
+  fx: Record<string, Fx>;
+  sounds: Record<string, string>;
+  cards: Record<string, CardArt>;
+  maps: { id: string; name: string; background: string; map: number }[];
 }
 
 const ME: E.Side = 'p', BOT: E.Side = 'e';
@@ -24,6 +29,8 @@ let picked: E.ClassId[] = ['mago', 'clerigo', 'guerrero'];
 let selected: number | null = null;
 let busy = false;
 let muted = false;
+let mapPick = 'azar', board = '';
+const face: Record<string, number> = {}; // cara elegida por clase (solo para tus héroes)
 const log: string[] = [];
 
 // ---------- texto ----------
@@ -62,30 +69,35 @@ function sheetFrame(key: string, frame: number, box: number) {
   return `<span class="frame" style="width:${f.frame[0] * s}px;height:${f.frame[1] * s}px;background-image:url(${f.sheet});background-size:${f.frame[0] * s * f.frames}px ${f.frame[1] * s}px;background-position:-${f.frame[0] * s * frame}px 0"></span>`;
 }
 function cardArt(id: string) {
-  const a = M.cards[id];
-  if (a?.fxFrame) return sheetFrame(a.fxFrame[0], a.fxFrame[1], 72);
+  const a = M.cards[id]?.art;
+  if (a?.fx) return sheetFrame(a.fx, a.frame ?? 0, 72);
   if (a?.icon) return `<img src="${a.icon}" alt="">`;
   return '';
 }
-function heroSprite(h: E.Hero) {
-  const art = M.heroes[h.cls], w = art.walk;
-  if (!w) return `<img class="portrait" src="${art.portrait}" alt="">`; // shortcut: Clérigo y Asesino sin tira todavía
-  const z = 3, W = w.frame[0] * z, H = w.frame[1] * z;
-  return `<span class="sprite" style="width:${W}px;height:${H}px;background-image:url(${h.side === ME ? w.you : w.foe});background-size:${W * w.frames}px ${H}px;--strip:-${W * w.frames}px;--steps:${w.frames};--dur:${w.frames / w.fps}s"></span>`;
+const Z = 3;
+// figura quieta de AO; solo "respira" con CSS. El fantasma reemplaza a la clase mientras el héroe está caído.
+function figure(cls: string, view: 'front' | 'you' | 'foe', slot = 0, z = Z, f = 0) {
+  const a = M.heroes[cls], [cx, cy, cw, ch] = a.crop, src = (a.faces?.[f] ?? a.figure)[view];
+  return `<span class="fig" style="width:${cw * z}px;height:${ch * z}px;background-image:url(${src});background-size:${a.size[0] * z}px ${a.size[1] * z}px;background-position:-${cx * z}px -${cy * z}px;animation-delay:-${slot * .83}s"></span>`;
 }
+const heroSprite = (h: E.Hero) => figure(h.state === 'alive' ? h.cls : 'fantasma', h.side === ME ? 'you' : 'foe', Number(h.id.slice(1)) + (h.side === ME ? 0 : 3), Z,
+  h.side === ME ? face[h.cls] ?? 0 : 0);
 function playSound(src?: string) {
   if (!src || muted) return;
   const a = new Audio(src); a.volume = .7; a.play().catch(() => {});
 }
-async function playSheet(key: string, id: string) {
-  const f = M.fx[key], el = heroEl(id);
-  if (!f || !el) return;
-  const r = el.getBoundingClientRect(), s = f.scale ?? 1, W = f.frame[0] * s, H = f.frame[1] * s;
+// efecto de AO sobre un héroe, en el mismo lugar que lo dibuja el juego: esquina = baldosa del personaje + offset del efecto
+async function playFx(key: string, id: string) {
+  const f = M.fx[key], fig = heroEl(id)?.querySelector('.fig');
+  if (!f || !fig) return;
+  const a = M.heroes[E.hero(S!, id).cls], r = fig.getBoundingClientRect(), z = r.width / a.crop[2];
+  const s = z * (Math.max(...f.frame) < 48 ? 2 : 1), W = f.frame[0] * s, H = f.frame[1] * s; // los efectos chicos se agrandan para que se lean
+  const x = r.left + (a.tile[0] - a.crop[0] + f.offset[0]) * z + (f.frame[0] * z - W) / 2;
+  const y = r.top + (a.tile[1] - a.crop[1] + f.offset[1]) * z + (f.frame[1] * z - H) / 2;
   const d = document.createElement('div');
   d.className = 'sheet';
   Object.assign(d.style, {
-    width: W + 'px', height: H + 'px', left: r.left + r.width / 2 - W / 2 + 'px',
-    top: (f.anchor === 'bottom' ? r.top + r.height * .85 - H : r.top + r.height / 2 - H / 2) + 'px',
+    width: W + 'px', height: H + 'px', left: x + 'px', top: y + 'px',
     backgroundImage: `url(${f.sheet})`, backgroundSize: `${W * f.frames}px ${H}px`,
   });
   fxLayer.append(d);
@@ -95,6 +107,44 @@ async function playSheet(key: string, id: string) {
   d.remove();
 }
 const heroEl = (id: string) => app.querySelector<HTMLElement>(`[data-id="${id}"]`);
+// golpe cuerpo a cuerpo: el héroe se lanza hacia el objetivo, tajo y sonido de impacto, y vuelve a su lugar
+async function lunge(from: string, to: string, hit: string | undefined, missed: boolean) {
+  const el = heroEl(from), fig = el?.querySelector<HTMLElement>('.fig'), tg = heroEl(to)?.querySelector<HTMLElement>('.fig');
+  playSound(M.sounds.swing);
+  if (!el || !fig || !tg || reduced) { if (!missed) playSound(hit); return; }
+  const a = fig.getBoundingClientRect(), b = tg.getBoundingClientRect();
+  const dx = (b.left - a.left) * .72, dy = (b.top - a.top) * .72;
+  el.style.zIndex = '5';
+  await fig.animate([{ transform: 'none' }, { transform: `translate(${dx * -.06}px,${dy * -.06}px)`, offset: .35 }, { transform: `translate(${dx}px,${dy}px)` }],
+    { duration: 330, easing: 'ease-in', fill: 'forwards' }).finished;
+  if (!missed) { playSound(hit); slash(to); }
+  await sleep(110);
+  await fig.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 280, easing: 'ease-out', fill: 'forwards' }).finished;
+  el.style.zIndex = '';
+}
+function slash(id: string) {
+  const r = heroEl(id)?.querySelector('.fig')?.getBoundingClientRect(); if (!r) return;
+  const d = document.createElement('div');
+  d.className = 'slash';
+  Object.assign(d.style, { left: r.left + r.width / 2 + 'px', top: r.top + r.height * .45 + 'px' });
+  fxLayer.append(d); setTimeout(() => d.remove(), 400);
+}
+function hurt(id: string, delay: number) {
+  heroEl(id)?.querySelector('.fig')?.animate([{ filter: 'none' }, { filter: 'brightness(1.8) sepia(1) saturate(5) hue-rotate(-30deg)', transform: 'translateX(-5px)' },
+    { transform: 'translateX(4px)' }, { filter: 'none', transform: 'none' }], { duration: 340, delay });
+}
+// sobre quién se dibuja el efecto de una carta
+function fxTargets(on: CardArt['on'], cast: Extract<E.GameEvent, { t: 'cast' }>, ev: E.GameEvent[]): string[] {
+  const ids = (t: string) => [...new Set(ev.filter((e) => e.t === t && !(e as { poison?: 1 }).poison && (e as { v?: number }).v !== 0).map((e) => (e as { id: string }).id))];
+  const side = (s: E.Side) => S!.sides[s].heroes.filter((h) => h.state === 'alive').map((h) => h.id);
+  switch (on) {
+    case 'self': return [cast.hero];
+    case 'allies': return side(cast.side);
+    case 'healed': { const h = ids('heal'); return h.length ? h : [cast.hero]; }
+    case 'foes': { const h = ids('hit'); return h.length ? h : side(E.other(cast.side)); }
+    default: return cast.target ? [cast.target] : ids('hit');
+  }
+}
 function float(id: string, text: string, kind: string, delay = 0) {
   const el = heroEl(id); if (!el) return;
   const r = el.getBoundingClientRect(), d = document.createElement('div');
@@ -108,24 +158,28 @@ async function animate(ev: E.GameEvent[]) {
   for (const e of ev) { const line = fmt(e); if (line) log.push(line); }
   const cast = ev.find((e) => e.t === 'cast') as Extract<E.GameEvent, { t: 'cast' }> | undefined;
   const trig = ev.find((e) => e.t === 'trigger') as Extract<E.GameEvent, { t: 'trigger' }> | undefined;
-  if (trig) { toast(`¡${cardName(trig.card)}!`); await sleep(500); }
+  if (trig) {
+    toast(`¡${cardName(trig.card)}!`);
+    const a = M.cards[trig.card];
+    playSound(a?.sound);
+    await (a?.fx ? playFx(a.fx, trig.on) : sleep(500));
+  }
   if (cast && !cast.fizzle) {
     heroEl(cast.hero)?.classList.add('acting');
-    const f = M.fx[cast.card];
-    if (f) {
-      // objetivo de la carta, o los golpeados si es en área
-      const ids = cast.target && cast.target !== cast.hero ? [cast.target]
-        : [...new Set(ev.filter((e) => e.t === 'hit' && !e.poison).map((e) => (e as { id: string }).id))];
-      playSound(f.sound);
-      if (f.shake && !reduced) app.querySelector('.board')?.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(-6px,3px)' }, { transform: 'translate(5px,-4px)' }, { transform: 'translate(-3px,2px)' }, { transform: 'translate(0,0)' }], { duration: 500, delay: 450, iterations: 2 });
-      await Promise.all(ids.map((id) => playSheet(cast.card, id)));
-    } else await sleep(350);
+    const a = M.cards[cast.card] ?? { art: {} };
+    if (a.melee && cast.target) await lunge(cast.hero, cast.target, M.sounds[a.hit ?? 'impacto'], ev.some((e) => e.t === 'miss'));
+    playSound(a.sound);
+    if (a.fx) {
+      if (a.shake && !reduced) app.querySelector('.board')?.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(-6px,3px)' }, { transform: 'translate(5px,-4px)' }, { transform: 'translate(-3px,2px)' }, { transform: 'translate(0,0)' }], { duration: 500, delay: 450, iterations: 2 });
+      await Promise.all(fxTargets(a.on, cast, ev).map((id) => playFx(a.fx!, id)));
+    } else if (!a.melee) await sleep(350);
   }
+  if (ev.some((e) => e.t === 'ghost')) playSound(M.sounds.muerte);
   render();
   let k = 0;
   for (const e of ev) {
     const d = (k++) * 90;
-    if (e.t === 'hit') float(e.id, `-${e.v}`, e.poison ? 'poison' : 'dmg', d), e.abs && float(e.id, `🛡 -${e.abs}`, 'abs', d + 60);
+    if (e.t === 'hit') float(e.id, `-${e.v}`, e.poison ? 'poison' : 'dmg', d), e.abs && float(e.id, `🛡 -${e.abs}`, 'abs', d + 60), e.v && hurt(e.id, d);
     else if (e.t === 'heal' && e.v) float(e.id, `+${e.v}`, 'heal', d);
     else if (e.t === 'shield') float(e.id, `🛡 +${e.v}`, 'abs', d);
     else if (e.t === 'miss') float(e.id, '¡Falla!', 'info', d);
@@ -143,6 +197,7 @@ function start(team: E.ClassId[], demo = false) {
   const seed = (Math.random() * 2 ** 32) >>> 0; // shortcut: semilla local; en online la elige el servidor
   const r = E.rngFrom(seed), foe = [...E.CLASS_IDS].sort(() => r() - .5).slice(0, 3);
   S = E.newGame(team, foe, seed, { first: demo || r() < .5 ? ME : BOT });
+  board = (M.maps.find((m) => m.id === mapPick) ?? M.maps[Math.floor(Math.random() * M.maps.length)]).background;
   botRand = E.rngFrom(seed ^ 0x9e3779b9);
   log.length = 0; selected = null; busy = false;
   render();
@@ -171,7 +226,7 @@ async function botTurn() {
   if (!S!.over) await myTurn();
 }
 async function play(uid: number, target: string | null) {
-  selected = null; busy = true;
+  selected = null; busy = true; render();
   try { await animate(E.playCard(S!, ME, uid, target)); }
   catch (err) { toast((err as Error).message); render(); }
   busy = false; render();
@@ -190,8 +245,12 @@ function selectScreen() {
     <h1>Tres Estandartes</h1><p>Elegí tres héroes para tu compañía.</p>
     <div class="picks">${E.CLASS_IDS.map((id) => {
       const c = E.CLASSES[id], race = E.RULES.races[id] ?? c.race;
-      return `<button class="pick" data-pick="${id}" aria-pressed="${picked.includes(id)}"><img src="${M.heroes[id].portrait}" alt=""><b>${c.n}</b><small>${E.RACES[race].n} · ${E.SCHOOLS[c.school].n} · ${E.RACES[race].hp} de vida</small></button>`;
+      return `<button class="pick" data-pick="${id}" aria-pressed="${picked.includes(id)}"><span class="stage">${figure(id, 'front', E.CLASS_IDS.indexOf(id), Z, face[id] ?? 0)}${(M.heroes[id].faces?.length ?? 0) > 1
+        ? `<span class="faces"><span role="button" tabindex="0" data-face="${id}" data-d="-1" aria-label="Cara anterior">‹</span><small>Cara ${(face[id] ?? 0) + 1}/${M.heroes[id].faces!.length}</small><span role="button" tabindex="0" data-face="${id}" data-d="1" aria-label="Cara siguiente">›</span></span>` : ''}</span><b>${c.n}</b><small>${E.RACES[race].n} · ${E.SCHOOLS[c.school].n} · ${E.RACES[race].hp} de vida</small></button>`;
     }).join('')}</div>
+    <h2>Campo de batalla</h2>
+    <div class="maps"><button class="map azar" data-map="azar" aria-pressed="${mapPick === 'azar'}"><span>?</span><b>Al azar</b></button>${M.maps.map((m) =>
+      `<button class="map" data-map="${m.id}" aria-pressed="${mapPick === m.id}" style="--bg:url(${m.background})"><span></span><b>${m.name}</b></button>`).join('')}</div>
     <div class="row"><button id="play" class="primary" ${picked.length === 3 ? '' : 'disabled'}>Jugar contra la máquina</button>
     <button id="demo">Probar Apocalipsis</button></div>
     <p class="credits">Gráficos y sonidos de <a href="https://github.com/ao-libre" target="_blank" rel="noopener">Argentum Online Libre</a> (AGPL-3.0).</p>
@@ -200,7 +259,7 @@ function selectScreen() {
 function heroHTML(h: E.Hero, targets: string[]) {
   const isTarget = targets.includes(h.id), name = E.CLASSES[h.cls].n;
   const chips = Object.entries(h.st).map(([k, v]) => `<span class="chip st-${k}" title="${E.STATUS[k as E.StatusId].d}">${E.STATUS[k as E.StatusId].n}${k === 'poison' ? ' ' + v : ''}</span>`).join('');
-  return `<button class="hero ${h.state}${isTarget ? ' target' : ''}" data-id="${h.id}" ${isTarget ? '' : 'tabindex="-1"'} aria-label="${name}${h.side === ME ? '' : ' rival'}: ${h.hp} de ${h.max}">
+  return `<button class="hero ${h.state}${isTarget ? ' target' : ''}${h.st.invis ? ' invis' : ''}" data-id="${h.id}" ${isTarget ? '' : 'tabindex="-1"'} aria-label="${name}${h.side === ME ? '' : ' rival'}: ${h.hp} de ${h.max}">
     ${heroSprite(h)}
     <span class="plate"><b>${name}</b><span class="bar"><i style="width:${h.hp / h.max * 100}%"></i></span>
     <span class="hp">${h.state === 'ghost' ? `Fantasma · ${h.ghost}` : h.state === 'out' ? 'Fuera' : `${h.hp}/${h.max}`}${h.shield ? ` <em>🛡 ${h.shield}</em>` : ''}</span>
@@ -213,7 +272,7 @@ function cardHTML(c: E.CardInst) {
   return `<button class="card s-${card.school}${selected === c.uid ? ' sel' : ''}${why ? ' off' : ''}" data-uid="${c.uid}" aria-disabled="${!!why}" title="${why ?? ''}">
     <span class="cost${cost < card.cost ? ' cheap' : ''}">${cost}</span><span class="stats">${stats}</span>
     <span class="art">${cardArt(c.card)}</span><b>${card.n}</b><small>${card.prep ? '<em>Preparada.</em> ' : ''}${card.text.replace(/^Preparada\. /, '')}</small>
-    <img class="owner" src="${M.heroes[h.cls].portrait}" alt="${E.CLASSES[h.cls].n}"></button>`;
+    <span class="owner" title="${E.CLASSES[h.cls].n}">${figure(h.cls, 'front', 0, .7, face[h.cls] ?? 0)}</span></button>`;
 }
 function render() {
   if (!S) return;
@@ -221,7 +280,7 @@ function render() {
   const sel = selected != null ? P.hand.find((c) => c.uid === selected) : undefined;
   const targets = sel ? E.targetsFor(S, ME, sel) : [];
   const mine = S.turn === ME && !busy && !S.over;
-  app.innerHTML = `<div class="board" style="--bg:url(${M.board.background})">
+  app.innerHTML = `<div class="board" style="--bg:url(${board})">
     <header class="top">
       <span class="round">Ronda <b>${S.round}</b>${S.rules.bleedFrom && S.round >= S.rules.bleedFrom ? ' <em>Sangrado</em>' : ''}</span>
       <span class="turn ${mine ? 'mine' : ''}">${S.over ? 'Fin' : S.turn === ME ? 'Tu turno' : 'Turno del rival'}</span>
@@ -251,12 +310,16 @@ function render() {
 // ---------- entrada ----------
 app.addEventListener('click', (ev) => {
   const t = ev.target as HTMLElement;
+  const fc = t.closest<HTMLElement>('[data-face]');
+  if (fc) { const id = fc.dataset.face!, n = M.heroes[id].faces!.length; face[id] = ((face[id] ?? 0) + Number(fc.dataset.d) + n) % n; return selectScreen(); }
   const pick = t.closest<HTMLElement>('[data-pick]');
   if (pick) {
     const id = pick.dataset.pick as E.ClassId;
     picked = picked.includes(id) ? picked.filter((x) => x !== id) : picked.length < 3 ? [...picked, id] : picked;
     return selectScreen();
   }
+  const mp = t.closest<HTMLElement>('[data-map]');
+  if (mp) { mapPick = mp.dataset.map!; return selectScreen(); }
   if (t.closest('#play')) return start(picked);
   if (t.closest('#demo')) return start(['mago', 'clerigo', 'guerrero'], true);
   if (t.closest('[data-again]') || t.closest('#quit')) return selectScreen();
@@ -278,6 +341,10 @@ app.addEventListener('click', (ev) => {
   const heroBtn = t.closest<HTMLElement>('.hero.target');
   if (heroBtn && selected != null) return void play(selected, heroBtn.dataset.id!);
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && selected != null) { selected = null; render(); } });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && selected != null) { selected = null; render(); }
+  const t = e.target as HTMLElement;
+  if ((e.key === 'Enter' || e.key === ' ') && t.dataset?.face) { e.preventDefault(); t.click(); }
+});
 
 fetch('/manifest.json').then((r) => r.json()).then((m: Manifest) => { M = m; selectScreen(); });

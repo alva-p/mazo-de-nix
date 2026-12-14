@@ -18,9 +18,10 @@ ESCENAS = [
     ('ullathorpe', 'Ullathorpe', 1, (30, 30, 30, 14)),
     ('nix', 'Nix', 34, (8, 28, 30, 14)),
     ('muelle', 'Muelle de Banderbill', 61, (50, 38, 30, 14)),
-    ('catacumbas', 'Catacumbas', 40, (40, 26, 30, 14)),
+    ('catacumbas', 'Catacumbas', 42, (17, 69, 30, 14)),
     ('inferno', 'Dungeon Inferno', 184, (28, 22, 30, 14)),
-    ('veriil', 'Dungeon Veriil', 140, (4, 40, 30, 14)),
+    ('veriil', 'Dungeon Veriil', 145, (33, 17, 30, 14)),
+    ('minas', 'Minas de Hierro', 33, (13, 15, 30, 14)),
     ('cementerio', 'Cementerio de Viejas Glorias', 159, (30, 30, 30, 14)),
 ]
 

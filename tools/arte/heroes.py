@@ -21,10 +21,27 @@ HEROES = {
     'fantasma': dict(body=8, head=500),                            # el fantasma de AO
 }
 
+# caras para elegir en cada clase (cabezas de AO de la misma raza: hombres y mujeres); la primera es la de HEROES
+FACES = {
+    'mago': [401, 403, 405, 410, 470, 472, 474],
+    'clerigo': [1, 3, 5, 7, 70, 72, 74, 76],
+    'guerrero': [301, 303, 305, 313, 370, 374],
+    'asesino': [201, 203, 207, 270, 274],
+    'druida': [101, 103, 105, 110, 113, 170, 172, 176],
+    'paladin': [301, 307, 310, 370, 374],
+}
+VIEWS = (('you', ao.E), ('foe', ao.W), ('front', ao.S))
+
+
+def save(eq, head, prefix):
+    for tag, hd in VIEWS:
+        ao.character(eq['body'], head, hd, eq.get('weapon'), eq.get('shield'), eq.get('helmet')).save(f'{prefix}-{tag}.png')
+
+
 if __name__ == '__main__':
-    os.makedirs(OUT, exist_ok=True)
+    os.makedirs(os.path.join(OUT, 'caras'), exist_ok=True)
     for name, eq in HEROES.items():
-        for tag, hd in (('you', ao.E), ('foe', ao.W), ('front', ao.S)):
-            im = ao.character(eq['body'], eq['head'], hd, eq.get('weapon'), eq.get('shield'), eq.get('helmet'))
-            im.save(os.path.join(OUT, f'{name}-{tag}.png'))
+        save(eq, eq['head'], os.path.join(OUT, name))
+        for head in FACES.get(name, [])[1:]:
+            save(eq, head, os.path.join(OUT, 'caras', f'{name}-{head}'))
     print('figuras en', os.path.normpath(OUT))
