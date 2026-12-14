@@ -102,7 +102,7 @@ def main():
     equipo = {
         'path': 'equipo/{tipo}-{n}-{vista}.png', 'size': eq['size'], 'tile': eq['tile'],
         # crop: la caja que ocupa la figura en la mesa; draw: lo que se dibuja (más grande, para que el arma no se corte al pegar)
-        'crop': [20, 46, 40, 54], 'draw': [4, 30, 72, 70],
+        'crop': [20, 46, 40, 54], 'draw': [4, 22, 72, 78],
         'piezas': eq['piezas'],
     }
 

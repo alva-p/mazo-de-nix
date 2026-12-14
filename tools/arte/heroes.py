@@ -22,7 +22,7 @@ import ao  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'assets', 'equipo')
 OBJ_DAT = 'https://raw.githubusercontent.com/ao-libre/ao-server/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat'
-SIZE, TILE = (80, 100), (24, 76)
+SIZE, TILE = (80, 100), (24, 68)  # con 76 los pies (hasta TILE.y + 32) quedaban 8 px fuera del cuadro
 HEAD = (40, 58)  # dónde se dibujan cabeza y casco en su tira; el juego las corre hasta el ancla de cada cuerpo
 VIEWS = (('you', ao.E), ('foe', ao.W), ('front', ao.S))
 
