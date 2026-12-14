@@ -1,0 +1,19 @@
+{
+  "name": "tres-estandartes",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "sim": "tsx packages/sim/src/sim.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,1650 @@
+[
+  {
+    "id": 1,
+    "evento": null,
+    "segundos": 2.281,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/1.wav",
+    "gitBlob": "36fd932f5adfc597968cd814eece59b4b28597f0"
+  },
+  {
+    "id": 2,
+    "evento": "Swing",
+    "segundos": 0.327,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/2.wav",
+    "gitBlob": "9ca5043eb5fb268aec45b33d6481c351059912ba",
+    "archivo": "sonidos/2.wav",
+    "sha256": "d211c2476984cca03ff598f9ce7ce37b53dac8dc9d5ce084dcabe9a0a13e5e2a"
+  },
+  {
+    "id": 3,
+    "evento": "Traslado",
+    "segundos": 1.777,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/3.wav",
+    "gitBlob": "31e5855617217a7be4b06af4257b8b2415713bf8",
+    "archivo": "sonidos/3.wav",
+    "sha256": "0839e96b86c37389e990f30e2bd5ea92c3c8a2e7b22fe78a748a44553eabdcc2"
+  },
+  {
+    "id": 4,
+    "evento": null,
+    "segundos": 1.112,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/4.wav",
+    "gitBlob": "44394e1f2d1b195fd5106c880171eeb3f30eda32"
+  },
+  {
+    "id": 5,
+    "evento": "Puerta",
+    "segundos": 1.375,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/5.wav",
+    "gitBlob": "cbcbf5b5a21940970423efdd2c017bc7fc91a5e0",
+    "archivo": "sonidos/5.wav",
+    "sha256": "f5f8f84d2fa46dcfbcad165928bd376a39b57bdeb0289d32855a673a34157d88"
+  },
+  {
+    "id": 6,
+    "evento": "Subir de nivel",
+    "segundos": 5.322,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/6.wav",
+    "gitBlob": "06486c5519e8c9ce1b536b5e45545c29e08c65ab",
+    "archivo": "sonidos/6.wav",
+    "sha256": "942f4ed6a0046fb59f3998b2d56bc827806734405c46f0e482e68c4490c06c08"
+  },
+  {
+    "id": 7,
+    "evento": "Comer",
+    "segundos": 0.363,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/7.wav",
+    "gitBlob": "75109e664927364634e7c6d23bd6fb4242324b17",
+    "archivo": "sonidos/7.wav",
+    "sha256": "2fb49ece89af0270bf58f109536dea77a56e3c6af861af3ed6a8a466ab2676ed"
+  },
+  {
+    "id": 8,
+    "evento": null,
+    "segundos": 1.865,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/8.wav",
+    "gitBlob": "71003342ebf384cfd7e48b5c34b4186d00ce2489"
+  },
+  {
+    "id": 9,
+    "evento": null,
+    "segundos": 2.46,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/9.wav",
+    "gitBlob": "415a4eac1771bdcb2b629c1a9f333774f143bf56"
+  },
+  {
+    "id": 10,
+    "evento": "Impacto",
+    "segundos": 0.837,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/10.wav",
+    "gitBlob": "345efde9230d3a531e0a0eae8e05c6973e1344c2",
+    "archivo": "sonidos/10.wav",
+    "sha256": "b5682308c9d6e223ea9ac79321ad3e40d734473bae45c76f57981978839cd267"
+  },
+  {
+    "id": 11,
+    "evento": "Muerte de personaje masculino",
+    "segundos": 1.099,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/11.wav",
+    "gitBlob": "be9cac497ecced3d39ff45b7d134ff84dfe3ea26",
+    "archivo": "sonidos/11.wav",
+    "sha256": "223ab617da4757c702efb43b5bae1b43cb77d9e5d09dd3b91ff90d0127e7f67d"
+  },
+  {
+    "id": 12,
+    "evento": "Impacto alternativo",
+    "segundos": 0.941,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/12.wav",
+    "gitBlob": "d088fecbf4a1b6ace779727aee4227dfa802da10",
+    "archivo": "sonidos/12.wav",
+    "sha256": "92265ccdfce57361787c71e7c5b07615525ea78d352304c98e756f8795fa158d"
+  },
+  {
+    "id": 13,
+    "evento": "Tala",
+    "segundos": 0.362,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/13.wav",
+    "gitBlob": "ed34541cfaffb138bcd1dabe494a8376ae9c45f2",
+    "archivo": "sonidos/13.wav",
+    "sha256": "1295fef47f4fa4966c33b6971f4d8ec147540ac638ef0e5a358cdd6365d9da17"
+  },
+  {
+    "id": 14,
+    "evento": "Pesca / fogata",
+    "segundos": 0.578,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/14.wav",
+    "gitBlob": "52581c94b8d75c2b062ae91a4fd71a76f7d1a187",
+    "archivo": "sonidos/14.wav",
+    "sha256": "122a73502710fc5ad5591216bc18c94df9901d889147d2610ae8cafb80587503"
+  },
+  {
+    "id": 15,
+    "evento": "Minería",
+    "segundos": 0.55,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/15.wav",
+    "gitBlob": "1ef4a8edb261eb04f35c73a2115b2200cc939ab8",
+    "archivo": "sonidos/15.wav",
+    "sha256": "65f640eecee5161c4e7e85ac74dbc863540e41b2784e03aeadbad3ba4bddad27"
+  },
+  {
+    "id": 16,
+    "evento": "Magia compartida · Paralizar, Inmovilizar y otros",
+    "segundos": 0.368,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/16.wav",
+    "gitBlob": "8003731fa0c3947562b21ed4898f276daa6107eb",
+    "archivo": "sonidos/16.wav",
+    "sha256": "2713668228d67565b7d4cc7f1f3239b54c128dd85c92d164239273601dde9d3d"
+  },
+  {
+    "id": 17,
+    "evento": "Curación leve, Celeridad e invocaciones",
+    "segundos": 1.541,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/17.wav",
+    "gitBlob": "c9ad4d4967f9941d19a5680be6ece35f273c3747",
+    "archivo": "sonidos/17.wav",
+    "sha256": "901d8325bf14ce62041f882ac516a0712ea151cbdaf8f68a65b9918c94c6bf3b"
+  },
+  {
+    "id": 18,
+    "evento": "Curar Heridas Graves",
+    "segundos": 5.357,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/18.wav",
+    "gitBlob": "2287b21fdb854cbbd9c7cf090eaa188283029250",
+    "archivo": "sonidos/18.wav",
+    "sha256": "dfdd5b1e4fa6c5cc81772870cca70574a62c23ebe9f2062b2c65e00c45375b82"
+  },
+  {
+    "id": 19,
+    "evento": "Flecha Mágica y Flecha Eléctrica",
+    "segundos": 1.624,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/19.wav",
+    "gitBlob": "b1d5826d1644b6f2855e28e4e2a1d0182c896d3c",
+    "archivo": "sonidos/19.wav",
+    "sha256": "f357c52ada352e47c6e89caa68575f329f880d055f1d410daacfac51f273efa6"
+  },
+  {
+    "id": 20,
+    "evento": "Resucitar",
+    "segundos": 5.124,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/20.wav",
+    "gitBlob": "e99384b0cbb673ef6b568f459d0c9c310b60c2ee",
+    "archivo": "sonidos/20.wav",
+    "sha256": "13daf852dc55c3b4b179e49d4111b03ce1d7b8ed60d0d97b436da8417aef5333"
+  },
+  {
+    "id": 21,
+    "evento": "Ave",
+    "segundos": 2.812,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/21.wav",
+    "gitBlob": "644aed32f414053fd796d94203c7fa288cf5f92a",
+    "archivo": "sonidos/21.wav",
+    "sha256": "ef783f5474b44a33d8aa3cd42c57bca19063fc5c3098f10d51350d371880ca95"
+  },
+  {
+    "id": 22,
+    "evento": "Ave",
+    "segundos": 1.509,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/22.wav",
+    "gitBlob": "0a4f23ceb5196ca31c69fe975f215b3273fae90e",
+    "archivo": "sonidos/22.wav",
+    "sha256": "8856c10ac93442bf789ccfbef09c32cba0fb15e6ee40a57d2cf24cf429176956"
+  },
+  {
+    "id": 23,
+    "evento": null,
+    "segundos": 0.213,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/23.wav",
+    "gitBlob": "1e00015ee580147e4ffdffa2f3a7168a5fa52450"
+  },
+  {
+    "id": 24,
+    "evento": null,
+    "segundos": 0.265,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/24.wav",
+    "gitBlob": "39d4eddbcc7b8a9dd92395e8b7c054095604c494"
+  },
+  {
+    "id": 25,
+    "evento": "Desenvainar",
+    "segundos": 0.603,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/25.wav",
+    "gitBlob": "fa7e4a7f5e002c18fd8144a270da1367536dc768",
+    "archivo": "sonidos/25.wav",
+    "sha256": "6bb02e866c8bf7150639b6a55d4f3ae5bfde318ed8f34af55e127ed8c626d4b0"
+  },
+  {
+    "id": 26,
+    "evento": null,
+    "segundos": 0.734,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/26.wav",
+    "gitBlob": "6a82c2a8d6ba92419a09ed0544e8299e0065cbd9"
+  },
+  {
+    "id": 27,
+    "evento": "Apocalipsis y otros",
+    "segundos": 1.101,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/27.wav",
+    "gitBlob": "32132f20f4dbe3997db10dbe90cc1550de859328",
+    "archivo": "sonidos/27.wav",
+    "sha256": "0b125baa0c751070b1022a7911f9707a4eaefd03b93d6f7d3d04a2318b771445"
+  },
+  {
+    "id": 28,
+    "evento": "Grillo",
+    "segundos": 1.491,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/28.wav",
+    "gitBlob": "1d9924e263701e7fab9d979887c8b186b3fb69e1",
+    "archivo": "sonidos/28.wav",
+    "sha256": "ec2dc73cceb9f025c5884d6470ecac7ed2a41934a75d2dcd076f2fa8b80f6726"
+  },
+  {
+    "id": 29,
+    "evento": "Grillo",
+    "segundos": 0.551,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/29.wav",
+    "gitBlob": "692171e88f74a3c9d6b0c85612ca1b955c019ba4",
+    "archivo": "sonidos/29.wav",
+    "sha256": "2275fd1464f17dc427f688c98108f1daa2892d8851d3d3dc0d92ac8c310a96ef"
+  },
+  {
+    "id": 30,
+    "evento": null,
+    "segundos": 2.3,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/30.wav",
+    "gitBlob": "3ad28217cd7c7d6d32f0fd54967f98663e0ad4d2"
+  },
+  {
+    "id": 31,
+    "evento": null,
+    "segundos": 1.594,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/31.wav",
+    "gitBlob": "dd0699a668f806cf76bc3bddbe195fda6cc3050a"
+  },
+  {
+    "id": 32,
+    "evento": null,
+    "segundos": 5.343,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/32.wav",
+    "gitBlob": "45bf67d2ec4235db500d5755a28b50311c50086b"
+  },
+  {
+    "id": 33,
+    "evento": null,
+    "segundos": 0.473,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/33.wav",
+    "gitBlob": "c8d56b7f9401e4dee7b65300a188ab6e03595501"
+  },
+  {
+    "id": 34,
+    "evento": "Ave",
+    "segundos": 2.928,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/34.wav",
+    "gitBlob": "4d5f4fe7c343e048065bea0cc06362ed8704c3b8",
+    "archivo": "sonidos/34.wav",
+    "sha256": "7cf117b4bfb7f6600d8298988d8f9a1c9d3792b5a851fcd9214ff88923be6b71"
+  },
+  {
+    "id": 35,
+    "evento": null,
+    "segundos": 1.123,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/35.wav",
+    "gitBlob": "36acbe99778931bfbe1fbe479ab8f53659499826"
+  },
+  {
+    "id": 36,
+    "evento": null,
+    "segundos": 1.088,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/36.wav",
+    "gitBlob": "80e009121653f490c37bcdc5832e077b6eb32ddb"
+  },
+  {
+    "id": 37,
+    "evento": "Escudo",
+    "segundos": 0.864,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/37.wav",
+    "gitBlob": "547a6bc1a1b968d9014aacd1701ccad7e017a17c",
+    "archivo": "sonidos/37.wav",
+    "sha256": "14faf1438c741d890486da68a132f41a79e79490fc768f135d281e4977d23d1a"
+  },
+  {
+    "id": 38,
+    "evento": null,
+    "segundos": 4.466,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/38.wav",
+    "gitBlob": "18df2c13c33581eeafb3d228ae1fed6bcad6203d"
+  },
+  {
+    "id": 39,
+    "evento": null,
+    "segundos": 1.485,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/39.wav",
+    "gitBlob": "8e2cd9bc2d2fb6e93fe56d10a1a937440fabf4aa"
+  },
+  {
+    "id": 40,
+    "evento": null,
+    "segundos": 7.046,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/40.wav",
+    "gitBlob": "8105ecd1e531d69ab9d6fed7449a9bd027ff0c4f"
+  },
+  {
+    "id": 41,
+    "evento": "Herrería",
+    "segundos": 1.664,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/41.wav",
+    "gitBlob": "21ef6300a5a1e33f207b4a40cb3f42006ebe6f18",
+    "archivo": "sonidos/41.wav",
+    "sha256": "95db366e967519ff508e4ac8f845084da81f00f4114aebcabe75fb9dc50f0476"
+  },
+  {
+    "id": 42,
+    "evento": "Carpintería",
+    "segundos": 0.151,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/42.wav",
+    "gitBlob": "0dae95f6a5ab5761f9f8e46576f123eaa46b371b",
+    "archivo": "sonidos/42.wav",
+    "sha256": "3f92674ba11e866e4a9b0e0d5a78ae73e2c5efe13be71d10e7e5c8dea95c0a41"
+  },
+  {
+    "id": 43,
+    "evento": null,
+    "segundos": 2.22,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/43.wav",
+    "gitBlob": "7072d848895608ecf89909db2a4718cbaa928d37"
+  },
+  {
+    "id": 44,
+    "evento": null,
+    "segundos": 2.417,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/44.wav",
+    "gitBlob": "a438ee846a111b00cab623c32681760b75c44ee7"
+  },
+  {
+    "id": 45,
+    "evento": null,
+    "segundos": 2.023,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/45.wav",
+    "gitBlob": "0044f37686581dc4a8922d2a1c4002be009ae3c6"
+  },
+  {
+    "id": 46,
+    "evento": "Tomar una poción o beber",
+    "segundos": 4.112,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/46.wav",
+    "gitBlob": "57b0e03995cc5b58e7484d2369e8c1233a9b4bd1",
+    "archivo": "sonidos/46.wav",
+    "sha256": "538a71467708e5f45f0149cdf5bff6bf7641cee409d1d048aacc56793cdcd3d2"
+  },
+  {
+    "id": 47,
+    "evento": null,
+    "segundos": 0.314,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/47.wav",
+    "gitBlob": "2a1cbbe50dcf61334146ffaac8de33df61bfb875"
+  },
+  {
+    "id": 48,
+    "evento": null,
+    "segundos": 1.393,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/48.wav",
+    "gitBlob": "66de2c6fc922e7c41af4e24b2e8a46dccfbe2f86"
+  },
+  {
+    "id": 49,
+    "evento": null,
+    "segundos": 1.805,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/49.wav",
+    "gitBlob": "4c9ae1f74c82f0dc653a4600813f3d280435e14b"
+  },
+  {
+    "id": 50,
+    "evento": null,
+    "segundos": 5.118,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/50.wav",
+    "gitBlob": "88d194ce9e5935538fb1d70c326e1508b7e3fb0f"
+  },
+  {
+    "id": 51,
+    "evento": null,
+    "segundos": 4.172,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/51.wav",
+    "gitBlob": "b9c20604e334f0bf64afb1c2ffb233bcbc4db44f"
+  },
+  {
+    "id": 52,
+    "evento": "Muestra 52 de AO Libre · identidad en TDS pendiente",
+    "segundos": 2.564,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/52.wav",
+    "gitBlob": "0b6be5e4dfb6b96751c4daed569c94129fdd951d",
+    "archivo": "sonidos/52.wav",
+    "sha256": "b3e0f3a66a426303a008092d817956ced08766d4d206e6f8ba85180c33370875"
+  },
+  {
+    "id": 53,
+    "evento": null,
+    "segundos": 3.187,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/53.wav",
+    "gitBlob": "f013aba98e4ee646a4416cfef41c2e8711f062e8"
+  },
+  {
+    "id": 54,
+    "evento": null,
+    "segundos": 1.788,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/54.wav",
+    "gitBlob": "32acdaff81466b9b90912a467bfb130bcee1e5b3"
+  },
+  {
+    "id": 55,
+    "evento": "Conversión en barco",
+    "segundos": 1.638,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/55.wav",
+    "gitBlob": "c334b1e7ae83bfc7f6b0c2eefeead7a25f9ed62f",
+    "archivo": "sonidos/55.wav",
+    "sha256": "c8a0f801db1ea63625056ece89ead2302fca4e7c937d915969270f3a92d11872"
+  },
+  {
+    "id": 56,
+    "evento": null,
+    "segundos": 1.493,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/56.wav",
+    "gitBlob": "6409d09cf9fd8f31645abd0ad124f53a975c2b29"
+  },
+  {
+    "id": 57,
+    "evento": null,
+    "segundos": 1.36,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/57.wav",
+    "gitBlob": "9c499db0b1b4c839d0fa923fd484499b7240f35b"
+  },
+  {
+    "id": 58,
+    "evento": null,
+    "segundos": 5.0,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/58.wav",
+    "gitBlob": "942b8632e6aa4575fa9723c4a4ee4497175bc670"
+  },
+  {
+    "id": 59,
+    "evento": null,
+    "segundos": 2.539,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/59.wav",
+    "gitBlob": "373b57a1a4475a14fbaa771f47bc61258a78bf25"
+  },
+  {
+    "id": 60,
+    "evento": null,
+    "segundos": 0.814,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/60.wav",
+    "gitBlob": "3eea577e230b5dca1454ad78c8a6ddae57da67ec"
+  },
+  {
+    "id": 61,
+    "evento": null,
+    "segundos": 1.091,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/61.wav",
+    "gitBlob": "0105350b9a70e642ae651d740e40d15ba8ee151e"
+  },
+  {
+    "id": 62,
+    "evento": null,
+    "segundos": 0.426,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/62.wav",
+    "gitBlob": "888e61d096b18869e803925a6d8912837a00fc27"
+  },
+  {
+    "id": 63,
+    "evento": null,
+    "segundos": 8.127,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/63.wav",
+    "gitBlob": "91f05b815636904acf4d2e7a94aeb79f6cabd337"
+  },
+  {
+    "id": 64,
+    "evento": null,
+    "segundos": 2.005,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/64.wav",
+    "gitBlob": "f946e12375f1c0f7ee10a8e3f2207eba3acf2211"
+  },
+  {
+    "id": 65,
+    "evento": "Impacto de flecha",
+    "segundos": 1.034,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/65.wav",
+    "gitBlob": "e528b243f9037200215d2174521e1e82f38b30ee",
+    "archivo": "sonidos/65.wav",
+    "sha256": "6ba442696bfd1a48b825078aa499b5bcdac20f2c316dc62915d874252d18d5a9"
+  },
+  {
+    "id": 66,
+    "evento": null,
+    "segundos": 2.437,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/66.wav",
+    "gitBlob": "a280d3a3575687e7d2f6d2f131238da6ca7ff0ff"
+  },
+  {
+    "id": 67,
+    "evento": null,
+    "segundos": 2.084,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/67.wav",
+    "gitBlob": "21c9dd5953857b3150d050088e8d9c9853b63a6b"
+  },
+  {
+    "id": 68,
+    "evento": null,
+    "segundos": 0.3,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/68.wav",
+    "gitBlob": "d4b25f4fafd6e36e7066ce875cb20591d24b8ef8"
+  },
+  {
+    "id": 69,
+    "evento": "Tormenta de Fuego",
+    "segundos": 1.592,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/69.wav",
+    "gitBlob": "40dc339d65cda92cc4e04f795af7d6237230f93e",
+    "archivo": "sonidos/69.wav",
+    "sha256": "5bbe2d60caada9d5bda4c24075da526b8d417b969940669eaf5b16b7aae156ac"
+  },
+  {
+    "id": 70,
+    "evento": null,
+    "segundos": 0.973,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/70.wav",
+    "gitBlob": "5f74b6409e93fdd7a240b4749da0b2a6e6705550"
+  },
+  {
+    "id": 71,
+    "evento": null,
+    "segundos": 6.861,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/71.wav",
+    "gitBlob": "2ca4fa30e26e2962f39afa3a5ee2b8253f0c1a09"
+  },
+  {
+    "id": 72,
+    "evento": null,
+    "segundos": 0.722,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/72.wav",
+    "gitBlob": "1f4954bd3168a983c39223d86cf3035794fd6ee8"
+  },
+  {
+    "id": 73,
+    "evento": null,
+    "segundos": 10.239,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/73.wav",
+    "gitBlob": "f0305577e8ae8f1fa4245c7c1dcf2945a5d4bd76"
+  },
+  {
+    "id": 74,
+    "evento": "Muerte de personaje femenino",
+    "segundos": 1.213,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/74.wav",
+    "gitBlob": "25d4326842d22dbd359a10ff6de5e9ae7e530b2e",
+    "archivo": "sonidos/74.wav",
+    "sha256": "efb743c24f132bc596633fc2266079f407e552434e2c05cc82487eadd404b1ec"
+  },
+  {
+    "id": 75,
+    "evento": null,
+    "segundos": 0.699,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/75.wav",
+    "gitBlob": "333fb981159d95149bf95fa904861503bcbadea7"
+  },
+  {
+    "id": 76,
+    "evento": null,
+    "segundos": 1.266,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/76.wav",
+    "gitBlob": "48849db8eb4dbd10670a9ee87a52b4ca8b53c0e4"
+  },
+  {
+    "id": 77,
+    "evento": null,
+    "segundos": 1.612,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/77.wav",
+    "gitBlob": "c5cefb1b3634f14cfc59c09285bfe9f8276595af"
+  },
+  {
+    "id": 78,
+    "evento": null,
+    "segundos": 1.75,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/78.wav",
+    "gitBlob": "30862591aa067abec33f26ebe8804818b118765a"
+  },
+  {
+    "id": 79,
+    "evento": null,
+    "segundos": 1.618,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/79.wav",
+    "gitBlob": "8d7fdc96d8c6e98a6e3b64a2c9485f4b9b6eaf96"
+  },
+  {
+    "id": 80,
+    "evento": null,
+    "segundos": 7.863,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/80.wav",
+    "gitBlob": "1fed7454d7ceafa08bed49fab689c77074d20a5a"
+  },
+  {
+    "id": 81,
+    "evento": null,
+    "segundos": 4.046,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/81.wav",
+    "gitBlob": "6d0d1c8fdcf2848745950cd278f7fdc37acbeccb"
+  },
+  {
+    "id": 82,
+    "evento": "Morder una manzana",
+    "segundos": 1.144,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/82.wav",
+    "gitBlob": "6a84e7fbe2facffe8ffea8cb17841318afc95f9c",
+    "conversion": "PCM de 16 bits para el navegador",
+    "archivo": "sonidos/82.wav",
+    "sha256": "5000dbf15ee0bba24ba8e957b78373d7017caafe9c3fde68fccf86f6a0710677"
+  },
+  {
+    "id": 83,
+    "evento": null,
+    "segundos": 0.731,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/83.wav",
+    "gitBlob": "125367016a4d5ad77b168304296a9f3508254db2"
+  },
+  {
+    "id": 84,
+    "evento": null,
+    "segundos": 3.537,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/84.wav",
+    "gitBlob": "d59bdc167bc68026d5ad809fd24d2f3cb06d892c"
+  },
+  {
+    "id": 85,
+    "evento": null,
+    "segundos": 4.94,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/85.wav",
+    "gitBlob": "3f0d3790c5ea6fdc8475599a0490892457249b3c"
+  },
+  {
+    "id": 86,
+    "evento": null,
+    "segundos": 4.472,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/86.wav",
+    "gitBlob": "33b37f15d59cf386490f6d8c83155320e31bdee0"
+  },
+  {
+    "id": 87,
+    "evento": null,
+    "segundos": 10.188,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/87.wav",
+    "gitBlob": "2437d48b217326089d64ce45ca81837984e2e1f1"
+  },
+  {
+    "id": 88,
+    "evento": null,
+    "segundos": 14.785,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/88.wav",
+    "gitBlob": "6ce82b1ca23dca645e63a96a7aab80e4f0d6c9e3"
+  },
+  {
+    "id": 89,
+    "evento": null,
+    "segundos": 4.311,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/89.wav",
+    "gitBlob": "281f50d99e0355670478ab76312e7ca057120e1a"
+  },
+  {
+    "id": 90,
+    "evento": null,
+    "segundos": 1.019,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/90.wav",
+    "gitBlob": "004116d240832b3d9ca64d65e8cf1f034c611e00"
+  },
+  {
+    "id": 91,
+    "evento": null,
+    "segundos": 1.75,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/91.wav",
+    "gitBlob": "adb61c9b9ead36b109418e7d5df5d267391a5e08"
+  },
+  {
+    "id": 92,
+    "evento": null,
+    "segundos": 2.34,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/92.wav",
+    "gitBlob": "de2cb05230892ccb4ec66828d37281ae88bb5b1e"
+  },
+  {
+    "id": 93,
+    "evento": null,
+    "segundos": 1.088,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/93.wav",
+    "gitBlob": "29013fb3369bf88702f4d25a76e5b4f6d2983437"
+  },
+  {
+    "id": 94,
+    "evento": null,
+    "segundos": 2.829,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/94.wav",
+    "gitBlob": "0b443cbf0b2065bcd880bbdcb56505e23dd583d9"
+  },
+  {
+    "id": 95,
+    "evento": null,
+    "segundos": 3.086,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/95.wav",
+    "gitBlob": "6c96efcdc6d5e7af878d6877be749376f9335d5b"
+  },
+  {
+    "id": 96,
+    "evento": null,
+    "segundos": 5.0,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/96.wav",
+    "gitBlob": "ff14657219041bbaabcbc974d8cf2effe0626c23"
+  },
+  {
+    "id": 97,
+    "evento": null,
+    "segundos": 1.144,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/97.wav",
+    "gitBlob": "17cea667796b33b2d9402914083200742697a682"
+  },
+  {
+    "id": 98,
+    "evento": null,
+    "segundos": 3.848,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/98.wav",
+    "gitBlob": "f306e6c03d2580329511729fed202a3f3846e126"
+  },
+  {
+    "id": 99,
+    "evento": null,
+    "segundos": 1.053,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/99.wav",
+    "gitBlob": "0d53fff967a42e0556a5ef7b2f2b20d2a33b2b46"
+  },
+  {
+    "id": 100,
+    "evento": null,
+    "segundos": 2.88,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/100.wav",
+    "gitBlob": "5c2f53aaff31240c84787db94af8a28e42d83523"
+  },
+  {
+    "id": 101,
+    "evento": null,
+    "segundos": 5.0,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/101.wav",
+    "gitBlob": "551480593d41cc6945ea66096090f1aa22b2135b"
+  },
+  {
+    "id": 102,
+    "evento": null,
+    "segundos": 6.932,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/102.wav",
+    "gitBlob": "e3009c27660202d409b2a3b650b7a613345518dd"
+  },
+  {
+    "id": 103,
+    "evento": null,
+    "segundos": 1.842,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/103.wav",
+    "gitBlob": "ecdc61dc50b4da31d3645a3d7cf233793173a4a5"
+  },
+  {
+    "id": 104,
+    "evento": null,
+    "segundos": 2.08,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/104.wav",
+    "gitBlob": "49aff1bad93298ad77facb9f9de5c9744a6adb54"
+  },
+  {
+    "id": 105,
+    "evento": null,
+    "segundos": 3.38,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/105.wav",
+    "gitBlob": "35d2ebc48f131ead86903dfe50100903e0bcaba4"
+  },
+  {
+    "id": 106,
+    "evento": null,
+    "segundos": 4.628,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/106.wav",
+    "gitBlob": "3d58f6f1d50c37b10b07b478215f8e32b631b425"
+  },
+  {
+    "id": 107,
+    "evento": null,
+    "segundos": 130.896,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/107.wav",
+    "gitBlob": "b0907ce25aba5eeef84097cde76e0899662ec90a"
+  },
+  {
+    "id": 108,
+    "evento": null,
+    "segundos": 27.684,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/108.wav",
+    "gitBlob": "23a11aac34fd1b5a1952813734dc14f3abccb570"
+  },
+  {
+    "id": 109,
+    "evento": null,
+    "segundos": 1.245,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/109.wav",
+    "gitBlob": "2a0d57e8e1493a686122f6b6ef3477753a9e179a"
+  },
+  {
+    "id": 110,
+    "evento": "Devolver Movilidad",
+    "segundos": 0.705,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/110.wav",
+    "gitBlob": "e6f4f6847706350615c397d207eae8d1605e343b",
+    "archivo": "sonidos/110.wav",
+    "sha256": "2c5f5f6b37c2f70a2f4f30c655874cfaeed649bb897b970190475b3f60bfd3fb"
+  },
+  {
+    "id": 111,
+    "evento": "Proyectil Mágico",
+    "segundos": 0.993,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/111.wav",
+    "gitBlob": "fedcaaeee3050377dcf382dd6c7df9326077dcd6",
+    "archivo": "sonidos/111.wav",
+    "sha256": "7245510afa69363ae1f8c93ab5042b67cb01fd8dffb8bf95e5b621064ca3ac42"
+  },
+  {
+    "id": 112,
+    "evento": "Fuerza",
+    "segundos": 0.962,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/112.wav",
+    "gitBlob": "2e5445267b7fa72b845a4754bb5325337d9a8b38",
+    "archivo": "sonidos/112.wav",
+    "sha256": "b91203e69e255dfd79eac89fdc1515f96732c761bbba44e0d536e2daf2b7831e"
+  },
+  {
+    "id": 113,
+    "evento": "Descarga Eléctrica",
+    "segundos": 0.907,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/113.wav",
+    "gitBlob": "487ea27f843aae540fc07e79d62e6988b26933ea",
+    "archivo": "sonidos/113.wav",
+    "sha256": "3e8afa9cf0c6b56308f460c16a23e137ece4c0b411d842847b9a98707abe88b0"
+  },
+  {
+    "id": 114,
+    "evento": "Dardo Mágico",
+    "segundos": 0.653,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/114.wav",
+    "gitBlob": "dfb28a13180bb3fc8e921c7f29de677dbf121df3",
+    "archivo": "sonidos/114.wav",
+    "sha256": "67ed7f33d87abf9400891f4fffb71664326392d1c4d4856b54995ec5318a147a"
+  },
+  {
+    "id": 115,
+    "evento": null,
+    "segundos": 4.259,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/115.wav",
+    "gitBlob": "1a7545a90852e7c349ff8687d931f1845155f94c"
+  },
+  {
+    "id": 116,
+    "evento": null,
+    "segundos": 30.348,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/116.wav",
+    "gitBlob": "91c89af26f11de5d10d144fa986bde1bab7ef2b0"
+  },
+  {
+    "id": 117,
+    "evento": null,
+    "segundos": 2.949,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/117.wav",
+    "gitBlob": "5b0aa009b41fc4e3202c87d072f181e5ce988edc"
+  },
+  {
+    "id": 118,
+    "evento": null,
+    "segundos": 1.188,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/118.wav",
+    "gitBlob": "e2df4aa2812a44fac2f57f1c4cc0009da054f060"
+  },
+  {
+    "id": 119,
+    "evento": null,
+    "segundos": 5.551,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/119.wav",
+    "gitBlob": "6394afc1ea5ba49ddfeeeb0710916a6cd73dd863"
+  },
+  {
+    "id": 120,
+    "evento": null,
+    "segundos": 6.978,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/120.wav",
+    "gitBlob": "3f91985ac6fbe6961386e54827d1e031d2946940"
+  },
+  {
+    "id": 121,
+    "evento": null,
+    "segundos": 3.474,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/121.wav",
+    "gitBlob": "632a996d953fe2f6f3d164f3df9592f28a68c530"
+  },
+  {
+    "id": 122,
+    "evento": null,
+    "segundos": 6.426,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/122.wav",
+    "gitBlob": "758a36ab746b29caa31291831c64fbfedcd42717"
+  },
+  {
+    "id": 123,
+    "evento": null,
+    "segundos": 4.621,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/123.wav",
+    "gitBlob": "cb2cca6aed74d66098deb8cc418afdaa346d4221"
+  },
+  {
+    "id": 124,
+    "evento": null,
+    "segundos": 5.452,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/124.wav",
+    "gitBlob": "c8c811988a865a283b6eafaaaf4d2550014c0e6d"
+  },
+  {
+    "id": 125,
+    "evento": null,
+    "segundos": 1.948,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/125.wav",
+    "gitBlob": "08aa0f3ac643837192b6602226541e526222036b"
+  },
+  {
+    "id": 126,
+    "evento": null,
+    "segundos": 0.875,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/126.wav",
+    "gitBlob": "0bceaeaba85fe510b4381b0c91a356d11b8799ce"
+  },
+  {
+    "id": 127,
+    "evento": null,
+    "segundos": 2.241,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/127.wav",
+    "gitBlob": "8c7bf2462310e7ec3f7374fd7b66d55a34f86ae9"
+  },
+  {
+    "id": 128,
+    "evento": null,
+    "segundos": 3.036,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/128.wav",
+    "gitBlob": "7a97144a6b05df98f51749e0f8d55822996bf449"
+  },
+  {
+    "id": 129,
+    "evento": null,
+    "segundos": 9.351,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/129.wav",
+    "gitBlob": "9e63494a2e37862cc5007910be7597fca1ec712c"
+  },
+  {
+    "id": 130,
+    "evento": null,
+    "segundos": 0.863,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/130.wav",
+    "gitBlob": "86f4f86ed51d14d75cf9dad90d7d6e5b4c4dc787"
+  },
+  {
+    "id": 131,
+    "evento": null,
+    "segundos": 22.384,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/131.wav",
+    "gitBlob": "5ededc62a8eac14d723d865ba239ea1e60c4110d"
+  },
+  {
+    "id": 132,
+    "evento": null,
+    "segundos": 0.364,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/132.wav",
+    "gitBlob": "54ddc5f13fad0fd365262b3c810f0f43fe26d341"
+  },
+  {
+    "id": 133,
+    "evento": null,
+    "segundos": 1.733,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/133.wav",
+    "gitBlob": "1eb26092474216627e26bb2f0df28fd56f3c80b1"
+  },
+  {
+    "id": 134,
+    "evento": null,
+    "segundos": 0.862,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/134.wav",
+    "gitBlob": "15f68e8c202a1206059a6aa3affd5e052e013b5d"
+  },
+  {
+    "id": 135,
+    "evento": null,
+    "segundos": 0.618,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/135.wav",
+    "gitBlob": "85467f2e02c8112e650ff7f81496c395acbfed84"
+  },
+  {
+    "id": 136,
+    "evento": null,
+    "segundos": 0.63,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/136.wav",
+    "gitBlob": "b479f82a1985ac0757e4de3c75df8554e908ef40"
+  },
+  {
+    "id": 137,
+    "evento": null,
+    "segundos": 5.317,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/137.wav",
+    "gitBlob": "f0ea1e3d68d4bd0f8a28c448b73c05a072fcd19c"
+  },
+  {
+    "id": 138,
+    "evento": null,
+    "segundos": 1.384,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/138.wav",
+    "gitBlob": "737d4a631994c49b760b7b5cd72966db872b3c44"
+  },
+  {
+    "id": 139,
+    "evento": null,
+    "segundos": 2.323,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/139.wav",
+    "gitBlob": "fd5a44ee7a579d35c56bb70ff33755c37d8a53aa"
+  },
+  {
+    "id": 140,
+    "evento": null,
+    "segundos": 1.654,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/140.wav",
+    "gitBlob": "21f653c44316827d8034f2f646a94021c102db9b"
+  },
+  {
+    "id": 141,
+    "evento": null,
+    "segundos": 1.715,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/141.wav",
+    "gitBlob": "432e680460d22fce3aacce607de52f73efb89bcf"
+  },
+  {
+    "id": 142,
+    "evento": null,
+    "segundos": 1.359,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/142.wav",
+    "gitBlob": "9936102587b4e0e317e9cc2af0c492abea75ff7d"
+  },
+  {
+    "id": 143,
+    "evento": null,
+    "segundos": 10.501,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/143.wav",
+    "gitBlob": "912a9479b689ab90a0f8761c810c431272e64a3a"
+  },
+  {
+    "id": 144,
+    "evento": null,
+    "segundos": 5.509,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/144.wav",
+    "gitBlob": "5defb025f0bf8c8553fc7402a3a29c80654e2905"
+  },
+  {
+    "id": 146,
+    "evento": null,
+    "segundos": 8.323,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/146.wav",
+    "gitBlob": "a7c10d77f6bbf25b339addd5dd8df4161fa46d64"
+  },
+  {
+    "id": 147,
+    "evento": null,
+    "segundos": 5.559,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/147.wav",
+    "gitBlob": "8cd6c63983466f38ebf775509bff8613b3cacf7a"
+  },
+  {
+    "id": 148,
+    "evento": null,
+    "segundos": 9.102,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/148.wav",
+    "gitBlob": "00eb55287db826b28b12d90adbe533471ee1792e"
+  },
+  {
+    "id": 149,
+    "evento": null,
+    "segundos": 0.331,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/149.wav",
+    "gitBlob": "0127fb4db46da2995ba0964c4bf110932ef969b6"
+  },
+  {
+    "id": 150,
+    "evento": null,
+    "segundos": 1.84,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/150.wav",
+    "gitBlob": "f84e0d919ac5509217bd3bf04ef134afbc7b7867"
+  },
+  {
+    "id": 151,
+    "evento": null,
+    "segundos": 2.694,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/151.wav",
+    "gitBlob": "fdb0b1c5a56ed8bbc009328c7eef149415525a18"
+  },
+  {
+    "id": 152,
+    "evento": null,
+    "segundos": 1.172,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/152.wav",
+    "gitBlob": "10ee64a78f478fc4853a35ad3a62d1d699fa36b2"
+  },
+  {
+    "id": 153,
+    "evento": null,
+    "segundos": 0.509,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/153.wav",
+    "gitBlob": "4802a6229178109b3c12c0eac8047099660fd71e"
+  },
+  {
+    "id": 154,
+    "evento": null,
+    "segundos": 1.219,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/154.wav",
+    "gitBlob": "ae8ea250bc43b2b6b86a878cefe18f7e41964f16"
+  },
+  {
+    "id": 155,
+    "evento": null,
+    "segundos": 1.745,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/155.wav",
+    "gitBlob": "3854ebccb885f122f55bdaf870bbb770ddb58ec8"
+  },
+  {
+    "id": 156,
+    "evento": null,
+    "segundos": 1.928,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/156.wav",
+    "gitBlob": "4dbe1d04370429d88d0fe4bc82e1e538db90dfcf"
+  },
+  {
+    "id": 157,
+    "evento": null,
+    "segundos": 0.772,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/157.wav",
+    "gitBlob": "8a90cf9c63642cd9eb799212e9e910dc30fdd1b3"
+  },
+  {
+    "id": 158,
+    "evento": null,
+    "segundos": 1.823,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/158.wav",
+    "gitBlob": "efe4a092d53414ea6c10866bdd5ffba9500baaab"
+  },
+  {
+    "id": 159,
+    "evento": null,
+    "segundos": 1.858,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/159.wav",
+    "gitBlob": "9c3291ca5349ac7218897fc9ef74ff3deee97e8d"
+  },
+  {
+    "id": 160,
+    "evento": null,
+    "segundos": 1.654,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/160.wav",
+    "gitBlob": "ba9aabcd7d81c3d3cda3298023970b5f074ad31e"
+  },
+  {
+    "id": 161,
+    "evento": null,
+    "segundos": 0.795,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/161.wav",
+    "gitBlob": "e6c8bd3736812dedafc82b22ecf81f03d6684215"
+  },
+  {
+    "id": 162,
+    "evento": null,
+    "segundos": 1.384,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/162.wav",
+    "gitBlob": "737d4a631994c49b760b7b5cd72966db872b3c44"
+  },
+  {
+    "id": 163,
+    "evento": null,
+    "segundos": 1.469,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/163.wav",
+    "gitBlob": "cc31626a0d550561169da495b8c3f31cba93c735"
+  },
+  {
+    "id": 164,
+    "evento": null,
+    "segundos": 1.942,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/164.wav",
+    "gitBlob": "8c19c60cbea9514ef8e9514e169759f8fcf60930"
+  },
+  {
+    "id": 165,
+    "evento": "Drenar",
+    "segundos": 1.445,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/165.wav",
+    "gitBlob": "202d1919189055cdb55ed08d3411c8073fdab241",
+    "archivo": "sonidos/165.wav",
+    "sha256": "ce73ab41942973eb0504e98237277f7b4b89f41e82806b1cb8aa67e7ba1a36ea"
+  },
+  {
+    "id": 166,
+    "evento": null,
+    "segundos": 2.806,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/166.wav",
+    "gitBlob": "e18279b6ed92f3ce0eccd2fc5638cf89ed67cae4"
+  },
+  {
+    "id": 167,
+    "evento": null,
+    "segundos": 2.323,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/167.wav",
+    "gitBlob": "fd5a44ee7a579d35c56bb70ff33755c37d8a53aa"
+  },
+  {
+    "id": 168,
+    "evento": null,
+    "segundos": 1.685,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/168.wav",
+    "gitBlob": "09dd527fb719cb1d94e62b0b44d327d22c4c9245"
+  },
+  {
+    "id": 169,
+    "evento": null,
+    "segundos": 1.802,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/169.wav",
+    "gitBlob": "3db415f445f51884ecdb651f359b44aedc1dd3c6"
+  },
+  {
+    "id": 170,
+    "evento": null,
+    "segundos": 5.189,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/170.wav",
+    "gitBlob": "5daf3a5bab9c9688be278b8f03c659e336e8028a"
+  },
+  {
+    "id": 171,
+    "evento": null,
+    "segundos": 1.084,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/171.wav",
+    "gitBlob": "aa1b493c82daf2ceac456f2073b7d9efa86e8efb"
+  },
+  {
+    "id": 172,
+    "evento": null,
+    "segundos": 1.907,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/172.wav",
+    "gitBlob": "18932a0875bbc982a42587e4ab70da0feb426764"
+  },
+  {
+    "id": 173,
+    "evento": null,
+    "segundos": 0.627,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/173.wav",
+    "gitBlob": "38f2e43bf8f25b50d2e8e6993d0bd0e41a902b16"
+  },
+  {
+    "id": 175,
+    "evento": null,
+    "segundos": 5.106,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/175.wav",
+    "gitBlob": "c985f6fe9c42aea05199d805154a8db5b1b9f3e3"
+  },
+  {
+    "id": 200,
+    "evento": null,
+    "segundos": 0.2,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/200.wav",
+    "gitBlob": "b139e1d3501188651f28c45c6b7d6779871247d1"
+  },
+  {
+    "id": 201,
+    "evento": null,
+    "segundos": 0.2,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/201.wav",
+    "gitBlob": "dffa5af64d2a4311ab26540cae263d7e5f1729dd"
+  },
+  {
+    "id": 202,
+    "evento": null,
+    "segundos": 0.246,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/202.wav",
+    "gitBlob": "a6ece136ca0f80107b13d0da0a1811a88506d713"
+  },
+  {
+    "id": 203,
+    "evento": null,
+    "segundos": 0.276,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/203.wav",
+    "gitBlob": "220023a303dcbb2b87575e9ddd2f1952c3c48485"
+  },
+  {
+    "id": 204,
+    "evento": null,
+    "segundos": 0.34,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/204.wav",
+    "gitBlob": "2ca752e48526d3980e241e9d531ae71deb31b81a"
+  },
+  {
+    "id": 205,
+    "evento": null,
+    "segundos": 0.482,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/205.wav",
+    "gitBlob": "6577a5f95d08ecb3bb14bd253db7cd829948e808"
+  },
+  {
+    "id": 206,
+    "evento": null,
+    "segundos": 0.286,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/206.wav",
+    "gitBlob": "d7b129b5d45c46ccdb7d0889a46d41d40bf32a4b"
+  },
+  {
+    "id": 207,
+    "evento": null,
+    "segundos": 0.144,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/207.wav",
+    "gitBlob": "3e0936565a1eb2abcea2ccd9ab0eba4377b9e86d"
+  },
+  {
+    "id": 208,
+    "evento": null,
+    "segundos": 0.993,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/208.wav",
+    "gitBlob": "3a5560a1509be9e7b656aa729ed40f30d5d751bb"
+  },
+  {
+    "id": 209,
+    "evento": null,
+    "segundos": 3.5,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/209.wav",
+    "gitBlob": "68ac933b2383cb0a4f0fc3d129939cb6a80883bd"
+  },
+  {
+    "id": 210,
+    "evento": null,
+    "segundos": 1.672,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/210.wav",
+    "gitBlob": "869b044d9f802d29f017ca4a1edd219a34145f32"
+  },
+  {
+    "id": 211,
+    "evento": "Muerte en el agua (mujer)",
+    "segundos": 4.847,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/211.wav",
+    "gitBlob": "d90c6ac5fadb3220317504530266b355c06085ee",
+    "archivo": "sonidos/211.wav",
+    "sha256": "bc649cf900c3777fee9e60a9f567ef07a365cd6ab4d3bdf0495a52fe347f2a6c"
+  },
+  {
+    "id": 212,
+    "evento": "Muerte en el agua (hombre)",
+    "segundos": 1.938,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/212.wav",
+    "gitBlob": "598aad2b0acf34d2f02084fe9afe4ad757876e0a",
+    "archivo": "sonidos/212.wav",
+    "sha256": "e98e919bcdae22c5eef8fcf3bccd3e5e2cd3ec5cee9d523a41408626bef80b2e"
+  },
+  {
+    "id": 213,
+    "evento": "Resurrección del sacerdote",
+    "segundos": 3.544,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/213.wav",
+    "gitBlob": "e090803d9be1d33f86ba7ec376e9f96862e7f6b2",
+    "archivo": "sonidos/213.wav",
+    "sha256": "25fe0758ac9321084b83fc9ed87762492dfc544c3d9cf6bb0432a364ebdeca27"
+  },
+  {
+    "id": 214,
+    "evento": "Curación del sacerdote",
+    "segundos": 1.515,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/214.wav",
+    "gitBlob": "af7e284e1dcdc6117eda16344aecd74237f78879",
+    "archivo": "sonidos/214.wav",
+    "sha256": "ec7c5e909cc345e58fdf0ab8856f0fb6f8eb6ce7e10b9df9208572889048e660"
+  },
+  {
+    "id": 215,
+    "evento": null,
+    "segundos": 3.76,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/215.wav",
+    "gitBlob": "8ce91392e5ced05246c328e9e9123b4cac8e67cb"
+  },
+  {
+    "id": 216,
+    "evento": null,
+    "segundos": 8.563,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/216.wav",
+    "gitBlob": "bcd207688ec30b9b93d350dae22f2c89e070cc23"
+  },
+  {
+    "id": 217,
+    "evento": null,
+    "segundos": 8.229,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/217.wav",
+    "gitBlob": "420426eaa5e78117542f3f463bc8bda88803c42e"
+  },
+  {
+    "id": 218,
+    "evento": null,
+    "segundos": 4.972,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/218.wav",
+    "gitBlob": "9dbe585bf41646b39d43809342451fbc9f20a36c"
+  },
+  {
+    "id": 219,
+    "evento": null,
+    "segundos": 8.106,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/219.wav",
+    "gitBlob": "3203b4a92de04b8f9b0e13465ba347ff899a8adf"
+  },
+  {
+    "id": 220,
+    "evento": null,
+    "segundos": 6.769,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/220.wav",
+    "gitBlob": "dcd98dbf392cd3a8ec452df30b252b851d124b32"
+  },
+  {
+    "id": 221,
+    "evento": null,
+    "segundos": 10.151,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/221.wav",
+    "gitBlob": "fd21d04c628c3bfb5933cc2bd154e8837a2bd3c6"
+  },
+  {
+    "id": "Fuego",
+    "evento": null,
+    "segundos": 3.58,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/Fuego.wav",
+    "gitBlob": "bf6e8a6ffb060ccf049be486d2a7c562e1713fbd"
+  },
+  {
+    "id": "banquero1",
+    "evento": null,
+    "segundos": 7.763,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/banquero1.wav",
+    "gitBlob": "3fb5a92d2f8ae138db789e4d024badcb95e068ad"
+  },
+  {
+    "id": "banquero2",
+    "evento": null,
+    "segundos": 3.967,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/banquero2.wav",
+    "gitBlob": "a3c4c1ef858f27b96c9c858ddfc440e37b75162f"
+  },
+  {
+    "id": "banquero3",
+    "evento": null,
+    "segundos": 1.327,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/banquero3.wav",
+    "gitBlob": "e6b987e80988571c258d80813958b92bd3469015"
+  },
+  {
+    "id": "banquero4",
+    "evento": null,
+    "segundos": 1.527,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/banquero4.wav",
+    "gitBlob": "704ff75e62096cf07710de9055717e7af1617fbd"
+  },
+  {
+    "id": "banquero5",
+    "evento": null,
+    "segundos": 1.778,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/banquero5.wav",
+    "gitBlob": "b7b21eed5b33f845dcb7e4bb26495c5ef802d702"
+  },
+  {
+    "id": "banquero6",
+    "evento": null,
+    "segundos": 6.688,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/banquero6.wav",
+    "gitBlob": "27e79573bf7362c228ee7661f50bc9fabc651ff0"
+  },
+  {
+    "id": "banquero7",
+    "evento": null,
+    "segundos": 1.367,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/banquero7.wav",
+    "gitBlob": "ab9239f9b515644c1ea89e16954ccd99bd4bff8c"
+  },
+  {
+    "id": "click",
+    "evento": null,
+    "segundos": 0.183,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/click.wav",
+    "gitBlob": "87d14484234dde1fce2cefbd0a1237157a6234dc"
+  },
+  {
+    "id": "click2",
+    "evento": null,
+    "segundos": 0.183,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/click2.wav",
+    "gitBlob": "6e0f719550f7ea86e550a5cd3646ea98afba3ba8"
+  },
+  {
+    "id": "comerciante1",
+    "evento": null,
+    "segundos": 2.384,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/comerciante1.wav",
+    "gitBlob": "969477263f25deb258664c370048669e13a0e400"
+  },
+  {
+    "id": "comerciante2",
+    "evento": null,
+    "segundos": 2.75,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/comerciante2.wav",
+    "gitBlob": "c282e080580788289ccdfb77254dca81595e5d35"
+  },
+  {
+    "id": "comerciante3",
+    "evento": null,
+    "segundos": 2.813,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/comerciante3.wav",
+    "gitBlob": "7251677cfc4ca602cc480e0af04517c460195f61"
+  },
+  {
+    "id": "comerciante4",
+    "evento": null,
+    "segundos": 3.346,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/comerciante4.wav",
+    "gitBlob": "34145d0959de73d411c14d1e264301796798afca"
+  },
+  {
+    "id": "comerciante5",
+    "evento": null,
+    "segundos": 2.813,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/comerciante5.wav",
+    "gitBlob": "7251677cfc4ca602cc480e0af04517c460195f61"
+  },
+  {
+    "id": "comerciante6",
+    "evento": null,
+    "segundos": 2.75,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/comerciante6.wav",
+    "gitBlob": "c282e080580788289ccdfb77254dca81595e5d35"
+  },
+  {
+    "id": "comerciante7",
+    "evento": null,
+    "segundos": 2.384,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/comerciante7.wav",
+    "gitBlob": "969477263f25deb258664c370048669e13a0e400"
+  },
+  {
+    "id": "comerciante8",
+    "evento": null,
+    "segundos": 2.813,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/comerciante8.wav",
+    "gitBlob": "7251677cfc4ca602cc480e0af04517c460195f61"
+  },
+  {
+    "id": "comerciante9",
+    "evento": null,
+    "segundos": 2.384,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/comerciante9.wav",
+    "gitBlob": "969477263f25deb258664c370048669e13a0e400"
+  },
+  {
+    "id": "cupdice",
+    "evento": null,
+    "segundos": 2.562,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/cupdice.wav",
+    "gitBlob": "eefded42bc0e3bcd7a3cb8ce3ae3189cd04bb1a6"
+  },
+  {
+    "id": "harp3",
+    "evento": null,
+    "segundos": 2.975,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/harp3.wav",
+    "gitBlob": "f05e7063294b22eab7662bd78013844e3ddf34c2"
+  },
+  {
+    "id": "lluviain",
+    "evento": null,
+    "segundos": 7.863,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/lluviain.wav",
+    "gitBlob": "03e1d6829dfaef1e699dab8fde4ac4bb8e312aad"
+  },
+  {
+    "id": "lluviainend",
+    "evento": null,
+    "segundos": 5.41,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/lluviainend.wav",
+    "gitBlob": "88c5e3b91cf73d3098515938ca3960794a112d69"
+  },
+  {
+    "id": "lluviainst",
+    "evento": null,
+    "segundos": 7.863,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/lluviainst.wav",
+    "gitBlob": "b793ed382fa970b8facf33be450235e244b67673"
+  },
+  {
+    "id": "lluviaout",
+    "evento": null,
+    "segundos": 4.128,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/lluviaout.wav",
+    "gitBlob": "31a1d114dadb0e6ff69d2d07b3c5939652e5e7d9"
+  },
+  {
+    "id": "lluviaoutend",
+    "evento": null,
+    "segundos": 4.154,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/lluviaoutend.wav",
+    "gitBlob": "d00c7322cf9c0d244a6aabc099b5e8c81bdc4821"
+  },
+  {
+    "id": "lluviaoutst",
+    "evento": null,
+    "segundos": 4.154,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/lluviaoutst.wav",
+    "gitBlob": "ae357454c0d0dd5cc365197e958536f2be89c732"
+  },
+  {
+    "id": "145 ",
+    "evento": null,
+    "segundos": 2.102,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/WAV/145%20.wav",
+    "gitBlob": "efcfd99464f204e04ba3745fe2473465881d7b10"
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "AO Libre": {
+    "repositorio": "https://github.com/ao-libre/ao-server",
+    "revision": "ca6ad7ff428a585475373474ec5640eabe05961b",
+    "licenciaRepositorio": "AGPL-3.0",
+    "base": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/"
+  },
+  "Cliente AO Libre": {
+    "repositorio": "https://github.com/ao-libre/ao-cliente",
+    "revision": "7d32d61759d6b95069aba72ae12bed03c1d13700",
+    "licenciaRepositorio": "AGPL-3.0",
+    "base": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/"
+  },
+  "TDS": {
+    "repositorio": "https://github.com/tierrasdelsur/juego-server",
+    "revision": "af9bfbbd37cc62a9f74d8124c3d50a0b1b1ae2f8",
+    "licenciaRepositorio": "Sin licencia general identificada",
+    "base": "https://github.com/tierrasdelsur/juego-server/blob/af9bfbbd37cc62a9f74d8124c3d50a0b1b1ae2f8/"
+  },
+  "Cliente TDS": {
+    "repositorio": "https://github.com/tierrasdelsur/juego-cliente",
+    "revision": "574ece10a893cd4511951014e5002d76f19a3311",
+    "licenciaRepositorio": "Sin licencia general identificada",
+    "base": "https://github.com/tierrasdelsur/juego-cliente/blob/574ece10a893cd4511951014e5002d76f19a3311/"
+  },
+  "AOWeb": {
+    "repositorio": "https://github.com/dcatanzaro/aoweb",
+    "revision": "f55f02635e008ed0e831742d28be5385f0583bd3",
+    "licenciaRepositorio": "Sin licencia general identificada",
+    "base": "https://github.com/dcatanzaro/aoweb/blob/f55f02635e008ed0e831742d28be5385f0583bd3/"
+  }
+}

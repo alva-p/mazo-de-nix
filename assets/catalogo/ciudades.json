@@ -1,0 +1,144 @@
+[
+  {
+    "version": "TDS",
+    "nombre": "NIX",
+    "x": 92,
+    "y": 107,
+    "mapa": 299,
+    "origen": "https://github.com/tierrasdelsur/juego-server/blob/af9bfbbd37cc62a9f74d8124c3d50a0b1b1ae2f8/Dat/Ciudades.Dat"
+  },
+  {
+    "version": "TDS",
+    "nombre": "Ullathorpe",
+    "x": 127,
+    "y": 128,
+    "mapa": 128,
+    "origen": "https://github.com/tierrasdelsur/juego-server/blob/af9bfbbd37cc62a9f74d8124c3d50a0b1b1ae2f8/Dat/Ciudades.Dat"
+  },
+  {
+    "version": "TDS",
+    "nombre": "Banderbill",
+    "x": 46,
+    "y": 54,
+    "mapa": 293,
+    "origen": "https://github.com/tierrasdelsur/juego-server/blob/af9bfbbd37cc62a9f74d8124c3d50a0b1b1ae2f8/Dat/Ciudades.Dat"
+  },
+  {
+    "version": "TDS",
+    "nombre": "CiudadOscura",
+    "x": 88,
+    "y": 78,
+    "mapa": 236,
+    "origen": "https://github.com/tierrasdelsur/juego-server/blob/af9bfbbd37cc62a9f74d8124c3d50a0b1b1ae2f8/Dat/Ciudades.Dat"
+  },
+  {
+    "version": "TDS",
+    "nombre": "CarcelNix",
+    "x1": 125,
+    "y1": 63,
+    "x2": 169,
+    "y2": 45,
+    "x3": 131,
+    "y3": 76,
+    "salidax": 131,
+    "saliday": 92,
+    "mapa": 334,
+    "origen": "https://github.com/tierrasdelsur/juego-server/blob/af9bfbbd37cc62a9f74d8124c3d50a0b1b1ae2f8/Dat/Ciudades.Dat"
+  },
+  {
+    "version": "AO Libre",
+    "nombre": "NIX",
+    "x": 44,
+    "y": 88,
+    "mapa": 34,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/Ciudades.Dat"
+  },
+  {
+    "version": "AO Libre",
+    "nombre": "Ullathorpe",
+    "x": 58,
+    "y": 45,
+    "mapa": 1,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/Ciudades.Dat"
+  },
+  {
+    "version": "AO Libre",
+    "nombre": "Banderbill",
+    "x": 50,
+    "y": 50,
+    "mapa": 59,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/Ciudades.Dat"
+  },
+  {
+    "version": "AO Libre",
+    "nombre": "Lindos",
+    "x": 72,
+    "y": 41,
+    "mapa": 62,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/Ciudades.Dat"
+  },
+  {
+    "version": "AO Libre",
+    "nombre": "Arghal",
+    "x": 52,
+    "y": 75,
+    "mapa": 196,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/Ciudades.Dat"
+  },
+  {
+    "version": "AO Libre",
+    "nombre": "Nemahuak",
+    "x": 50,
+    "y": 65,
+    "mapa": 286,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/Ciudades.Dat"
+  },
+  {
+    "version": "AO Libre",
+    "nombre": "Arkhein",
+    "x": 40,
+    "y": 48,
+    "mapa": 151,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/Ciudades.Dat"
+  },
+  {
+    "version": "AO Libre",
+    "nombre": "Perdida",
+    "x": 37,
+    "y": 65,
+    "mapa": 171,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/Ciudades.Dat"
+  },
+  {
+    "version": "AO Libre",
+    "nombre": "Gotland",
+    "x": 50,
+    "y": 56,
+    "mapa": 296,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/Ciudades.Dat"
+  },
+  {
+    "version": "AO Libre",
+    "nombre": "Totem",
+    "x": 78,
+    "y": 30,
+    "mapa": 279,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/Ciudades.Dat"
+  },
+  {
+    "version": "AO Libre",
+    "nombre": "Prision",
+    "x": 75,
+    "y": 47,
+    "mapa": 66,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/Ciudades.Dat"
+  },
+  {
+    "version": "AO Libre",
+    "nombre": "Prision-Afuera",
+    "x": 75,
+    "y": 65,
+    "mapa": 66,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/Ciudades.Dat"
+  }
+]

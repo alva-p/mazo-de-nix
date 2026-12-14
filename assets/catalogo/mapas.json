@@ -1,0 +1,2541 @@
+[
+  {
+    "id": 1,
+    "nombre": "Ciudad de Ullathorpe",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 4,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa1.dat"
+  },
+  {
+    "id": 2,
+    "nombre": "Bosque sur de Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa2.dat"
+  },
+  {
+    "id": 3,
+    "nombre": "Bosque al sur de Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa3.dat"
+  },
+  {
+    "id": 4,
+    "nombre": "Bosque noreste de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa4.dat"
+  },
+  {
+    "id": 5,
+    "nombre": "Bosque norte de Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa5.dat"
+  },
+  {
+    "id": 6,
+    "nombre": "Bosque norte de Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa6.dat"
+  },
+  {
+    "id": 7,
+    "nombre": "Bosque norte de Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa7.dat"
+  },
+  {
+    "id": 8,
+    "nombre": "Bosque oeste de Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa8.dat"
+  },
+  {
+    "id": 9,
+    "nombre": "Bosque oeste de Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa9.dat"
+  },
+  {
+    "id": 10,
+    "nombre": "Bosque oeste de Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa10.dat"
+  },
+  {
+    "id": 11,
+    "nombre": "Bosque este de Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa11.dat"
+  },
+  {
+    "id": 12,
+    "nombre": "Bosque este de Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa12.dat"
+  },
+  {
+    "id": 13,
+    "nombre": "Bosque este de Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa13.dat"
+  },
+  {
+    "id": 14,
+    "nombre": "Bosque sureste de Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa14.dat"
+  },
+  {
+    "id": 15,
+    "nombre": "Desierto",
+    "zona": "CAMPO",
+    "terreno": "DESIERTO",
+    "mp3": 10,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa15.dat"
+  },
+  {
+    "id": 16,
+    "nombre": "Desierto",
+    "zona": "CAMPO",
+    "terreno": "DESIERTO",
+    "mp3": 10,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa16.dat"
+  },
+  {
+    "id": 17,
+    "nombre": "Desierto",
+    "zona": "CAMPO",
+    "terreno": "DESIERTO",
+    "mp3": 10,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa17.dat"
+  },
+  {
+    "id": 18,
+    "nombre": "Bosque sureste de Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa18.dat"
+  },
+  {
+    "id": 19,
+    "nombre": "Bosque sureste de Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa19.dat"
+  },
+  {
+    "id": 20,
+    "nombre": "Desierto",
+    "zona": "CAMPO",
+    "terreno": "DESIERTO",
+    "mp3": 10,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa20.dat"
+  },
+  {
+    "id": 21,
+    "nombre": "Desierto",
+    "zona": "CAMPO",
+    "terreno": "DESIERTO",
+    "mp3": 10,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa21.dat"
+  },
+  {
+    "id": 22,
+    "nombre": "Bosque noreste de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa22.dat"
+  },
+  {
+    "id": 23,
+    "nombre": "Bosque noreste de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa23.dat"
+  },
+  {
+    "id": 24,
+    "nombre": "Bosque noreste de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa24.dat"
+  },
+  {
+    "id": 25,
+    "nombre": "Cienaga de las cobras",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa25.dat"
+  },
+  {
+    "id": 26,
+    "nombre": "Bosque Cienaga de las cobras",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa26.dat"
+  },
+  {
+    "id": 27,
+    "nombre": "Bosque sur Dungeon Dragon",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa27.dat"
+  },
+  {
+    "id": 28,
+    "nombre": "Cementerio",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 105,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa28.dat"
+  },
+  {
+    "id": 29,
+    "nombre": "Bosque al este de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa29.dat"
+  },
+  {
+    "id": 30,
+    "nombre": "Bosque al sureste de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa30.dat"
+  },
+  {
+    "id": 31,
+    "nombre": "Bosque al sureste de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa31.dat"
+  },
+  {
+    "id": 32,
+    "nombre": "Bosque al este de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa32.dat"
+  },
+  {
+    "id": 33,
+    "nombre": "Minas de Hierro",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 9,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa33.dat"
+  },
+  {
+    "id": 34,
+    "nombre": "Ciudad de Nix",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa34.dat"
+  },
+  {
+    "id": 35,
+    "nombre": "Bosque al norte de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa35.dat"
+  },
+  {
+    "id": 36,
+    "nombre": "Bosque de Dorck",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa36.dat"
+  },
+  {
+    "id": 37,
+    "nombre": "Newbie Dungeon",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa37.dat"
+  },
+  {
+    "id": 38,
+    "nombre": "Bosque Dorck",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa38.dat"
+  },
+  {
+    "id": 39,
+    "nombre": "Bosque Dorck",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa39.dat"
+  },
+  {
+    "id": 40,
+    "nombre": "Catacumbas Ullathorpe-Nix",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 9,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa40.dat"
+  },
+  {
+    "id": 41,
+    "nombre": "Catacumbas Ullathorpe-Nix",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 9,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa41.dat"
+  },
+  {
+    "id": 42,
+    "nombre": "Catacumbas Ullathorpe-Nix",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 9,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa42.dat"
+  },
+  {
+    "id": 43,
+    "nombre": "Catacumbas Ullathorpe-Nix",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 9,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa43.dat"
+  },
+  {
+    "id": 44,
+    "nombre": "Catacumbas Ullathorpe-Nix",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 9,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa44.dat"
+  },
+  {
+    "id": 45,
+    "nombre": "Catacumbas Ullathorpe-Nix",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 9,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa45.dat"
+  },
+  {
+    "id": 46,
+    "nombre": "Bosque de Dorck",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa46.dat"
+  },
+  {
+    "id": 47,
+    "nombre": "Isla Veleta",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 10,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa47.dat"
+  },
+  {
+    "id": 48,
+    "nombre": "Dungeon Veriil, Dungeon Dragon",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 18,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa48.dat"
+  },
+  {
+    "id": 49,
+    "nombre": "Mapa de GMs",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 10,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa49.dat"
+  },
+  {
+    "id": 50,
+    "nombre": "Minas de Plata",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 9,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa50.dat"
+  },
+  {
+    "id": 51,
+    "nombre": "Minas de Plata",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 9,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa51.dat"
+  },
+  {
+    "id": 52,
+    "nombre": "Profundidades de las Minas",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 9,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa52.dat"
+  },
+  {
+    "id": 53,
+    "nombre": "Bosque al norte de Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 9,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa53.dat"
+  },
+  {
+    "id": 54,
+    "nombre": "Bosque al sur de Banderbill",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 9,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa54.dat"
+  },
+  {
+    "id": 55,
+    "nombre": "Bosque al sur de Banderbill",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 9,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa55.dat"
+  },
+  {
+    "id": 56,
+    "nombre": "Bosque al sur de Banderbill",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 9,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa56.dat"
+  },
+  {
+    "id": 57,
+    "nombre": "Bosque al sur de Banderbill",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 9,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa57.dat"
+  },
+  {
+    "id": 58,
+    "nombre": "Suburbios de Banderbill",
+    "zona": "CAMPO",
+    "terreno": "CIUDAD",
+    "mp3": 20,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa58.dat"
+  },
+  {
+    "id": 59,
+    "nombre": "Ciudad de Banderbill",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 13,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa59.dat"
+  },
+  {
+    "id": 60,
+    "nombre": "Ciudad de Banderbill",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 13,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa60.dat"
+  },
+  {
+    "id": 61,
+    "nombre": "Muelle de banderbille",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 12,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa61.dat"
+  },
+  {
+    "id": 62,
+    "nombre": "Ciudad de Lindos",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 16,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa62.dat"
+  },
+  {
+    "id": 63,
+    "nombre": "Abaida de Lindos",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 16,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa63.dat"
+  },
+  {
+    "id": 64,
+    "nombre": "Ciudad de Lindos",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 16,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa64.dat"
+  },
+  {
+    "id": 65,
+    "nombre": "Bosque sur, Carcel de Banderbill",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 11,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa65.dat"
+  },
+  {
+    "id": 66,
+    "nombre": "Carcel de Banderbill",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 14,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa66.dat"
+  },
+  {
+    "id": 67,
+    "nombre": "Bosque al sur Banderbill",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa67.dat"
+  },
+  {
+    "id": 68,
+    "nombre": "Bosque al sur Banderbill",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa68.dat"
+  },
+  {
+    "id": 69,
+    "nombre": "Bosque al sur Banderbill",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa69.dat"
+  },
+  {
+    "id": 70,
+    "nombre": "Bosque este Dungeon Marabel",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa70.dat"
+  },
+  {
+    "id": 71,
+    "nombre": "Bosque Banderbill, Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa71.dat"
+  },
+  {
+    "id": 72,
+    "nombre": "Bosque Banderbill, Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa72.dat"
+  },
+  {
+    "id": 73,
+    "nombre": "Bosque Banderbill, Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa73.dat"
+  },
+  {
+    "id": 74,
+    "nombre": "Bosque noroeste de Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa74.dat"
+  },
+  {
+    "id": 75,
+    "nombre": "Bosque noroeste de Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa75.dat"
+  },
+  {
+    "id": 76,
+    "nombre": "Bosque, Dungeon Marabel",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa76.dat"
+  },
+  {
+    "id": 77,
+    "nombre": "Bosque",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa77.dat"
+  },
+  {
+    "id": 78,
+    "nombre": "Mar al oeste de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa78.dat"
+  },
+  {
+    "id": 79,
+    "nombre": "Mar al suroeste de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa79.dat"
+  },
+  {
+    "id": 80,
+    "nombre": "Mar al noroeste de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa80.dat"
+  },
+  {
+    "id": 81,
+    "nombre": "Bosque noreste de Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa81.dat"
+  },
+  {
+    "id": 82,
+    "nombre": "Bosque noreste de Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa82.dat"
+  },
+  {
+    "id": 83,
+    "nombre": "Bosque noreste de Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa83.dat"
+  },
+  {
+    "id": 84,
+    "nombre": "Bosque noreste de Ullathorpe",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa84.dat"
+  },
+  {
+    "id": 85,
+    "nombre": "Bosque central",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa85.dat"
+  },
+  {
+    "id": 86,
+    "nombre": "Bosque central",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa86.dat"
+  },
+  {
+    "id": 87,
+    "nombre": "Mar sur de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa87.dat"
+  },
+  {
+    "id": 88,
+    "nombre": "Mar sur de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa88.dat"
+  },
+  {
+    "id": 89,
+    "nombre": "Mar sur de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa89.dat"
+  },
+  {
+    "id": 90,
+    "nombre": "Mar este de Arkhein",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa90.dat"
+  },
+  {
+    "id": 91,
+    "nombre": "Bosque norte Arkhein",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa91.dat"
+  },
+  {
+    "id": 92,
+    "nombre": "Mar norte de Arkhein",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa92.dat"
+  },
+  {
+    "id": 93,
+    "nombre": "Mar norte de Arkhein",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa93.dat"
+  },
+  {
+    "id": 94,
+    "nombre": "Bosque noreste de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 3,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa94.dat"
+  },
+  {
+    "id": 95,
+    "nombre": "Mar norte de Arkhein",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa95.dat"
+  },
+  {
+    "id": 96,
+    "nombre": "Mar norte de Arkhein",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa96.dat"
+  },
+  {
+    "id": 97,
+    "nombre": "Mar norte de Arkhein",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa97.dat"
+  },
+  {
+    "id": 98,
+    "nombre": "Mar norte de Arkhein",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa98.dat"
+  },
+  {
+    "id": 99,
+    "nombre": "Mar al sur del desierto",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa99.dat"
+  },
+  {
+    "id": 100,
+    "nombre": "Mar al sur del desierto",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa100.dat"
+  },
+  {
+    "id": 101,
+    "nombre": "Mar al sur del desierto",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa101.dat"
+  },
+  {
+    "id": 102,
+    "nombre": "Mar sureste del desierto",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa102.dat"
+  },
+  {
+    "id": 103,
+    "nombre": "Mar este del desierto",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa103.dat"
+  },
+  {
+    "id": 104,
+    "nombre": "Mar oeste de Lindos",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa104.dat"
+  },
+  {
+    "id": 105,
+    "nombre": "Mar oeste de Lindos",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa105.dat"
+  },
+  {
+    "id": 106,
+    "nombre": "Mar oriental. norte de Lindos",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa106.dat"
+  },
+  {
+    "id": 107,
+    "nombre": "Mar oriental. norte de Lindos",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa107.dat"
+  },
+  {
+    "id": 108,
+    "nombre": "Mar oriental. norte de Lindos",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa108.dat"
+  },
+  {
+    "id": 109,
+    "nombre": "Mar oriental. norte de Lindos",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa109.dat"
+  },
+  {
+    "id": 110,
+    "nombre": "Isla de Morgolock",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa110.dat"
+  },
+  {
+    "id": 111,
+    "nombre": "Isla Nueva Esperanza. oeste",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 19,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa111.dat"
+  },
+  {
+    "id": 112,
+    "nombre": "Isla Nueva Esperanza. este",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa112.dat"
+  },
+  {
+    "id": 113,
+    "nombre": "Isla Nueva Esperanza. sureste",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 19,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa113.dat"
+  },
+  {
+    "id": 114,
+    "nombre": "Isla Nueva Esperanza. suroeste",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 19,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa114.dat"
+  },
+  {
+    "id": 115,
+    "nombre": "Dungeon Marabel",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 15,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa115.dat"
+  },
+  {
+    "id": 116,
+    "nombre": "Dungeon Marabel",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 15,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa116.dat"
+  },
+  {
+    "id": 117,
+    "nombre": "Mar al oeste de Lindos",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa117.dat"
+  },
+  {
+    "id": 118,
+    "nombre": "Mar al oeste de Lindos",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa118.dat"
+  },
+  {
+    "id": 119,
+    "nombre": "Mar Oriental / Mar Nordico",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa119.dat"
+  },
+  {
+    "id": 120,
+    "nombre": "Mar Oriental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa120.dat"
+  },
+  {
+    "id": 121,
+    "nombre": "Mar Oriental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa121.dat"
+  },
+  {
+    "id": 122,
+    "nombre": "Mar Oriental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa122.dat"
+  },
+  {
+    "id": 123,
+    "nombre": "Mar Oriental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa123.dat"
+  },
+  {
+    "id": 124,
+    "nombre": "Mar al este de Arghal",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa124.dat"
+  },
+  {
+    "id": 125,
+    "nombre": "Mar Oriental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa125.dat"
+  },
+  {
+    "id": 126,
+    "nombre": "Mar Oriental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa126.dat"
+  },
+  {
+    "id": 127,
+    "nombre": "Mar Oriental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa127.dat"
+  },
+  {
+    "id": 128,
+    "nombre": "Mar Nordico",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa128.dat"
+  },
+  {
+    "id": 129,
+    "nombre": "Mar Nordico",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa129.dat"
+  },
+  {
+    "id": 130,
+    "nombre": "Mar Nordico",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa130.dat"
+  },
+  {
+    "id": 131,
+    "nombre": "Mar Nordico",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa131.dat"
+  },
+  {
+    "id": 132,
+    "nombre": "Mar Nordico",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa132.dat"
+  },
+  {
+    "id": 133,
+    "nombre": "Mar Nordico",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa133.dat"
+  },
+  {
+    "id": 134,
+    "nombre": "Mar Nordico",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa134.dat"
+  },
+  {
+    "id": 135,
+    "nombre": "Mar Nordico",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa135.dat"
+  },
+  {
+    "id": 136,
+    "nombre": "Mar Nordico",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa136.dat"
+  },
+  {
+    "id": 137,
+    "nombre": "Mar Nordico. muelle Banderbill",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa137.dat"
+  },
+  {
+    "id": 138,
+    "nombre": "Mar Oriental. oeste Dungeon",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa138.dat"
+  },
+  {
+    "id": 139,
+    "nombre": "Mar Oriental, oeste Dungeon",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa139.dat"
+  },
+  {
+    "id": 140,
+    "nombre": "Dungeon Veriil",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 18,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa140.dat"
+  },
+  {
+    "id": 141,
+    "nombre": "Dungeon Veriil",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 18,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa141.dat"
+  },
+  {
+    "id": 142,
+    "nombre": "Dungeon Veriil",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 18,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa142.dat"
+  },
+  {
+    "id": 143,
+    "nombre": "Dungeon Veriil",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 18,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa143.dat"
+  },
+  {
+    "id": 144,
+    "nombre": "Dungeon Veriil",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 18,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa144.dat"
+  },
+  {
+    "id": 145,
+    "nombre": "Dungeon Veriil",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 18,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa145.dat"
+  },
+  {
+    "id": 146,
+    "nombre": "Dungeon Veriil. (Fuerte)",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 18,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa146.dat"
+  },
+  {
+    "id": 147,
+    "nombre": "Mar este de Arghal",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa147.dat"
+  },
+  {
+    "id": 148,
+    "nombre": "Mar este de Arghal",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa148.dat"
+  },
+  {
+    "id": 149,
+    "nombre": "Mar este de Arghal, muelle",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa149.dat"
+  },
+  {
+    "id": 150,
+    "nombre": "Muelle de Arkhein",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa150.dat"
+  },
+  {
+    "id": 151,
+    "nombre": "Ciudad de Arkhein",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 105,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa151.dat"
+  },
+  {
+    "id": 152,
+    "nombre": "Mar Oriental, sur de Lindos",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa152.dat"
+  },
+  {
+    "id": 153,
+    "nombre": "Mar Oriental, sur de Lindos",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa153.dat"
+  },
+  {
+    "id": 154,
+    "nombre": "Mar Oriental, sur de Lindos",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa154.dat"
+  },
+  {
+    "id": 155,
+    "nombre": "Mar Oriental, sur de Lindos",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 17,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa155.dat"
+  },
+  {
+    "id": 156,
+    "nombre": "Arkhein, Teatro \"El Juglar\"",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 105,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa156.dat"
+  },
+  {
+    "id": 157,
+    "nombre": "Bosque oeste de Arghal",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 20,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa157.dat"
+  },
+  {
+    "id": 158,
+    "nombre": "Bosques este de Banderbill",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 20,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa158.dat"
+  },
+  {
+    "id": 159,
+    "nombre": "Cementerio de Viejas Glorias",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 50,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa159.dat"
+  },
+  {
+    "id": 160,
+    "nombre": "Bosque este de Banderbill",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 20,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa160.dat"
+  },
+  {
+    "id": 161,
+    "nombre": "Bosque al este de Banderbill",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 20,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa161.dat"
+  },
+  {
+    "id": 162,
+    "nombre": "Laberinto Oscuro",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 15,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa162.dat"
+  },
+  {
+    "id": 163,
+    "nombre": "Fuerte Pretoriano",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 20,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa163.dat"
+  },
+  {
+    "id": 164,
+    "nombre": "Pie del Monte",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 33,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa164.dat"
+  },
+  {
+    "id": 165,
+    "nombre": "Aldea Pretoriana",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 33,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa165.dat"
+  },
+  {
+    "id": 166,
+    "nombre": "Dungeon Dragon",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 14,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa166.dat"
+  },
+  {
+    "id": 167,
+    "nombre": "Dungeon Newbie",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa167.dat"
+  },
+  {
+    "id": 168,
+    "nombre": "Dungeon Newbie",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa168.dat"
+  },
+  {
+    "id": 169,
+    "nombre": "Mapa de GMs",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 10,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa169.dat"
+  },
+  {
+    "id": 170,
+    "nombre": "Nubal",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa170.dat"
+  },
+  {
+    "id": 171,
+    "nombre": "Ciudad Abandonada",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa171.dat"
+  },
+  {
+    "id": 172,
+    "nombre": "Ducto de escape",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 15,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa172.dat"
+  },
+  {
+    "id": 173,
+    "nombre": "Ducto de escape",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 15,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa173.dat"
+  },
+  {
+    "id": 174,
+    "nombre": "Ducto de escape",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 15,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa174.dat"
+  },
+  {
+    "id": 175,
+    "nombre": "Ducto de escape",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 15,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa175.dat"
+  },
+  {
+    "id": 176,
+    "nombre": "Ducto de escape",
+    "zona": "DUNGEON",
+    "terreno": "Nieve",
+    "mp3": 15,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa176.dat"
+  },
+  {
+    "id": 177,
+    "nombre": "Ducto de escape",
+    "zona": "DUNGEON",
+    "terreno": "Nieve",
+    "mp3": 15,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa177.dat"
+  },
+  {
+    "id": 178,
+    "nombre": "Ducto de escape",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 15,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa178.dat"
+  },
+  {
+    "id": 179,
+    "nombre": "Minas de Oro",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 9,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa179.dat"
+  },
+  {
+    "id": 180,
+    "nombre": "Bosque central",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 108,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa180.dat"
+  },
+  {
+    "id": 181,
+    "nombre": "Mar Austral",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 56,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa181.dat"
+  },
+  {
+    "id": 182,
+    "nombre": "Mar Austral",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 56,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa182.dat"
+  },
+  {
+    "id": 183,
+    "nombre": "Mar Austral",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 56,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa183.dat"
+  },
+  {
+    "id": 184,
+    "nombre": "Dungeon Inferno",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 32,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa184.dat"
+  },
+  {
+    "id": 185,
+    "nombre": "Bosque Central",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa185.dat"
+  },
+  {
+    "id": 186,
+    "nombre": "Bosque Elfico",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa186.dat"
+  },
+  {
+    "id": 187,
+    "nombre": "Paraiso",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa187.dat"
+  },
+  {
+    "id": 188,
+    "nombre": "Bosque Elfico",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa188.dat"
+  },
+  {
+    "id": 189,
+    "nombre": "Bosque Elfico",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa189.dat"
+  },
+  {
+    "id": 190,
+    "nombre": "Pantano",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 105,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa190.dat"
+  },
+  {
+    "id": 191,
+    "nombre": "Bosque Central",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa191.dat"
+  },
+  {
+    "id": 192,
+    "nombre": "Bosque Central",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa192.dat"
+  },
+  {
+    "id": 193,
+    "nombre": "Bosque Central",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa193.dat"
+  },
+  {
+    "id": 194,
+    "nombre": "Bosque Central",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa194.dat"
+  },
+  {
+    "id": 195,
+    "nombre": "Ciudad de Arghal. (Taberna)",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa195.dat"
+  },
+  {
+    "id": 196,
+    "nombre": "Ciudad de Arghal",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa196.dat"
+  },
+  {
+    "id": 197,
+    "nombre": "Ciudad de Arghal. (Pescaderia)",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa197.dat"
+  },
+  {
+    "id": 198,
+    "nombre": "Casamientos. (Oasis)",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 14,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa198.dat"
+  },
+  {
+    "id": 199,
+    "nombre": "Cueva de la Ladera",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 34,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa199.dat"
+  },
+  {
+    "id": 200,
+    "nombre": "Legión Oscura",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 14,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa200.dat",
+    "nota": "El nombre tiene un carácter ilegible en la fuente. Se normalizó cuando la palabra era inequívoca."
+  },
+  {
+    "id": 201,
+    "nombre": "Isla Pirata",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa201.dat"
+  },
+  {
+    "id": 202,
+    "nombre": "Mar al norte del desierto",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 56,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa202.dat"
+  },
+  {
+    "id": 203,
+    "nombre": "Mar al norte del desierto",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa203.dat"
+  },
+  {
+    "id": 204,
+    "nombre": "Mar al norte del desierto",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 56,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa204.dat"
+  },
+  {
+    "id": 205,
+    "nombre": "Mar al norte del desierto",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa205.dat"
+  },
+  {
+    "id": 206,
+    "nombre": "Mar al norte del desierto",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa206.dat"
+  },
+  {
+    "id": 207,
+    "nombre": "Mar al norte del desierto",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa207.dat"
+  },
+  {
+    "id": 208,
+    "nombre": "Casamientos. (Iglesia)",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa208.dat"
+  },
+  {
+    "id": 209,
+    "nombre": "Mar Austral",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa209.dat"
+  },
+  {
+    "id": 210,
+    "nombre": "Gran Isla del Oro, sur de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa210.dat"
+  },
+  {
+    "id": 211,
+    "nombre": "Gran Isla del Oro, sur de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa211.dat"
+  },
+  {
+    "id": 212,
+    "nombre": "Gran Isla del Oro, sur de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 98,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa212.dat"
+  },
+  {
+    "id": 213,
+    "nombre": "Gran Isla del Oro, sur de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa213.dat"
+  },
+  {
+    "id": 214,
+    "nombre": "Mar Austral",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa214.dat"
+  },
+  {
+    "id": 215,
+    "nombre": "Mar Austral",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa215.dat"
+  },
+  {
+    "id": 216,
+    "nombre": "Mar Austral",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa216.dat"
+  },
+  {
+    "id": 217,
+    "nombre": "Mar Austral",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa217.dat"
+  },
+  {
+    "id": 218,
+    "nombre": "Mar Austral",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa218.dat"
+  },
+  {
+    "id": 219,
+    "nombre": "Mar Austral",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa219.dat"
+  },
+  {
+    "id": 220,
+    "nombre": "Mar Austral",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa220.dat"
+  },
+  {
+    "id": 221,
+    "nombre": "Mar Austral",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa221.dat"
+  },
+  {
+    "id": 222,
+    "nombre": "Mar Austral",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa222.dat"
+  },
+  {
+    "id": 223,
+    "nombre": "Mar Austral",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa223.dat"
+  },
+  {
+    "id": 224,
+    "nombre": "Mar Austral",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa224.dat"
+  },
+  {
+    "id": 225,
+    "nombre": "Mar oeste de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa225.dat"
+  },
+  {
+    "id": 226,
+    "nombre": "Mar oeste de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa226.dat"
+  },
+  {
+    "id": 227,
+    "nombre": "Mar oeste de Nix",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa227.dat"
+  },
+  {
+    "id": 228,
+    "nombre": "Mar Occidental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa228.dat"
+  },
+  {
+    "id": 229,
+    "nombre": "Mar Occidental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa229.dat"
+  },
+  {
+    "id": 230,
+    "nombre": "Mar Occidental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa230.dat"
+  },
+  {
+    "id": 231,
+    "nombre": "Mar Occidental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa231.dat"
+  },
+  {
+    "id": 232,
+    "nombre": "Mar Occidental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa232.dat"
+  },
+  {
+    "id": 233,
+    "nombre": "Mar Occidental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa233.dat"
+  },
+  {
+    "id": 234,
+    "nombre": "Mar Occidental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa234.dat"
+  },
+  {
+    "id": 235,
+    "nombre": "Mar Occidental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa235.dat"
+  },
+  {
+    "id": 236,
+    "nombre": "Mar Occidental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa236.dat"
+  },
+  {
+    "id": 237,
+    "nombre": "Mar Occidental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa237.dat"
+  },
+  {
+    "id": 238,
+    "nombre": "Mar Occidental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa238.dat"
+  },
+  {
+    "id": 239,
+    "nombre": "Mar Occidental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa239.dat"
+  },
+  {
+    "id": 240,
+    "nombre": "Mar Occidental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa240.dat"
+  },
+  {
+    "id": 241,
+    "nombre": "Mar Occidental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa241.dat"
+  },
+  {
+    "id": 242,
+    "nombre": "Mar Occidental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa242.dat"
+  },
+  {
+    "id": 243,
+    "nombre": "Mar Occidental",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa243.dat"
+  },
+  {
+    "id": 244,
+    "nombre": "Mar sur de Arghal",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa244.dat"
+  },
+  {
+    "id": 245,
+    "nombre": "Mar sur de Arghal",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa245.dat"
+  },
+  {
+    "id": 246,
+    "nombre": "Mar sur de Arghal",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa246.dat"
+  },
+  {
+    "id": 247,
+    "nombre": "Mar sur de Arghal",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa247.dat"
+  },
+  {
+    "id": 248,
+    "nombre": "Mar Central",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa248.dat"
+  },
+  {
+    "id": 249,
+    "nombre": "Mar Central",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa249.dat"
+  },
+  {
+    "id": 250,
+    "nombre": "Mar Central",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa250.dat"
+  },
+  {
+    "id": 251,
+    "nombre": "Mar Central",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa251.dat"
+  },
+  {
+    "id": 252,
+    "nombre": "Mar Central",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa252.dat"
+  },
+  {
+    "id": 253,
+    "nombre": "Mar Central",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa253.dat"
+  },
+  {
+    "id": 254,
+    "nombre": "Mar Central",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa254.dat"
+  },
+  {
+    "id": 255,
+    "nombre": "Mar Central",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa255.dat"
+  },
+  {
+    "id": 256,
+    "nombre": "Mar Central",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa256.dat"
+  },
+  {
+    "id": 257,
+    "nombre": "Mar sur del Dungeon Veriil",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa257.dat"
+  },
+  {
+    "id": 258,
+    "nombre": "Mar sur del Dungeon Veriil",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa258.dat"
+  },
+  {
+    "id": 259,
+    "nombre": "Mar sur del Dungeon Veriil",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa259.dat"
+  },
+  {
+    "id": 260,
+    "nombre": "Mar sur del Dungeon Veriil",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa260.dat"
+  },
+  {
+    "id": 261,
+    "nombre": "Mar entrada al Dungeon Veriil",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa261.dat"
+  },
+  {
+    "id": 262,
+    "nombre": "Mar sureste del Dungeon Veriil",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa262.dat"
+  },
+  {
+    "id": 263,
+    "nombre": "Mar sureste del Dungeon Veriil",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa263.dat"
+  },
+  {
+    "id": 264,
+    "nombre": "Cordillera de ZeuS",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 110,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa264.dat"
+  },
+  {
+    "id": 265,
+    "nombre": "Cordillera de ZeuS",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 110,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa265.dat"
+  },
+  {
+    "id": 266,
+    "nombre": "Cordillera de ZeuS",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 110,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa266.dat"
+  },
+  {
+    "id": 267,
+    "nombre": "Cordillera de ZeuS",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 110,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa267.dat"
+  },
+  {
+    "id": 268,
+    "nombre": "Cordillera de ZeuS",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 110,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa268.dat"
+  },
+  {
+    "id": 269,
+    "nombre": "Cordillera de ZeuS",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 110,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa269.dat"
+  },
+  {
+    "id": 270,
+    "nombre": "Cordillera de ZeuS",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 110,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa270.dat"
+  },
+  {
+    "id": 271,
+    "nombre": "Cordillera de ZeuS",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 110,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa271.dat"
+  },
+  {
+    "id": 272,
+    "nombre": "Arena de Clanes",
+    "zona": "DUNGEON",
+    "terreno": "DESIERTO",
+    "mp3": 28,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa272.dat"
+  },
+  {
+    "id": 273,
+    "nombre": "Arena de Clanes",
+    "zona": "DUNGEON",
+    "terreno": "DESIERTO",
+    "mp3": 28,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa273.dat"
+  },
+  {
+    "id": 274,
+    "nombre": "(Partenón de los Dioses / Biblioteca)",
+    "zona": "DUNGEON",
+    "terreno": "DESIERTO",
+    "mp3": 10,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa274.dat",
+    "nota": "El nombre tiene un carácter ilegible en la fuente. Se normalizó cuando la palabra era inequívoca."
+  },
+  {
+    "id": 275,
+    "nombre": "Armada Real",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa275.dat"
+  },
+  {
+    "id": 276,
+    "nombre": "Oasis",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa276.dat"
+  },
+  {
+    "id": 277,
+    "nombre": "Ciudad del Totem",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 10,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa277.dat"
+  },
+  {
+    "id": 278,
+    "nombre": "Casamientos. (Bosque)",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 10,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa278.dat"
+  },
+  {
+    "id": 279,
+    "nombre": "Ciudad del Totem",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 10,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa279.dat"
+  },
+  {
+    "id": 280,
+    "nombre": "Mapa de GMs. (Juzgado)",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 10,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa280.dat"
+  },
+  {
+    "id": 281,
+    "nombre": "Mausoleo",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa281.dat"
+  },
+  {
+    "id": 282,
+    "nombre": "Isla Otto",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa282.dat"
+  },
+  {
+    "id": 283,
+    "nombre": "Entrada Ruinas de Earost",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa283.dat"
+  },
+  {
+    "id": 284,
+    "nombre": "Escondrijo Ruinas de Earost",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa284.dat"
+  },
+  {
+    "id": 285,
+    "nombre": "Kraken Ruinas de Earost",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa285.dat"
+  },
+  {
+    "id": 286,
+    "nombre": "Ciudad de Nemahuak",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 1,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa286.dat"
+  },
+  {
+    "id": 287,
+    "nombre": "Bosque de Taurgul",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa287.dat"
+  },
+  {
+    "id": 288,
+    "nombre": "Bosque de Eatempa",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 126,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa288.dat"
+  },
+  {
+    "id": 289,
+    "nombre": "Desierto de Urdor",
+    "zona": "DUNGEON",
+    "terreno": "DESIERTO",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa289.dat"
+  },
+  {
+    "id": 290,
+    "nombre": "Ruinas de Kal…oli",
+    "zona": "DUNGEON",
+    "terreno": "DESIERTO",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa290.dat",
+    "nota": "El nombre tiene un carácter ilegible en la fuente. Se normalizó cuando la palabra era inequívoca."
+  },
+  {
+    "id": 291,
+    "nombre": "Catacumbas Interciudades",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 9,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa291.dat"
+  },
+  {
+    "id": 292,
+    "nombre": "Catacumbas Interciudades",
+    "zona": "DUNGEON",
+    "terreno": "DESIERTO",
+    "mp3": 9,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa292.dat"
+  },
+  {
+    "id": 293,
+    "nombre": "Catas Interciudades",
+    "zona": "DUNGEON",
+    "terreno": "DESIERTO",
+    "mp3": 9,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa293.dat"
+  },
+  {
+    "id": 294,
+    "nombre": "Catas Interciudades",
+    "zona": "DUNGEON",
+    "terreno": "DESIERTO",
+    "mp3": 81,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa294.dat"
+  },
+  {
+    "id": 295,
+    "nombre": "Reino Helado",
+    "zona": "",
+    "terreno": "",
+    "mp3": 135,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa295.dat"
+  },
+  {
+    "id": 296,
+    "nombre": "Ciudad de Gotland",
+    "zona": "CIUDAD",
+    "terreno": "NIEVE",
+    "mp3": 31,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa296.dat"
+  },
+  {
+    "id": 297,
+    "nombre": "Reino Helado",
+    "zona": "",
+    "terreno": "",
+    "mp3": 135,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa297.dat"
+  },
+  {
+    "id": 298,
+    "nombre": "Reino Helado",
+    "zona": "",
+    "terreno": "",
+    "mp3": 135,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa298.dat"
+  },
+  {
+    "id": 299,
+    "nombre": "Reino Helado",
+    "zona": "",
+    "terreno": "",
+    "mp3": 135,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa299.dat"
+  },
+  {
+    "id": 300,
+    "nombre": "Caverna Helada",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 85,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa300.dat"
+  },
+  {
+    "id": 301,
+    "nombre": "Camino al Averno",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 85,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa301.dat"
+  },
+  {
+    "id": 302,
+    "nombre": "Averno Ancestral",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 85,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa302.dat"
+  },
+  {
+    "id": 303,
+    "nombre": "Nido de Hydra",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 18,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa303.dat"
+  },
+  {
+    "id": 304,
+    "nombre": "Piramide",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 29,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa304.dat"
+  },
+  {
+    "id": 305,
+    "nombre": "Piramide",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 29,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa305.dat"
+  },
+  {
+    "id": 306,
+    "nombre": "Profundidades de Piramide",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 29,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa306.dat"
+  },
+  {
+    "id": 307,
+    "nombre": "Mastaba del Faraon",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 29,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa307.dat"
+  },
+  {
+    "id": 308,
+    "nombre": "Paso del Titan",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 32,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa308.dat"
+  },
+  {
+    "id": 309,
+    "nombre": "Guarida de Smaug",
+    "zona": "DUNGEON",
+    "terreno": "NIEVE",
+    "mp3": 32,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa309.dat"
+  },
+  {
+    "id": 310,
+    "nombre": "Camino de las Valquirias",
+    "zona": "CAMPO",
+    "terreno": "BOSQUE",
+    "mp3": 30,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa310.dat"
+  },
+  {
+    "id": 311,
+    "nombre": "Dungeon Morgolock",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 27,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa311.dat"
+  },
+  {
+    "id": 312,
+    "nombre": "Ala Derecha",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 27,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa312.dat"
+  },
+  {
+    "id": 313,
+    "nombre": "Ala Izquierda",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 27,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa313.dat"
+  },
+  {
+    "id": 314,
+    "nombre": "Limbo de los Justos",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 27,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa314.dat"
+  },
+  {
+    "id": 315,
+    "nombre": "Guarida de Ryu",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 27,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa315.dat"
+  },
+  {
+    "id": 316,
+    "nombre": "Catacumbas Interciudades",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 9,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa316.dat"
+  },
+  {
+    "id": 317,
+    "nombre": "Catacumbas Interciudades",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 9,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa317.dat"
+  }
+]

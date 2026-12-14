@@ -1,0 +1,37 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#e8c78a;--line:#65583e;--ink:#f5e9d2;--muted:#c1c5b9}
+body{margin:0;color:var(--ink);font:16px/1.48 system-ui,sans-serif;background:radial-gradient(ellipse at 53% 16%,#35403970,transparent 58%),repeating-linear-gradient(125deg,#ffffff02 0 1px,transparent 1px 5px),#101d21;min-height:100vh}
+header,footer,main{max-width:1120px;margin:auto}
+header,footer,nav,.row,.actions{display:flex;align-items:center;gap:14px}
+header,footer,.row,.actions{justify-content:space-between}
+header{padding:16px 22px;border-bottom:1px solid var(--line)}
+header b{font:600 22px Georgia,serif}.sigil{color:var(--gold);margin-right:5px}
+main{padding:24px 22px 30px;min-height:72vh}
+button{font:inherit;color:inherit;cursor:pointer;background:#18282c;border:1px solid #716750;padding:8px 14px;border-radius:4px}
+button:hover:enabled,button:focus-visible{border-color:#f1cf8c;box-shadow:0 0 0 2px #c3a36444}
+button:focus-visible,a:focus-visible{outline:2px solid #e6c273;outline-offset:3px}
+button:disabled{cursor:default}
+nav button,footer button{background:transparent;font-size:14px}
+h1,h2,h3,p{margin:0}h1,h2,h3,.hero-name,.cardname{font-family:Georgia,'Times New Roman',serif}
+h1{font-size:clamp(36px,5.5vw,70px);font-weight:500;letter-spacing:-.04em;line-height:1.13}
+h2{font-size:clamp(24px,3vw,36px);font-weight:500}
+.intro{text-align:center;padding:22px 0 25px}.intro p{color:var(--muted);margin-top:12px}.orn{color:#c2a266;line-height:1;letter-spacing:5px;margin-bottom:12px}
+.roster,.hand{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.pick{position:relative;padding:7px 7px 0;background:linear-gradient(135deg,#3f4439,#18232a 68%);border:1px solid #776947;border-radius:7px;text-align:left;overflow:hidden;transition:transform .15s}
+.pick:hover:enabled{transform:translateY(-3px)}.pick[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px #d6b071}
+.pick img{display:block;width:100%;height:clamp(145px,22vw,245px);object-fit:contain;background:#151d1d}
+.pick article{padding:11px 9px 14px}.pick h2{font-size:27px}.pick p{font-size:14px;color:var(--muted);min-height:2.9em}
+.mark{position:absolute;top:14px;right:14px;background:#162326e8;border:1px solid #c39e61;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;color:var(--gold)}
+.type{color:var(--gold);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}.actions{margin:24px 0 0;padding:17px 0;border-block:1px solid var(--line)}.primary{background:linear-gradient(135deg,#eed197,#c49c5c);color:#251e15;font-weight:750;border-color:#eed297;padding:11px 22px}.primary:disabled{opacity:.45}
+footer{border-top:1px solid #53605a;padding:14px 22px 24px;color:var(--muted);font-size:13px}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:14px 0}.side{background:#15262b;border:1px solid #4f6765;border-top:3px solid #79aa99;border-radius:5px;padding:12px}.side.enemy{border-color:#765a56;border-top-color:#b57d70}.side h3{font-size:18px;margin-bottom:8px}
+.fighters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.unit{display:flex;min-width:0;position:relative;flex-direction:column;align-items:center;background:#101e20;border:1px solid #485452;padding:7px 4px;line-height:1.3}.unit img{width:clamp(40px,6.4vw,80px);height:clamp(44px,7vw,90px);object-fit:cover;object-position:top}.hero-name{font-size:17px;margin-top:4px}.hp,.status{font-size:12px}.status{color:#e8ce92}.bar{width:80%;background:#3b3e37;height:4px;margin:3px 0}.bar i{display:block;background:#96b694;height:100%}.enemy .bar i{background:#c08778}
+.dead{opacity:.4;filter:grayscale(1)}.target{outline:2px solid var(--gold);outline-offset:-2px}.struck{animation:hit .5s ease-out}@keyframes hit{0%,45%{filter:brightness(1.75);transform:translateY(-3px)}}
+.notice{padding:9px 13px;border-left:3px solid #b79a66;background:#253032;color:var(--ink);min-height:43px;margin:8px 0 16px}.handhead{margin-bottom:9px}.mana{color:#bfe8ff;font-weight:700}
+.spell{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-content:start;position:relative;text-align:left;min-height:142px;background:radial-gradient(ellipse at 86% 12%,#50605760,transparent 65%),#203034;border-color:#887655;padding:10px}.spell[aria-pressed=true]{outline:2px solid var(--gold)}.spell:disabled{opacity:.48}.spell img{width:44px;height:44px;image-rendering:pixelated;justify-self:end;grid-column:2;grid-row:1/3}.cost{background:#2a5668;border:1px solid #a5d7df;border-radius:50%;width:26px;height:26px;text-align:center;font-weight:700}.spell .type,.cardname,.spell small{grid-column:1/-1}.cardname{font-size:19px;font-weight:bold}.spell small{color:#d2d5c8;font-size:13px}
+.battlelog{margin-top:16px;color:var(--muted);font-size:14px}.battlelog summary{cursor:pointer}.battlelog ol{max-height:180px;overflow:auto;padding-left:25px}
+dialog{border:1px solid var(--line);border-radius:8px;background:#1a2b2e;color:var(--ink);max-width:min(500px,93vw);padding:24px}dialog::backdrop{background:#061114b8}dialog p{margin:12px 0}dialog a{color:#edd39e}.result{padding:14px 18px;background:#30413b;border:1px solid #bd9f65;margin:15px 0}
+@media(max-width:750px){.teams{grid-template-columns:1fr;gap:8px}.fighters .unit{display:grid;grid-template-columns:auto 1fr;column-gap:5px;text-align:left}.unit img{grid-row:1/5;width:40px;height:50px}.unit span{grid-column:2}.hero-name{font-size:15px}.roster,.hand{grid-template-columns:repeat(2,minmax(0,1fr))}.pick img{height:145px}.pick p{min-height:0}.intro{padding:10px 0 20px}main{padding:18px 12px}.side{padding:7px}.spell{min-height:122px}}
+@media(max-width:450px){header{padding:12px;gap:4px}header b{font-size:17px}nav{gap:5px}nav button{font-size:12px;padding:6px}.row,.actions{gap:6px}.actions{flex-wrap:wrap}.pick h2{font-size:23px}.roster,.hand{gap:8px}.fighters{gap:4px}.fighters .unit{display:flex;text-align:center}.unit img{width:35px;height:40px}.status{font-size:10px}.primary{padding:9px 13px}.teams{gap:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

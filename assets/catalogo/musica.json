@@ -1,0 +1,2055 @@
+[
+  {
+    "formato": "MIDI",
+    "archivoFuente": "1.mid",
+    "id": 1,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/1.mid",
+    "gitBlob": "9a888ebd82170f8918e81c058675dc5eee902533",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "2.mid",
+    "id": 2,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/2.mid",
+    "gitBlob": "226753e5cf9697959512c7fa40708f1e0048965d",
+    "licenciaIndividual": "Sin verificar",
+    "titulo": "Argentum Opening"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "3.mid",
+    "id": 3,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/3.mid",
+    "gitBlob": "8f1deec0bede4a700c05bcbf34a5cab41eccfe1f",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "4.mid",
+    "id": 4,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/4.mid",
+    "gitBlob": "37439f1b7fef1cb9519234986e396c2b78144d27",
+    "licenciaIndividual": "Sin verificar",
+    "titulo": "Ullathorpe",
+    "autor": "Jorge «Sonic» Leni",
+    "archivo": "../campo/4.mid"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "5.mid",
+    "id": 5,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/5.mid",
+    "gitBlob": "42d3561b21a5b0bd08ce28ef45af8d4e16f2c7e9",
+    "licenciaIndividual": "Sin verificar",
+    "titulo": "Balada para Nix",
+    "autor": "Jorge «Sonic» Leni"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "6.mid",
+    "id": 6,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/6.mid",
+    "gitBlob": "5320199303b6b6e893830a1689fe437c3bd93fe8",
+    "licenciaIndividual": "Sin verificar",
+    "titulo": "Argentum Online",
+    "autor": "Ricardo Amil"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "7.mid",
+    "id": 7,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/7.mid",
+    "gitBlob": "b00ee6a65b698dc9cffd39b2a44461db16869405",
+    "licenciaIndividual": "Sin verificar",
+    "titulo": "Creación de personajes",
+    "autor": "Ricardo Amil"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "8.mid",
+    "id": 8,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/8.mid",
+    "gitBlob": "9c41b8467b68946b999535e6f12a2de43d1002b2",
+    "licenciaIndividual": "Sin verificar",
+    "titulo": "Newbies Dungeon",
+    "autor": "Ricardo Amil"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "9.mid",
+    "id": 9,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/9.mid",
+    "gitBlob": "bb618bd11983e54716ca1a8017de47d885e6c0e3",
+    "licenciaIndividual": "Sin verificar",
+    "titulo": "La Noche de Argentum · segunda parte",
+    "autor": "Jorge «Sonic» Leni"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "10.mid",
+    "id": 10,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/10.mid",
+    "gitBlob": "3da225f79c01095704524bf7b72efaf6092e204a",
+    "licenciaIndividual": "Sin verificar",
+    "titulo": "Desierto 1",
+    "autor": "Jorge «Sonic» Leni"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "11.mid",
+    "id": 11,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/11.mid",
+    "gitBlob": "fe5d69620d39a61ef32e7bfd8288b81e74a0eb03",
+    "licenciaIndividual": "Sin verificar",
+    "titulo": "Argentum Online",
+    "autor": "Ricardo Amil"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "12.mid",
+    "id": 12,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/12.mid",
+    "gitBlob": "43f8e0440779fb0d051407c75b3020b26370ac7c",
+    "licenciaIndividual": "Sin verificar",
+    "titulo": "Argentum Online",
+    "autor": "Ricardo Amil"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "13.mid",
+    "id": 13,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/13.mid",
+    "gitBlob": "e68005ab11cb8e5185b4abedfa57d9e9aff439e0",
+    "licenciaIndividual": "Sin verificar",
+    "titulo": "La Noche en Argentum",
+    "autor": "Jorge «Sonic» Leni"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "14.mid",
+    "id": 14,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/14.mid",
+    "gitBlob": "fe2f4647a7829399a767ddc1896b518d531e6ef2",
+    "licenciaIndividual": "Sin verificar",
+    "titulo": "Isla Pirata",
+    "autor": "Jorge «Sonic» Leni"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "15.mid",
+    "id": 15,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/15.mid",
+    "gitBlob": "e3c066ea8e7c4be763c8d3993d4a54c203329d0f",
+    "licenciaIndividual": "Sin verificar",
+    "titulo": "Perdido",
+    "autor": "Jorge «Sonic» Leni"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "16.mid",
+    "id": 16,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/16.mid",
+    "gitBlob": "cf20c76cac3962b2378bf990e54b65cbe3243d41",
+    "licenciaIndividual": "Sin verificar",
+    "titulo": "Nieve 2",
+    "autor": "Jorge «Sonic» Leni"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "17.mid",
+    "id": 17,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/17.mid",
+    "gitBlob": "8b3a16b2eb030df0a2b5268151eb44848356004e",
+    "licenciaIndividual": "Sin verificar",
+    "titulo": "Navegar",
+    "autor": "Ricardo Amil"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "18.mid",
+    "id": 18,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/18.mid",
+    "gitBlob": "06564f8bb32dabd6972e97e356fa50a54fb861df",
+    "licenciaIndividual": "Sin verificar",
+    "titulo": "Pantano",
+    "autor": "Jorge «Sonic» Leni"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "19.mid",
+    "id": 19,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/19.mid",
+    "gitBlob": "6523fd327253266917b22d32763d5abf3c8efc67",
+    "licenciaIndividual": "Sin verificar",
+    "titulo": "Mar",
+    "autor": "Jorge «Sonic» Leni",
+    "aviso": "© 2002 Noland Studios"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "20.mid",
+    "id": 20,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/20.mid",
+    "gitBlob": "3f8abd567519509030693e43ba00ede32d7f7020",
+    "licenciaIndividual": "Sin verificar",
+    "titulo": "Arghal 1",
+    "autor": "Ricardo Amil"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "21.mid",
+    "id": 21,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/21.mid",
+    "gitBlob": "bffdce831906cbfcf21ff369c83b033468c6a3d5",
+    "licenciaIndividual": "Sin verificar",
+    "titulo": "Arghal 2",
+    "autor": "Ricardo Amil"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "22.mid",
+    "id": 22,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/22.mid",
+    "gitBlob": "a566b415a7642735bd6a822ca1c2f7420c2df261",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "23.mid",
+    "id": 23,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/23.mid",
+    "gitBlob": "bc96ea2bc9f9a6db9e5184def350b4c0b1737607",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "24.mid",
+    "id": 24,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/24.mid",
+    "gitBlob": "05710723f2a2e8b976dd6369fb2dc79a7c621255",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "25.mid",
+    "id": 25,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/25.mid",
+    "gitBlob": "fa1488a5251449e1023ef30af1f8c28d44b3095a",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "26.mid",
+    "id": 26,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/26.mid",
+    "gitBlob": "cd48375f5938b9634ff597a5aeec83e51c0f4ab9",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "27.mid",
+    "id": 27,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/27.mid",
+    "gitBlob": "1b833d1df56c846ef59fab3b1b28414312d0a846",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "28.mid",
+    "id": 28,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/28.mid",
+    "gitBlob": "7c1499fc60115be9d45da7d45cac4649c7625252",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "50.mid",
+    "id": 50,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/50.mid",
+    "gitBlob": "ef6aa510cf4e98cbbd4d7a606786e7c191764d92",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "51.mid",
+    "id": 51,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/51.mid",
+    "gitBlob": "cd2b3a979183b914a72e0befa36a903b058ba592",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "52.mid",
+    "id": 52,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/52.mid",
+    "gitBlob": "cfa0e266e3f7f3cb18d6ea32a16f83469b153c08",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "53.mid",
+    "id": 53,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/53.mid",
+    "gitBlob": "c0b2e965cdbe0d1795ee340f4b6332c4b31207fd",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "54.mid",
+    "id": 54,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/54.mid",
+    "gitBlob": "eeb76c26b20d67e19c89d97d67991fc4b2bba6d1",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "55.mid",
+    "id": 55,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/55.mid",
+    "gitBlob": "24cea950f3b5d7818fed3b5b4be5f44f1928082c",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "56.mid",
+    "id": 56,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/56.mid",
+    "gitBlob": "0a83cd74b23e100df7b2638e84429f3770cbbdf1",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "57.mid",
+    "id": 57,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/57.mid",
+    "gitBlob": "4a151ed25c96f58cedbdbbf5e381d4a4b7950a12",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "58.mid",
+    "id": 58,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/58.mid",
+    "gitBlob": "1730735e6d75ef07988256ccfb795b9c34ab73f0",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "59.mid",
+    "id": 59,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/59.mid",
+    "gitBlob": "48efe2f159e0d603c956c26c77d62ff8d09aef63",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "60.mid",
+    "id": 60,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/60.mid",
+    "gitBlob": "39165b78ec6d3f13f310aa2df1fc93bd27742fd0",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "61.mid",
+    "id": 61,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/61.mid",
+    "gitBlob": "169e97d5acaa666c2860523c57803a41d5523f00",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "62.mid",
+    "id": 62,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/62.mid",
+    "gitBlob": "6d9bde434007e28ca040c84431a7d11455c11705",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "63.mid",
+    "id": 63,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/63.mid",
+    "gitBlob": "ed943f10256842f1ee6710d4c6422aa84450e564",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "64.mid",
+    "id": 64,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/64.mid",
+    "gitBlob": "2c13f77570147323634f0c64f11d7ac5312d7110",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "65.mid",
+    "id": 65,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/65.mid",
+    "gitBlob": "9fd6f00d8faa06525962708de5e5ada2d9e9c388",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "66.mid",
+    "id": 66,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/66.mid",
+    "gitBlob": "0d338303bd3fdd42c209f11fd3e96a69390fbf40",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "67.mid",
+    "id": 67,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/67.mid",
+    "gitBlob": "6858eff538fef6d68f9c5ec0558100388ed50634",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "68.mid",
+    "id": 68,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/68.mid",
+    "gitBlob": "ba3d9149244ca9c546f0f81570999301d6e3ac81",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "69.mid",
+    "id": 69,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/69.mid",
+    "gitBlob": "e5894e3487b6c7b936f45faec8005a1723629dc8",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "70.mid",
+    "id": 70,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/70.mid",
+    "gitBlob": "f198b42394317a3b51f10e0cde45d53c3e56dca8",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "71.mid",
+    "id": 71,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/71.mid",
+    "gitBlob": "63fd8e6b789964fd3793312c7428aa8630ba2ed7",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "72.mid",
+    "id": 72,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/72.mid",
+    "gitBlob": "f611d5c7d6aec464065a245cc6d67190fcd1654c",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "73.mid",
+    "id": 73,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/73.mid",
+    "gitBlob": "39f2c8fbc662b0d203e29d5d10b798fb7ebbbb7f",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "74.mid",
+    "id": 74,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/74.mid",
+    "gitBlob": "e25b62671a49cc3b5060f8ff27c81f71d67d40ca",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "75.mid",
+    "id": 75,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/75.mid",
+    "gitBlob": "8b3665f9e704309b6a38d54207fbcf9f606331da",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "77.mid",
+    "id": 77,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/77.mid",
+    "gitBlob": "f8bab940dc2069754386ec846ac0c2f18eba4eae",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "78.mid",
+    "id": 78,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/78.mid",
+    "gitBlob": "65dc55053909a1368c7088d85dc5512876a4b8e6",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "79.mid",
+    "id": 79,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/79.mid",
+    "gitBlob": "d19af9ed9edb986e629c7310a3d4c1a1449f296f",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "80.mid",
+    "id": 80,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/80.mid",
+    "gitBlob": "90cd11efa9280b9990566d00021756441ea47acf",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "81.mid",
+    "id": 81,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/81.mid",
+    "gitBlob": "415fb02a569a44b1d297e0698d3183acc7b2dd40",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "82.mid",
+    "id": 82,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/82.mid",
+    "gitBlob": "0b9e83801bd014f821522ae86687a1a001a6cd2b",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "83.mid",
+    "id": 83,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/83.mid",
+    "gitBlob": "b7da3b458aed815084752d731cb958c409f9ea96",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "84.mid",
+    "id": 84,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/84.mid",
+    "gitBlob": "94ba8daf23544cbdb72fed022d1dc6e2cbece9eb",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "85.mid",
+    "id": 85,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/85.mid",
+    "gitBlob": "91995e6140fca8c5089f716e20388652b4b56345",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "86.mid",
+    "id": 86,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/86.mid",
+    "gitBlob": "a16373368949627a6ff90f3275f1f48d205a0fc7",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "87.mid",
+    "id": 87,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/87.mid",
+    "gitBlob": "d25eddf6cd1b16917609ac5b638176196786049c",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "88.mid",
+    "id": 88,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/88.mid",
+    "gitBlob": "dd15b2900b25e86437bc1bb073dd24fbc4cfd8da",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "89.mid",
+    "id": 89,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/89.mid",
+    "gitBlob": "900a6fbf8dcd973c83438e4abbaf80df8d88eda2",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "90.mid",
+    "id": 90,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/90.mid",
+    "gitBlob": "94b509678bb5c0f3622c276785e9a392ef234767",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "91.mid",
+    "id": 91,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/91.mid",
+    "gitBlob": "9a9ac43c975715bb4791293702cc5e3e22b58f02",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "92.mid",
+    "id": 92,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/92.mid",
+    "gitBlob": "cfa9b537ca3df23d6c178fced205715034568dec",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "93.mid",
+    "id": 93,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/93.mid",
+    "gitBlob": "e18851d448a2a85a79d82cbc55a1eff407aae78f",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "94.mid",
+    "id": 94,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/94.mid",
+    "gitBlob": "a9fd3d1dbb9d5583df1271f6492a38bc44991c1b",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "95.mid",
+    "id": 95,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/95.mid",
+    "gitBlob": "f91ef18e592d8f895c08e2ea17ae25839b4d360d",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "96.mid",
+    "id": 96,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/96.mid",
+    "gitBlob": "f1c9d7b85e5b6ad04fb0f4ead8c4c2b6234ec522",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "97.mid",
+    "id": 97,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/97.mid",
+    "gitBlob": "e2e12a8bbde4262ed8152f2d987efa9bd44f57fc",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "98.mid",
+    "id": 98,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/98.mid",
+    "gitBlob": "3f3b1a9653e38566282808a43e7ce541b1432db8",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "99.mid",
+    "id": 99,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/99.mid",
+    "gitBlob": "cf356aeda1b7196d882b436bb1d2b63e2190bcfe",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "100.mid",
+    "id": 100,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/100.mid",
+    "gitBlob": "ff459ee1ba0d6f5540ecaa9d6cf207fdadd1246b",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "101.mid",
+    "id": 101,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/101.mid",
+    "gitBlob": "b2e88e11f6d1e4d58a8d247b9eddb83c163fa682",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "102.mid",
+    "id": 102,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/102.mid",
+    "gitBlob": "63fd812c0519d28468fca274560bd163adfe4b58",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "103.mid",
+    "id": 103,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/103.mid",
+    "gitBlob": "b6050ea53530fc653966e85afcaed8f8cef204b1",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "104.mid",
+    "id": 104,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/104.mid",
+    "gitBlob": "731bbd58388ea5c3814aa1ce2e0e5f6044d45ca8",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "105.mid",
+    "id": 105,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/105.mid",
+    "gitBlob": "0f8e18cdd6432e0a4411b73e6544fae0cdc43ced",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "106.mid",
+    "id": 106,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/106.mid",
+    "gitBlob": "506380431598a3aa82c534acf185c3fc76b863fb",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "107.mid",
+    "id": 107,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/107.mid",
+    "gitBlob": "199650cbabf987c21fe7b1507243b232486efe50",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "108.mid",
+    "id": 108,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/108.mid",
+    "gitBlob": "519c4e7da4f442874a7a67bb7fca27e2e892b554",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "109.mid",
+    "id": 109,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/109.mid",
+    "gitBlob": "c72b830c07018e95810ecea4b1bf018516820d48",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "110.mid",
+    "id": 110,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/110.mid",
+    "gitBlob": "9b0e597fc94f28e0a4408dffa1d8cbb4a57f216c",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "111.mid",
+    "id": 111,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/111.mid",
+    "gitBlob": "fc1f200e942df43e7551048ab93009a9e1a7a4c9",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "112.mid",
+    "id": 112,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/112.mid",
+    "gitBlob": "eb80a565b04810907bb52c03a3631c064e011b54",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "113.mid",
+    "id": 113,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/113.mid",
+    "gitBlob": "5365ca3287dcd5b82750b2fc6ca2038e283c3f88",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "114.mid",
+    "id": 114,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/114.mid",
+    "gitBlob": "6902e504a7e1422c54ff4ce565ff9ba9537cc1f6",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "115.mid",
+    "id": 115,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/115.mid",
+    "gitBlob": "4717780cf873a7ec7eb088a72492c55c52421ea4",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "116.mid",
+    "id": 116,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/116.mid",
+    "gitBlob": "268c93297e5e699573bd8fe97b98a309d3e9426e",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "117.mid",
+    "id": 117,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/117.mid",
+    "gitBlob": "26c5837063dae14e7953849259c5848eb4ea1cee",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "118.mid",
+    "id": 118,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/118.mid",
+    "gitBlob": "216464abdd7293c368a8ee1a5e407b6b1e34aacd",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "119.mid",
+    "id": 119,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/119.mid",
+    "gitBlob": "2b33be453f31f7cf16956088b738eed752e96094",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "120.mid",
+    "id": 120,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/120.mid",
+    "gitBlob": "10fb0661a024c821c743c1168d2584c11ae600fe",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "121.mid",
+    "id": 121,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/121.mid",
+    "gitBlob": "efe53cae9287a13279ef74a7640b3a54bfbd2281",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "122.mid",
+    "id": 122,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/122.mid",
+    "gitBlob": "f47f304b69225c1c3e5c378b502f3453f13ed9e4",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "123.mid",
+    "id": 123,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/123.mid",
+    "gitBlob": "1f1d0de0b5d60123f389aa7fd79bd6a651f1c510",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "124.mid",
+    "id": 124,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/124.mid",
+    "gitBlob": "b036cf6999be22f14de6167d5296d2d810e963a0",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "125.mid",
+    "id": 125,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/125.mid",
+    "gitBlob": "634992fd7ab425e17029fd9abe1570cf8f761317",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "126.mid",
+    "id": 126,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/126.mid",
+    "gitBlob": "60444ecf187b1b99f5671fca8c8d4ca5fba5fb4c",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "127.mid",
+    "id": 127,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/127.mid",
+    "gitBlob": "ba12a8dfa37ddebe90d0003007b5aa456ed50494",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "128.mid",
+    "id": 128,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/128.mid",
+    "gitBlob": "a0727035333b21a0b8c6588646b0a535deaebe85",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "129.mid",
+    "id": 129,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/129.mid",
+    "gitBlob": "74a1f70f5374c9cde09bae96a1025026b1fccc9e",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "130.mid",
+    "id": 130,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/130.mid",
+    "gitBlob": "16d982d701e4699958a273276227a16c5d0aabe1",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "131.mid",
+    "id": 131,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/131.mid",
+    "gitBlob": "393773872ce00a311a3cc419a0cbe2717e60580e",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "132.mid",
+    "id": 132,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/132.mid",
+    "gitBlob": "bda2ad13e6f1d7cd88502c1b180509e746b0dab4",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "133.mid",
+    "id": 133,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/133.mid",
+    "gitBlob": "1c1471cb02978ae574fe6d603fc534e3281b887d",
+    "licenciaIndividual": "Sin verificar",
+    "aviso": "Referencia a otra obra o autor externo en los metadatos"
+  },
+  {
+    "formato": "MIDI",
+    "archivoFuente": "134.mid",
+    "id": 134,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MIDI/134.mid",
+    "gitBlob": "f4f0f36a2006cd7635c23bb24870e5be9008d584",
+    "licenciaIndividual": "Sin verificar"
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "1.mp3",
+    "id": 1,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/1.mp3",
+    "gitBlob": "b7f60731104c6c01b84c1d571850d0e5e95a6842",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/1.mp3",
+    "segundos": 240.99,
+    "mapas": [
+      286
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "2.mp3",
+    "id": 2,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/2.mp3",
+    "gitBlob": "3c83cc744d564670d73112eebda9c8c1ef73b0bf",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/2.mp3",
+    "segundos": 144.69,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "3.mp3",
+    "id": 3,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/3.mp3",
+    "gitBlob": "d72ad18285ad49f72ea98dafcd61b52d065b973a",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/3.mp3",
+    "segundos": 272.6,
+    "mapas": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      18,
+      19,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      29,
+      30,
+      32,
+      35,
+      36,
+      38,
+      39,
+      46,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      81,
+      82,
+      83,
+      84,
+      94
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "4.mp3",
+    "id": 4,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/4.mp3",
+    "gitBlob": "f32e3ffa9d87907ecb8255b4a3a359abe6f4e7b1",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/4.mp3",
+    "segundos": 126.37,
+    "mapas": [
+      1
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "5.mp3",
+    "id": 5,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/5.mp3",
+    "gitBlob": "7eb19a2d823c734737514164d660d89aae71bc38",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/5.mp3",
+    "segundos": 194.52,
+    "mapas": [
+      34,
+      80,
+      88,
+      89,
+      90,
+      92,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      117,
+      214,
+      215,
+      216,
+      217,
+      218,
+      222
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "6.mp3",
+    "id": 6,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/6.mp3",
+    "gitBlob": "e4224b52beb891fa937437290c77149dcdab5b5e",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/6.mp3",
+    "segundos": 108.64,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "7.mp3",
+    "id": 7,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/7.mp3",
+    "gitBlob": "89650b56b53cc5a4b0224e1cabe4cd3f2fe224ba",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/7.mp3",
+    "segundos": 114.1,
+    "mapas": [
+      37,
+      167,
+      168
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "8.mp3",
+    "id": 8,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/8.mp3",
+    "gitBlob": "8e370a9729efbca9af21573bb44f336c34314586",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/8.mp3",
+    "segundos": 187.81,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "9.mp3",
+    "id": 9,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/9.mp3",
+    "gitBlob": "1d832a2746356b3f1859a8326ddd2ff374aced90",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/9.mp3",
+    "segundos": 142.09,
+    "mapas": [
+      33,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      179,
+      291,
+      292,
+      293,
+      316,
+      317
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "10.mp3",
+    "id": 10,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/10.mp3",
+    "gitBlob": "9f12c8712903fc3724ce5717fbd79bdeab0563d3",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/10.mp3",
+    "segundos": 128.35,
+    "mapas": [
+      15,
+      16,
+      17,
+      20,
+      21,
+      47,
+      49,
+      169,
+      274,
+      277,
+      278,
+      279,
+      280
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "11.mp3",
+    "id": 11,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/11.mp3",
+    "gitBlob": "ecbf686d784ed043d1416e28f7adeb3599c9a684",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/11.mp3",
+    "segundos": 121.22,
+    "mapas": [
+      65
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "12.mp3",
+    "id": 12,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/12.mp3",
+    "gitBlob": "0ae242baf5ad2a734a293774b49825093f0712a2",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/12.mp3",
+    "segundos": 137.33,
+    "mapas": [
+      61
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "13.mp3",
+    "id": 13,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/13.mp3",
+    "gitBlob": "7fbe29b05a319d4a11d836de1c1884db1d4c79f7",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/13.mp3",
+    "segundos": 188.98,
+    "mapas": [
+      59,
+      60
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "14.mp3",
+    "id": 14,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/14.mp3",
+    "gitBlob": "ca0d5315fb4a49f7f402bcb7714cc5f5132da0db",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/14.mp3",
+    "segundos": 146.13,
+    "mapas": [
+      66,
+      166,
+      198,
+      200
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "15.mp3",
+    "id": 15,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/15.mp3",
+    "gitBlob": "3699191d33c1bb17a16652943bfca618f9589ba3",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/15.mp3",
+    "segundos": 123.07,
+    "mapas": [
+      115,
+      116,
+      162,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "16.mp3",
+    "id": 16,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/16.mp3",
+    "gitBlob": "222f232a4071c5c73ab79b7f0d77c5afdccf8817",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/16.mp3",
+    "segundos": 138.99,
+    "mapas": [
+      62,
+      63,
+      64
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "17.mp3",
+    "id": 17,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/17.mp3",
+    "gitBlob": "ad8d3c88291312db6a23fc1fb0f4381e35f6367a",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/17.mp3",
+    "segundos": 166.0,
+    "mapas": [
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      147,
+      149,
+      152,
+      153,
+      154,
+      155
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "18.mp3",
+    "id": 18,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/18.mp3",
+    "gitBlob": "53bd05d5d23d405fc65fd85b0db5d0094da43f1d",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/18.mp3",
+    "segundos": 258.18,
+    "mapas": [
+      48,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      303
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "19.mp3",
+    "id": 19,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/19.mp3",
+    "gitBlob": "749fb86705b4ae74d4d5c5fbee77f063a26ef5ce",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/19.mp3",
+    "segundos": 184.75,
+    "mapas": [
+      111,
+      113,
+      114
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "20.mp3",
+    "id": 20,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/20.mp3",
+    "gitBlob": "a848e2b66c2bec72c3c845dad9382b4200bb2f6a",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/20.mp3",
+    "segundos": 237.94,
+    "mapas": [
+      58,
+      157,
+      158,
+      160,
+      161,
+      163
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "21.mp3",
+    "id": 21,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/21.mp3",
+    "gitBlob": "a2ba13c2f550f43c2e54ab4ce1e4560e533d20a2",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/21.mp3",
+    "segundos": 170.75,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "22.mp3",
+    "id": 22,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/22.mp3",
+    "gitBlob": "4b037920334c01d1f9af38b7d01a0ff2fbea0b19",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/22.mp3",
+    "segundos": 141.15,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "23.mp3",
+    "id": 23,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/23.mp3",
+    "gitBlob": "d4a376e16364d5c5eecadeae1b255adc39ed3d78",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/23.mp3",
+    "segundos": 89.33,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "24.mp3",
+    "id": 24,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/24.mp3",
+    "gitBlob": "3f464ddda8bd7a333317b62e22973aac69c8df1d",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/24.mp3",
+    "segundos": 96.61,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "25.mp3",
+    "id": 25,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/25.mp3",
+    "gitBlob": "6447ed5ed6cc6f35af347f0ccf854b93604c52ce",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/25.mp3",
+    "segundos": 60.72,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "26.mp3",
+    "id": 26,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/26.mp3",
+    "gitBlob": "d41a0b4d9c4906960d2b3d97603729def2051605",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/26.mp3",
+    "segundos": 163.88,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "27.mp3",
+    "id": 27,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/27.mp3",
+    "gitBlob": "460fb474f53a21c7a5e445eb7ee8225f93e9bcd2",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/27.mp3",
+    "segundos": 975.31,
+    "mapas": [
+      311,
+      312,
+      313,
+      314,
+      315
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "28.mp3",
+    "id": 28,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/28.mp3",
+    "gitBlob": "95bddac255e045aedff1dbf2bbac8439504d463d",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/28.mp3",
+    "segundos": 41.5,
+    "mapas": [
+      272,
+      273
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "29.mp3",
+    "id": 29,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/29.mp3",
+    "gitBlob": "dbed3046cc31eb578f175f4ae43ca72aaac41dd8",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/29.mp3",
+    "segundos": 257.93,
+    "mapas": [
+      304,
+      305,
+      306,
+      307
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "30.mp3",
+    "id": 30,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/30.mp3",
+    "gitBlob": "ec1a039591eeebf3649e321f9f546886585aad70",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/30.mp3",
+    "segundos": 516.12,
+    "mapas": [
+      310
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "31.mp3",
+    "id": 31,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/31.mp3",
+    "gitBlob": "f0a9baaa5da05d5b5331c609808b88574c648dd3",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/31.mp3",
+    "segundos": 920.22,
+    "mapas": [
+      296
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "32.mp3",
+    "id": 32,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/32.mp3",
+    "gitBlob": "b0ec0c44d90ea209cba8f4bdbeeb0dfaa835abbd",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/32.mp3",
+    "segundos": 198.27,
+    "mapas": [
+      184,
+      308,
+      309
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "33.mp3",
+    "id": 33,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/33.mp3",
+    "gitBlob": "f63e964a2240b095ae16549f2c28443dcc8d419e",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/33.mp3",
+    "segundos": 367.77,
+    "mapas": [
+      164,
+      165
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "34.mp3",
+    "id": 34,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/34.mp3",
+    "gitBlob": "6a1fd64c5cab12657008bf237ca8d549f1948e59",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/34.mp3",
+    "segundos": 218.25,
+    "mapas": [
+      199
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "50.mp3",
+    "id": 50,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/50.mp3",
+    "gitBlob": "9d3ed7171aeb72f0f7acbb370ee1c2899a14e278",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/50.mp3",
+    "segundos": 200.93,
+    "mapas": [
+      159
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "56.mp3",
+    "id": 56,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/56.mp3",
+    "gitBlob": "8a180b68d923d9881840ac3f97c9149781063d52",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/56.mp3",
+    "segundos": 119.82,
+    "mapas": [
+      181,
+      182,
+      183,
+      202,
+      204
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "85.mp3",
+    "id": 85,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/85.mp3",
+    "gitBlob": "e230bc4eaf9c3a50351fc687c9cc34685e3165f8",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/85.mp3",
+    "segundos": 116.26,
+    "mapas": [
+      300,
+      301,
+      302
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "86.mp3",
+    "id": 86,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/86.mp3",
+    "gitBlob": "11693c168f8109c8afb06bb43ce2e76f9d5073e2",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/86.mp3",
+    "segundos": 179.7,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "90.mp3",
+    "id": 90,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/90.mp3",
+    "gitBlob": "844f865fab70b01529b51900dea126f4000fd11e",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/90.mp3",
+    "segundos": 197.53,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "91.mp3",
+    "id": 91,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/91.mp3",
+    "gitBlob": "004d99de60a14aba126c77fe19585df586dea552",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/91.mp3",
+    "segundos": 169.18,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "92.mp3",
+    "id": 92,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/92.mp3",
+    "gitBlob": "9ff80caf533e1aa003e047d4e2878227968115db",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/92.mp3",
+    "segundos": 110.12,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "105.mp3",
+    "id": 105,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/105.mp3",
+    "gitBlob": "3fd0903cd7907f6c921812011cde0e2424e400cb",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/105.mp3",
+    "segundos": 53.75,
+    "mapas": [
+      28,
+      151,
+      156,
+      190
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "106.mp3",
+    "id": 106,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/106.mp3",
+    "gitBlob": "bba7f75ee8a0d320e0036b1351b51366f5cf8d68",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/106.mp3",
+    "segundos": 107.27,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "107.mp3",
+    "id": 107,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/107.mp3",
+    "gitBlob": "9a447428d17c6eec6718ff6b13a82d8961fa3b0b",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/107.mp3",
+    "segundos": 68.06,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "108.mp3",
+    "id": 108,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/108.mp3",
+    "gitBlob": "06e00e3705c7057953cfdb7f6a4729db8ea309fe",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/108.mp3",
+    "segundos": 55.24,
+    "mapas": [
+      180
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "109.mp3",
+    "id": 109,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/109.mp3",
+    "gitBlob": "f427d89d5080f4d15d033b0ef2ecaa5fa6497b7c",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/109.mp3",
+    "segundos": 121.69,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "110.mp3",
+    "id": 110,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/110.mp3",
+    "gitBlob": "4160162976400fe576af0d79591f6f27bac60a4a",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/110.mp3",
+    "segundos": 125.38,
+    "mapas": [
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "115.mp3",
+    "id": 115,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/115.mp3",
+    "gitBlob": "99ef1f83b458f09461b30b6aed5ed37d17b045cd",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/115.mp3",
+    "segundos": 65.79,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "116.mp3",
+    "id": 116,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/116.mp3",
+    "gitBlob": "b688ca1f0512c6198677a7fb11f7f76174603d9c",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/116.mp3",
+    "segundos": 98.5,
+    "mapas": [
+      93,
+      150,
+      201,
+      203,
+      219,
+      220,
+      221,
+      223,
+      227,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "118.mp3",
+    "id": 118,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/118.mp3",
+    "gitBlob": "55b1c9bf45c2c1c8e1a8fec7733dbcbdcec6e837",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/118.mp3",
+    "segundos": 120.18,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "119.mp3",
+    "id": 119,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/119.mp3",
+    "gitBlob": "d776a4ddf9ab00c0fb9a7bdd677c4aebcd88241b",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/119.mp3",
+    "segundos": 4.72,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "122.mp3",
+    "id": 122,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/122.mp3",
+    "gitBlob": "a0f5bbadaba9ef79c5c3f1f7eea995933383bc55",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/122.mp3",
+    "segundos": 68.45,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "123.mp3",
+    "id": 123,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/123.mp3",
+    "gitBlob": "0cdb7d3aa43638d0770d6da3b487a4fe43ff1781",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/123.mp3",
+    "segundos": 207.82,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "125.mp3",
+    "id": 125,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/125.mp3",
+    "gitBlob": "df66b9f2e133f1be9a6e06c55643426a0f5a2696",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/125.mp3",
+    "segundos": 240.86,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "126.mp3",
+    "id": 126,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/126.mp3",
+    "gitBlob": "8181639df19bd86370c685e149a329ebbf8c29cf",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/126.mp3",
+    "segundos": 282.53,
+    "mapas": [
+      288
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "127.mp3",
+    "id": 127,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/127.mp3",
+    "gitBlob": "f2161903890b92e0a0ec56b689f68e0f3bf95823",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/127.mp3",
+    "segundos": 309.96,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "130.mp3",
+    "id": 130,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/130.mp3",
+    "gitBlob": "b7a78c9c4ecd5c291150f893204796db47508415",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/130.mp3",
+    "segundos": 400.71,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "131.mp3",
+    "id": 131,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/131.mp3",
+    "gitBlob": "6fca51483c7c61efacd6e9920f08b16c2a76c2d1",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/131.mp3",
+    "segundos": 195.12,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "132.mp3",
+    "id": 132,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/132.mp3",
+    "gitBlob": "04cbd4dd5a96a2867bfdd1ce7123c62b052a40e0",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/132.mp3",
+    "segundos": 139.38,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "133.mp3",
+    "id": 133,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/133.mp3",
+    "gitBlob": "8e2c282c26b4adad28978a30bffa1780795e7f4c",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/133.mp3",
+    "segundos": 316.51,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "134.mp3",
+    "id": 134,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/134.mp3",
+    "gitBlob": "1bf5bd16661c9d43b21a3c42a23c0549e564a237",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/134.mp3",
+    "segundos": 210.22,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "135.mp3",
+    "id": 135,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/135.mp3",
+    "gitBlob": "913c003ca06b45904beb11bec4e6e6cae406e272",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/135.mp3",
+    "segundos": 249.73,
+    "mapas": [
+      295,
+      297,
+      298,
+      299
+    ]
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "Creditos.mp3",
+    "id": null,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/Creditos.mp3",
+    "gitBlob": "22fb99bacc72ed01d6241bbaea6ab7be30bc9d0f",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/Creditos.mp3",
+    "segundos": 386.8,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "NO EN USO (MIDI 12) - ALTERNATIVA.mp3",
+    "id": null,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/NO%20EN%20USO%20%28MIDI%2012%29%20-%20ALTERNATIVA.mp3",
+    "gitBlob": "75d3c4e9a4327137156eae41f3d12487bf5046bc",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/NO%20EN%20USO%20%28MIDI%2012%29%20-%20ALTERNATIVA.mp3",
+    "segundos": 109.49,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "NO EN USO (MIDI 14) - ALTERNATIVA.mp3",
+    "id": null,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/NO%20EN%20USO%20%28MIDI%2014%29%20-%20ALTERNATIVA.mp3",
+    "gitBlob": "4eb2ddd4b0b47557ebeabfc69ab8a7319512383e",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/NO%20EN%20USO%20%28MIDI%2014%29%20-%20ALTERNATIVA.mp3",
+    "segundos": 129.56,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "NO EN USO (MIDI 15) - ALTERNATIVA.mp3",
+    "id": null,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/NO%20EN%20USO%20%28MIDI%2015%29%20-%20ALTERNATIVA.mp3",
+    "gitBlob": "011b457b2447e3048b521fc51d2120bd64e401e1",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/NO%20EN%20USO%20%28MIDI%2015%29%20-%20ALTERNATIVA.mp3",
+    "segundos": 122.53,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "NO EN USO (MIDI 15) - Arreglo musical con Melódica - Dungeon Maravel.mp3",
+    "id": null,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/NO%20EN%20USO%20%28MIDI%2015%29%20-%20Arreglo%20musical%20con%20Mel%C3%B3dica%20-%20Dungeon%20Maravel.mp3",
+    "gitBlob": "ac6ba5122501bf311fb0db7455fcf244264e414d",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/NO%20EN%20USO%20%28MIDI%2015%29%20-%20Arreglo%20musical%20con%20Mel%C3%B3dica%20-%20Dungeon%20Maravel.mp3",
+    "segundos": 129.5,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "NO EN USO (MIDI 2) - ALTERNATIVA.mp3",
+    "id": null,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/NO%20EN%20USO%20%28MIDI%202%29%20-%20ALTERNATIVA.mp3",
+    "gitBlob": "94e5f00a3464fc4cb5ae8814d9c3996056dcbc9f",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/NO%20EN%20USO%20%28MIDI%202%29%20-%20ALTERNATIVA.mp3",
+    "segundos": 137.57,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "NO EN USO (MIDI 6) - Intro Alternativa.mp3",
+    "id": null,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/NO%20EN%20USO%20%28MIDI%206%29%20-%20Intro%20Alternativa.mp3",
+    "gitBlob": "d389bc3bcea521620330b27001a0bb641d6b37be",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/NO%20EN%20USO%20%28MIDI%206%29%20-%20Intro%20Alternativa.mp3",
+    "segundos": 114.53,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "NO EN USO (MIDI 6) - Intro Alternativa [Retro Version].mp3",
+    "id": null,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/NO%20EN%20USO%20%28MIDI%206%29%20-%20Intro%20Alternativa%20%5BRetro%20Version%5D.mp3",
+    "gitBlob": "09abba411ee420110cf448fca7583f95a36490e8",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/NO%20EN%20USO%20%28MIDI%206%29%20-%20Intro%20Alternativa%20%5BRetro%20Version%5D.mp3",
+    "segundos": 113.68,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "NO EN USO (MIDI 7) - ALTERNATIVA.mp3",
+    "id": null,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/NO%20EN%20USO%20%28MIDI%207%29%20-%20ALTERNATIVA.mp3",
+    "gitBlob": "a6930ec88bcef1fc0638007a2043efe214c25c49",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/NO%20EN%20USO%20%28MIDI%207%29%20-%20ALTERNATIVA.mp3",
+    "segundos": 112.99,
+    "mapas": []
+  },
+  {
+    "formato": "MP3",
+    "archivoFuente": "NO EN USO - (MIDI 2) Argentum Online Alternate Opening Theme - Alternativa.mp3",
+    "id": null,
+    "origen": "https://github.com/ao-libre/ao-cliente/blob/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/NO%20EN%20USO%20-%20%28MIDI%202%29%20Argentum%20Online%20Alternate%20Opening%20Theme%20-%20Alternativa.mp3",
+    "gitBlob": "bc023674a1b5f12c055c3df63751d11145dd6768",
+    "licenciaIndividual": "Sin verificar",
+    "escucha": "https://raw.githubusercontent.com/ao-libre/ao-cliente/7d32d61759d6b95069aba72ae12bed03c1d13700/AUDIO/MP3/NO%20EN%20USO%20-%20%28MIDI%202%29%20Argentum%20Online%20Alternate%20Opening%20Theme%20-%20Alternativa.mp3",
+    "segundos": 141.43,
+    "mapas": []
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "name": "@te/sim",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@te/engine": "*" }
+}

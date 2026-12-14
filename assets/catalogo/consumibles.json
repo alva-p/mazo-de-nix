@@ -1,0 +1,407 @@
+[
+  {
+    "id": 1,
+    "nombre": "Manzana Roja",
+    "tipo": "Comida",
+    "grafico": 506,
+    "wav": 82,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L78",
+    "archivo": "sonidos/82.wav"
+  },
+  {
+    "id": 21,
+    "nombre": "Porcion de Tarta",
+    "tipo": "Comida",
+    "grafico": 515,
+    "wav": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L307",
+    "archivo": "sonidos/7.wav"
+  },
+  {
+    "id": 22,
+    "nombre": "Frutas del Bosque",
+    "tipo": "Comida",
+    "grafico": 516,
+    "wav": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L316",
+    "archivo": "sonidos/7.wav"
+  },
+  {
+    "id": 23,
+    "nombre": "Pan de Trigo",
+    "tipo": "Comida",
+    "grafico": 517,
+    "wav": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L325",
+    "archivo": "sonidos/7.wav"
+  },
+  {
+    "id": 24,
+    "nombre": "Pan de Maiz",
+    "tipo": "Comida",
+    "grafico": 518,
+    "wav": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L334",
+    "archivo": "sonidos/7.wav"
+  },
+  {
+    "id": 25,
+    "nombre": "Pastel",
+    "tipo": "Comida",
+    "grafico": 519,
+    "wav": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L343",
+    "archivo": "sonidos/7.wav"
+  },
+  {
+    "id": 26,
+    "nombre": "Pollo",
+    "tipo": "Comida",
+    "grafico": 520,
+    "wav": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L352",
+    "archivo": "sonidos/7.wav"
+  },
+  {
+    "id": 27,
+    "nombre": "Chuleta",
+    "tipo": "Comida",
+    "grafico": 521,
+    "wav": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L361",
+    "archivo": "sonidos/7.wav"
+  },
+  {
+    "id": 28,
+    "nombre": "Queso de Cabra",
+    "tipo": "Comida",
+    "grafico": 522,
+    "wav": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L370",
+    "archivo": "sonidos/7.wav"
+  },
+  {
+    "id": 29,
+    "nombre": "Sandia",
+    "tipo": "Comida",
+    "grafico": 523,
+    "wav": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L379",
+    "archivo": "sonidos/7.wav"
+  },
+  {
+    "id": 36,
+    "nombre": "Pocion Amarilla",
+    "tipo": "Poción",
+    "grafico": 540,
+    "wav": 46,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L448",
+    "archivo": "sonidos/46.wav"
+  },
+  {
+    "id": 37,
+    "nombre": "Pocion Azul",
+    "tipo": "Poción",
+    "grafico": 541,
+    "wav": 46,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L460",
+    "archivo": "sonidos/46.wav"
+  },
+  {
+    "id": 38,
+    "nombre": "Pocion Roja",
+    "tipo": "Poción",
+    "grafico": 542,
+    "wav": 46,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L471",
+    "archivo": "sonidos/46.wav"
+  },
+  {
+    "id": 39,
+    "nombre": "Pocion Verde",
+    "tipo": "Poción",
+    "grafico": 543,
+    "wav": 46,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L482",
+    "archivo": "sonidos/46.wav"
+  },
+  {
+    "id": 42,
+    "nombre": "Vino",
+    "tipo": "Bebida",
+    "grafico": 536,
+    "wav": 46,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L508",
+    "archivo": "sonidos/46.wav"
+  },
+  {
+    "id": 43,
+    "nombre": "Botella de Agua",
+    "tipo": "Bebida",
+    "grafico": 537,
+    "wav": 46,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L518",
+    "archivo": "sonidos/46.wav"
+  },
+  {
+    "id": 64,
+    "nombre": "Manzana Roja",
+    "tipo": "Comida",
+    "grafico": 506,
+    "wav": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L699",
+    "archivo": "sonidos/7.wav"
+  },
+  {
+    "id": 81,
+    "nombre": "Sandia",
+    "tipo": "Comida",
+    "grafico": 523,
+    "wav": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L880",
+    "archivo": "sonidos/7.wav"
+  },
+  {
+    "id": 139,
+    "nombre": "Pescado",
+    "tipo": "Comida",
+    "grafico": 573,
+    "wav": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L1637",
+    "archivo": "sonidos/7.wav"
+  },
+  {
+    "id": 158,
+    "nombre": "Banana",
+    "tipo": "Comida",
+    "grafico": 581,
+    "wav": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L1782",
+    "archivo": "sonidos/7.wav"
+  },
+  {
+    "id": 160,
+    "nombre": "Cerveza",
+    "tipo": "Bebida",
+    "grafico": 585,
+    "wav": 46,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L1813",
+    "archivo": "sonidos/46.wav"
+  },
+  {
+    "id": 161,
+    "nombre": "Jugo de Frutas",
+    "tipo": "Bebida",
+    "grafico": 584,
+    "wav": 46,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L1822",
+    "archivo": "sonidos/46.wav"
+  },
+  {
+    "id": 166,
+    "nombre": "Pocion Violeta",
+    "tipo": "Poción",
+    "grafico": 601,
+    "wav": 46,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L1886",
+    "archivo": "sonidos/46.wav"
+  },
+  {
+    "id": 461,
+    "nombre": "Pocion Roja (Newbie)",
+    "tipo": "Poción",
+    "grafico": 5736,
+    "wav": 46,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L5239",
+    "archivo": "sonidos/46.wav"
+  },
+  {
+    "id": 462,
+    "nombre": "Pocion Verde (Newbie)",
+    "tipo": "Poción",
+    "grafico": 5737,
+    "wav": 46,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L5250",
+    "archivo": "sonidos/46.wav"
+  },
+  {
+    "id": 467,
+    "nombre": "Manzana Roja (Newbie)",
+    "tipo": "Comida",
+    "grafico": 506,
+    "wav": 82,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L5307",
+    "archivo": "sonidos/82.wav"
+  },
+  {
+    "id": 468,
+    "nombre": "Botella de Agua (Newbie)",
+    "tipo": "Bebida",
+    "grafico": 537,
+    "wav": 46,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L5316",
+    "archivo": "sonidos/46.wav"
+  },
+  {
+    "id": 498,
+    "nombre": "Sidra",
+    "tipo": "Bebida",
+    "grafico": 20509,
+    "wav": 46,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L5823",
+    "archivo": "sonidos/46.wav"
+  },
+  {
+    "id": 522,
+    "nombre": "Hipocras",
+    "tipo": "Bebida",
+    "grafico": 20507,
+    "wav": 46,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L6211",
+    "archivo": "sonidos/46.wav"
+  },
+  {
+    "id": 544,
+    "nombre": "Trucha",
+    "tipo": "Comida",
+    "grafico": 845,
+    "wav": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L6454",
+    "archivo": "sonidos/7.wav"
+  },
+  {
+    "id": 545,
+    "nombre": "Pez Espada",
+    "tipo": "Comida",
+    "grafico": 846,
+    "wav": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L6463",
+    "archivo": "sonidos/7.wav"
+  },
+  {
+    "id": 546,
+    "nombre": "Merluza",
+    "tipo": "Comida",
+    "grafico": 847,
+    "wav": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L6472",
+    "archivo": "sonidos/7.wav"
+  },
+  {
+    "id": 550,
+    "nombre": "Porron de cerveza",
+    "tipo": "Bebida",
+    "grafico": 20508,
+    "wav": 46,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L6521",
+    "archivo": "sonidos/46.wav"
+  },
+  {
+    "id": 557,
+    "nombre": "Vino de canela",
+    "tipo": "Bebida",
+    "grafico": 20504,
+    "wav": 46,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L6622",
+    "archivo": "sonidos/46.wav"
+  },
+  {
+    "id": 612,
+    "nombre": "Cerveza de los enanos",
+    "tipo": "Bebida",
+    "grafico": 20506,
+    "wav": 46,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L7207",
+    "archivo": "sonidos/46.wav"
+  },
+  {
+    "id": 622,
+    "nombre": "Barrilito de cerveza",
+    "tipo": "Bebida",
+    "grafico": 20505,
+    "wav": 46,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L7350",
+    "archivo": "sonidos/46.wav"
+  },
+  {
+    "id": 645,
+    "nombre": "Pocion Negra",
+    "tipo": "Poción",
+    "grafico": 53,
+    "wav": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L7716",
+    "archivo": null
+  },
+  {
+    "id": 754,
+    "nombre": "Rabano",
+    "tipo": "Comida",
+    "grafico": 591,
+    "wav": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L9047",
+    "archivo": "sonidos/7.wav"
+  },
+  {
+    "id": 775,
+    "nombre": "Hipocampo",
+    "tipo": "Comida",
+    "grafico": 848,
+    "wav": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L9187",
+    "archivo": "sonidos/7.wav"
+  },
+  {
+    "id": 855,
+    "nombre": "Pocion Amarilla (Newbie)",
+    "tipo": "Poción",
+    "grafico": 5733,
+    "wav": 46,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L9725",
+    "archivo": "sonidos/46.wav"
+  },
+  {
+    "id": 856,
+    "nombre": "Pocion Azul (Newbie)",
+    "tipo": "Poción",
+    "grafico": 5734,
+    "wav": 46,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L9738",
+    "archivo": "sonidos/46.wav"
+  },
+  {
+    "id": 857,
+    "nombre": "Pocion Roja (Newbie)",
+    "tipo": "Poción",
+    "grafico": 5736,
+    "wav": 46,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L9750",
+    "archivo": "sonidos/46.wav"
+  },
+  {
+    "id": 858,
+    "nombre": "Pocion Verde (Newbie)",
+    "tipo": "Poción",
+    "grafico": 5737,
+    "wav": 46,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L9762",
+    "archivo": "sonidos/46.wav"
+  },
+  {
+    "id": 1061,
+    "nombre": "Muffin's",
+    "tipo": "Comida",
+    "grafico": 24148,
+    "wav": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L12752",
+    "archivo": "sonidos/7.wav"
+  },
+  {
+    "id": 1062,
+    "nombre": "Dulces",
+    "tipo": "Comida",
+    "grafico": 24149,
+    "wav": 7,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Dat/obj.dat#L12761",
+    "archivo": "sonidos/7.wav"
+  }
+]

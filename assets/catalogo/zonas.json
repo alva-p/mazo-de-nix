@@ -1,0 +1,3389 @@
+[
+  {
+    "id": 1,
+    "nombre": "Ciudad de Ullathorpe",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 4,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa1.dat",
+    "personajes": [
+      {
+        "id": 536,
+        "nombre": "Rata Salvaje",
+        "x": 73,
+        "y": 16
+      },
+      {
+        "id": 504,
+        "nombre": "Serpiente",
+        "x": 17,
+        "y": 17
+      },
+      {
+        "id": 504,
+        "nombre": "Serpiente",
+        "x": 29,
+        "y": 18
+      },
+      {
+        "id": 504,
+        "nombre": "Serpiente",
+        "x": 65,
+        "y": 19
+      },
+      {
+        "id": 504,
+        "nombre": "Serpiente",
+        "x": 85,
+        "y": 19
+      },
+      {
+        "id": 945,
+        "nombre": "Orfeo [Quest 10]",
+        "x": 34,
+        "y": 24
+      },
+      {
+        "id": 160,
+        "nombre": "Mario [Vendedor Monturas]",
+        "x": 60,
+        "y": 27
+      },
+      {
+        "id": 953,
+        "nombre": "Seifer [Quest 18]",
+        "x": 21,
+        "y": 30
+      },
+      {
+        "id": 12,
+        "nombre": "Sastre",
+        "x": 71,
+        "y": 33
+      },
+      {
+        "id": 19,
+        "nombre": "Sastre",
+        "x": 72,
+        "y": 33
+      },
+      {
+        "id": 20,
+        "nombre": "Sastre",
+        "x": 73,
+        "y": 33
+      },
+      {
+        "id": 8,
+        "nombre": "Thorkis",
+        "x": 27,
+        "y": 34
+      },
+      {
+        "id": 14,
+        "nombre": "Lilith",
+        "x": 78,
+        "y": 34
+      },
+      {
+        "id": 13,
+        "nombre": "Gobernador de Ulla",
+        "x": 59,
+        "y": 38
+      },
+      {
+        "id": 137,
+        "nombre": "Manrique - [Mendigo Ulla]",
+        "x": 55,
+        "y": 44
+      },
+      {
+        "id": 24,
+        "nombre": "Banquero",
+        "x": 65,
+        "y": 46
+      },
+      {
+        "id": 24,
+        "nombre": "Banquero",
+        "x": 77,
+        "y": 49
+      },
+      {
+        "id": 80,
+        "nombre": "Mercader",
+        "x": 51,
+        "y": 50
+      },
+      {
+        "id": 128,
+        "nombre": "Nelmasil - [Pregonero Ulla]",
+        "x": 65,
+        "y": 50
+      },
+      {
+        "id": 143,
+        "nombre": "Fethresor",
+        "x": 41,
+        "y": 52
+      },
+      {
+        "id": 925,
+        "nombre": "Willdon [Quest 3]",
+        "x": 42,
+        "y": 57
+      },
+      {
+        "id": 8,
+        "nombre": "Thorkis",
+        "x": 47,
+        "y": 62
+      },
+      {
+        "id": 7,
+        "nombre": "Herrero",
+        "x": 33,
+        "y": 63
+      },
+      {
+        "id": 54,
+        "nombre": "Armaduras",
+        "x": 35,
+        "y": 63
+      },
+      {
+        "id": 46,
+        "nombre": "Mago",
+        "x": 62,
+        "y": 63
+      },
+      {
+        "id": 5,
+        "nombre": "Sacerdote",
+        "x": 77,
+        "y": 63
+      },
+      {
+        "id": 938,
+        "nombre": "Artesano",
+        "x": 39,
+        "y": 67
+      },
+      {
+        "id": 504,
+        "nombre": "Serpiente",
+        "x": 25,
+        "y": 71
+      },
+      {
+        "id": 104,
+        "nombre": "Timbero",
+        "x": 51,
+        "y": 75
+      },
+      {
+        "id": 33,
+        "nombre": "Talador",
+        "x": 58,
+        "y": 75
+      },
+      {
+        "id": 34,
+        "nombre": "Cullighan",
+        "x": 44,
+        "y": 76
+      },
+      {
+        "id": 44,
+        "nombre": "Carpintero",
+        "x": 65,
+        "y": 76
+      },
+      {
+        "id": 504,
+        "nombre": "Serpiente",
+        "x": 83,
+        "y": 78
+      }
+    ],
+    "salidas": [
+      {
+        "mapa": 2,
+        "nombre": "Bosque sur de Ullathorpe",
+        "casillas": 71
+      },
+      {
+        "mapa": 5,
+        "nombre": "Bosque norte de Ullathorpe",
+        "casillas": 74
+      },
+      {
+        "mapa": 8,
+        "nombre": "Bosque oeste de Ullathorpe",
+        "casillas": 79
+      },
+      {
+        "mapa": 11,
+        "nombre": "Bosque este de Ullathorpe",
+        "casillas": 76
+      },
+      {
+        "mapa": 40,
+        "nombre": "Catacumbas Ullathorpe-Nix",
+        "casillas": 3
+      },
+      {
+        "mapa": 286,
+        "nombre": "Ciudad de Nemahuak",
+        "casillas": 1
+      },
+      {
+        "mapa": 316,
+        "nombre": "Catacumbas Interciudades",
+        "casillas": 2
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa1.inf"
+  },
+  {
+    "id": 34,
+    "nombre": "Ciudad de Nix",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 5,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa34.dat",
+    "personajes": [
+      {
+        "id": 150,
+        "nombre": "Gobernador de Nix",
+        "x": 37,
+        "y": 14
+      },
+      {
+        "id": 4,
+        "nombre": "Vaca",
+        "x": 69,
+        "y": 21
+      },
+      {
+        "id": 2,
+        "nombre": "Gallo",
+        "x": 23,
+        "y": 25
+      },
+      {
+        "id": 35,
+        "nombre": "Moraday",
+        "x": 30,
+        "y": 30
+      },
+      {
+        "id": 37,
+        "nombre": "Herrero",
+        "x": 41,
+        "y": 30
+      },
+      {
+        "id": 15,
+        "nombre": "Thorkis",
+        "x": 53,
+        "y": 30
+      },
+      {
+        "id": 21,
+        "nombre": "Sastre",
+        "x": 64,
+        "y": 30
+      },
+      {
+        "id": 22,
+        "nombre": "Sastre",
+        "x": 65,
+        "y": 30
+      },
+      {
+        "id": 23,
+        "nombre": "Sastre",
+        "x": 66,
+        "y": 30
+      },
+      {
+        "id": 70,
+        "nombre": "Armaduras",
+        "x": 75,
+        "y": 30
+      },
+      {
+        "id": 15,
+        "nombre": "Thorkis",
+        "x": 40,
+        "y": 42
+      },
+      {
+        "id": 14,
+        "nombre": "Lilith",
+        "x": 50,
+        "y": 42
+      },
+      {
+        "id": 48,
+        "nombre": "Minero",
+        "x": 60,
+        "y": 42
+      },
+      {
+        "id": 160,
+        "nombre": "Mario [Vendedor Monturas]",
+        "x": 70,
+        "y": 42
+      },
+      {
+        "id": 24,
+        "nombre": "Banquero",
+        "x": 23,
+        "y": 44
+      },
+      {
+        "id": 24,
+        "nombre": "Banquero",
+        "x": 41,
+        "y": 54
+      },
+      {
+        "id": 33,
+        "nombre": "Talador",
+        "x": 19,
+        "y": 57
+      },
+      {
+        "id": 44,
+        "nombre": "Carpintero",
+        "x": 23,
+        "y": 58
+      },
+      {
+        "id": 5,
+        "nombre": "Sacerdote",
+        "x": 28,
+        "y": 58
+      },
+      {
+        "id": 2,
+        "nombre": "Gallo",
+        "x": 42,
+        "y": 58
+      },
+      {
+        "id": 47,
+        "nombre": "Mago",
+        "x": 21,
+        "y": 63
+      },
+      {
+        "id": 4,
+        "nombre": "Vaca",
+        "x": 39,
+        "y": 63
+      },
+      {
+        "id": 4,
+        "nombre": "Vaca",
+        "x": 44,
+        "y": 63
+      },
+      {
+        "id": 80,
+        "nombre": "Mercader",
+        "x": 40,
+        "y": 66
+      },
+      {
+        "id": 926,
+        "nombre": "Selenna [Quest 5]",
+        "x": 16,
+        "y": 71
+      },
+      {
+        "id": 144,
+        "nombre": "Whyx",
+        "x": 30,
+        "y": 73
+      },
+      {
+        "id": 41,
+        "nombre": "Pescador",
+        "x": 41,
+        "y": 73
+      },
+      {
+        "id": 3,
+        "nombre": "Cerdo",
+        "x": 71,
+        "y": 79
+      },
+      {
+        "id": 938,
+        "nombre": "Artesano",
+        "x": 40,
+        "y": 84
+      }
+    ],
+    "salidas": [
+      {
+        "mapa": 32,
+        "nombre": "Bosque al este de Nix",
+        "casillas": 80
+      },
+      {
+        "mapa": 35,
+        "nombre": "Bosque al norte de Nix",
+        "casillas": 50
+      },
+      {
+        "mapa": 45,
+        "nombre": "Catacumbas Ullathorpe-Nix",
+        "casillas": 2
+      },
+      {
+        "mapa": 78,
+        "nombre": "Mar al oeste de Nix",
+        "casillas": 80
+      },
+      {
+        "mapa": 87,
+        "nombre": "Mar sur de Nix",
+        "casillas": 74
+      },
+      {
+        "mapa": 286,
+        "nombre": "Ciudad de Nemahuak",
+        "casillas": 1
+      },
+      {
+        "mapa": 292,
+        "nombre": "Catacumbas Interciudades",
+        "casillas": 2
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa34.inf"
+  },
+  {
+    "id": 58,
+    "nombre": "Suburbios de Banderbill",
+    "zona": "CAMPO",
+    "terreno": "CIUDAD",
+    "mp3": 20,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa58.dat",
+    "personajes": [
+      {
+        "id": 955,
+        "nombre": "Walkiria de Nuada [Quest 20]",
+        "x": 40,
+        "y": 23
+      },
+      {
+        "id": 49,
+        "nombre": "Guardia Imperial",
+        "x": 50,
+        "y": 24
+      },
+      {
+        "id": 49,
+        "nombre": "Guardia Imperial",
+        "x": 49,
+        "y": 25
+      },
+      {
+        "id": 49,
+        "nombre": "Guardia Imperial",
+        "x": 44,
+        "y": 26
+      },
+      {
+        "id": 67,
+        "nombre": "Vaca",
+        "x": 55,
+        "y": 29
+      },
+      {
+        "id": 67,
+        "nombre": "Vaca",
+        "x": 52,
+        "y": 33
+      },
+      {
+        "id": 67,
+        "nombre": "Vaca",
+        "x": 54,
+        "y": 34
+      },
+      {
+        "id": 49,
+        "nombre": "Guardia Imperial",
+        "x": 36,
+        "y": 35
+      },
+      {
+        "id": 49,
+        "nombre": "Guardia Imperial",
+        "x": 37,
+        "y": 35
+      },
+      {
+        "id": 49,
+        "nombre": "Guardia Imperial",
+        "x": 32,
+        "y": 48
+      },
+      {
+        "id": 66,
+        "nombre": "Cerdo",
+        "x": 83,
+        "y": 49
+      },
+      {
+        "id": 66,
+        "nombre": "Cerdo",
+        "x": 73,
+        "y": 52
+      },
+      {
+        "id": 66,
+        "nombre": "Cerdo",
+        "x": 73,
+        "y": 54
+      },
+      {
+        "id": 49,
+        "nombre": "Guardia Imperial",
+        "x": 45,
+        "y": 55
+      },
+      {
+        "id": 66,
+        "nombre": "Cerdo",
+        "x": 81,
+        "y": 56
+      },
+      {
+        "id": 49,
+        "nombre": "Guardia Imperial",
+        "x": 64,
+        "y": 57
+      },
+      {
+        "id": 49,
+        "nombre": "Guardia Imperial",
+        "x": 72,
+        "y": 59
+      },
+      {
+        "id": 65,
+        "nombre": "Gallo",
+        "x": 58,
+        "y": 62
+      },
+      {
+        "id": 65,
+        "nombre": "Gallo",
+        "x": 65,
+        "y": 62
+      },
+      {
+        "id": 65,
+        "nombre": "Gallo",
+        "x": 55,
+        "y": 63
+      },
+      {
+        "id": 65,
+        "nombre": "Gallo",
+        "x": 68,
+        "y": 63
+      },
+      {
+        "id": 65,
+        "nombre": "Gallo",
+        "x": 60,
+        "y": 64
+      },
+      {
+        "id": 504,
+        "nombre": "Serpiente",
+        "x": 47,
+        "y": 69
+      },
+      {
+        "id": 504,
+        "nombre": "Serpiente",
+        "x": 72,
+        "y": 77
+      },
+      {
+        "id": 504,
+        "nombre": "Serpiente",
+        "x": 30,
+        "y": 84
+      },
+      {
+        "id": 504,
+        "nombre": "Serpiente",
+        "x": 52,
+        "y": 89
+      }
+    ],
+    "salidas": [
+      {
+        "mapa": 57,
+        "nombre": "Bosque al sur de Banderbill",
+        "casillas": 72
+      },
+      {
+        "mapa": 59,
+        "nombre": "Ciudad de Banderbill",
+        "casillas": 7
+      },
+      {
+        "mapa": 65,
+        "nombre": "Bosque sur, Carcel de Banderbill",
+        "casillas": 69
+      },
+      {
+        "mapa": 158,
+        "nombre": "Bosques este de Banderbill",
+        "casillas": 70
+      },
+      {
+        "mapa": 291,
+        "nombre": "Catacumbas Interciudades",
+        "casillas": 2
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa58.inf"
+  },
+  {
+    "id": 59,
+    "nombre": "Ciudad de Banderbill",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 13,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa59.dat",
+    "personajes": [
+      {
+        "id": 5,
+        "nombre": "Sacerdote",
+        "x": 21,
+        "y": 16
+      },
+      {
+        "id": 6,
+        "nombre": "Guardia Imperial",
+        "x": 59,
+        "y": 20
+      },
+      {
+        "id": 50,
+        "nombre": "Tellez",
+        "x": 16,
+        "y": 21
+      },
+      {
+        "id": 81,
+        "nombre": "Sacerdote Imperial",
+        "x": 23,
+        "y": 21
+      },
+      {
+        "id": 81,
+        "nombre": "Sacerdote Imperial",
+        "x": 54,
+        "y": 27
+      },
+      {
+        "id": 6,
+        "nombre": "Guardia Imperial",
+        "x": 19,
+        "y": 30
+      },
+      {
+        "id": 6,
+        "nombre": "Guardia Imperial",
+        "x": 36,
+        "y": 32
+      },
+      {
+        "id": 6,
+        "nombre": "Guardia Imperial",
+        "x": 40,
+        "y": 32
+      },
+      {
+        "id": 81,
+        "nombre": "Sacerdote Imperial",
+        "x": 77,
+        "y": 36
+      },
+      {
+        "id": 160,
+        "nombre": "Mario [Vendedor Monturas]",
+        "x": 23,
+        "y": 40
+      },
+      {
+        "id": 151,
+        "nombre": "Gobernador de Banderbill",
+        "x": 35,
+        "y": 41
+      },
+      {
+        "id": 140,
+        "nombre": "Astor",
+        "x": 75,
+        "y": 43
+      },
+      {
+        "id": 940,
+        "nombre": "Margareth [Quest 2]",
+        "x": 38,
+        "y": 45
+      },
+      {
+        "id": 80,
+        "nombre": "Mercader",
+        "x": 50,
+        "y": 45
+      },
+      {
+        "id": 52,
+        "nombre": "Rantarisk",
+        "x": 85,
+        "y": 45
+      },
+      {
+        "id": 100,
+        "nombre": "Guardia Imperial",
+        "x": 60,
+        "y": 48
+      },
+      {
+        "id": 82,
+        "nombre": "Sacerdote Imperial",
+        "x": 27,
+        "y": 50
+      },
+      {
+        "id": 142,
+        "nombre": "Onkin",
+        "x": 68,
+        "y": 53
+      },
+      {
+        "id": 100,
+        "nombre": "Guardia Imperial",
+        "x": 41,
+        "y": 59
+      },
+      {
+        "id": 38,
+        "nombre": "Herrero",
+        "x": 55,
+        "y": 60
+      },
+      {
+        "id": 141,
+        "nombre": "Zairot",
+        "x": 79,
+        "y": 60
+      },
+      {
+        "id": 51,
+        "nombre": "Mago",
+        "x": 85,
+        "y": 61
+      },
+      {
+        "id": 50,
+        "nombre": "Tellez",
+        "x": 74,
+        "y": 62
+      },
+      {
+        "id": 100,
+        "nombre": "Guardia Imperial",
+        "x": 19,
+        "y": 71
+      },
+      {
+        "id": 87,
+        "nombre": "Mago Imperial",
+        "x": 41,
+        "y": 71
+      },
+      {
+        "id": 100,
+        "nombre": "Guardia Imperial",
+        "x": 79,
+        "y": 71
+      },
+      {
+        "id": 84,
+        "nombre": "Druida Imperial",
+        "x": 65,
+        "y": 72
+      },
+      {
+        "id": 25,
+        "nombre": "Sastre",
+        "x": 48,
+        "y": 79
+      },
+      {
+        "id": 26,
+        "nombre": "Sastre",
+        "x": 49,
+        "y": 79
+      },
+      {
+        "id": 27,
+        "nombre": "Sastre",
+        "x": 50,
+        "y": 79
+      },
+      {
+        "id": 44,
+        "nombre": "Carpintero",
+        "x": 58,
+        "y": 79
+      },
+      {
+        "id": 14,
+        "nombre": "Lilith",
+        "x": 28,
+        "y": 80
+      },
+      {
+        "id": 74,
+        "nombre": "Armaduras",
+        "x": 73,
+        "y": 80
+      },
+      {
+        "id": 48,
+        "nombre": "Minero",
+        "x": 36,
+        "y": 81
+      },
+      {
+        "id": 941,
+        "nombre": "Icaro [Quest 6]",
+        "x": 45,
+        "y": 88
+      },
+      {
+        "id": 100,
+        "nombre": "Guardia Imperial",
+        "x": 64,
+        "y": 88
+      },
+      {
+        "id": 100,
+        "nombre": "Guardia Imperial",
+        "x": 33,
+        "y": 90
+      }
+    ],
+    "salidas": [
+      {
+        "mapa": 58,
+        "nombre": "Suburbios de Banderbill",
+        "casillas": 7
+      },
+      {
+        "mapa": 60,
+        "nombre": "Ciudad de Banderbill",
+        "casillas": 62
+      },
+      {
+        "mapa": 286,
+        "nombre": "Ciudad de Nemahuak",
+        "casillas": 1
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa59.inf"
+  },
+  {
+    "id": 60,
+    "nombre": "Ciudad de Banderbill",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 13,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa60.dat",
+    "personajes": [
+      {
+        "id": 114,
+        "nombre": "SR",
+        "x": 72,
+        "y": 15
+      },
+      {
+        "id": 72,
+        "nombre": "Tancredo de Hauteville, soberano de Banderbill",
+        "x": 77,
+        "y": 15
+      },
+      {
+        "id": 6,
+        "nombre": "Guardia Imperial",
+        "x": 65,
+        "y": 18
+      },
+      {
+        "id": 84,
+        "nombre": "Druida Imperial",
+        "x": 82,
+        "y": 18
+      },
+      {
+        "id": 6,
+        "nombre": "Guardia Imperial",
+        "x": 49,
+        "y": 22
+      },
+      {
+        "id": 6,
+        "nombre": "Guardia Imperial",
+        "x": 77,
+        "y": 25
+      },
+      {
+        "id": 82,
+        "nombre": "Sacerdote Imperial",
+        "x": 48,
+        "y": 27
+      },
+      {
+        "id": 6,
+        "nombre": "Guardia Imperial",
+        "x": 56,
+        "y": 36
+      },
+      {
+        "id": 6,
+        "nombre": "Guardia Imperial",
+        "x": 84,
+        "y": 38
+      },
+      {
+        "id": 6,
+        "nombre": "Guardia Imperial",
+        "x": 18,
+        "y": 49
+      },
+      {
+        "id": 60,
+        "nombre": "O'Riley de Banderbill",
+        "x": 64,
+        "y": 51
+      },
+      {
+        "id": 60,
+        "nombre": "O'Riley de Banderbill",
+        "x": 73,
+        "y": 51
+      },
+      {
+        "id": 81,
+        "nombre": "Sacerdote Imperial",
+        "x": 51,
+        "y": 57
+      },
+      {
+        "id": 6,
+        "nombre": "Guardia Imperial",
+        "x": 85,
+        "y": 63
+      },
+      {
+        "id": 6,
+        "nombre": "Guardia Imperial",
+        "x": 40,
+        "y": 68
+      },
+      {
+        "id": 6,
+        "nombre": "Guardia Imperial",
+        "x": 66,
+        "y": 69
+      },
+      {
+        "id": 84,
+        "nombre": "Druida Imperial",
+        "x": 48,
+        "y": 70
+      },
+      {
+        "id": 84,
+        "nombre": "Druida Imperial",
+        "x": 23,
+        "y": 71
+      },
+      {
+        "id": 6,
+        "nombre": "Guardia Imperial",
+        "x": 55,
+        "y": 72
+      },
+      {
+        "id": 24,
+        "nombre": "Banquero",
+        "x": 38,
+        "y": 80
+      },
+      {
+        "id": 81,
+        "nombre": "Sacerdote Imperial",
+        "x": 61,
+        "y": 82
+      },
+      {
+        "id": 6,
+        "nombre": "Guardia Imperial",
+        "x": 51,
+        "y": 84
+      },
+      {
+        "id": 81,
+        "nombre": "Sacerdote Imperial",
+        "x": 23,
+        "y": 86
+      }
+    ],
+    "salidas": [
+      {
+        "mapa": 59,
+        "nombre": "Ciudad de Banderbill",
+        "casillas": 40
+      },
+      {
+        "mapa": 61,
+        "nombre": "Muelle de banderbille",
+        "casillas": 43
+      },
+      {
+        "mapa": 172,
+        "nombre": "Ducto de escape",
+        "casillas": 2
+      },
+      {
+        "mapa": 275,
+        "nombre": "Armada Real",
+        "casillas": 1
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa60.inf"
+  },
+  {
+    "id": 61,
+    "nombre": "Muelle de banderbille",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 12,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa61.dat",
+    "personajes": [
+      {
+        "id": 91,
+        "nombre": "Gran Aguila",
+        "x": 45,
+        "y": 41
+      },
+      {
+        "id": 91,
+        "nombre": "Gran Aguila",
+        "x": 62,
+        "y": 52
+      },
+      {
+        "id": 91,
+        "nombre": "Gran Aguila",
+        "x": 52,
+        "y": 53
+      },
+      {
+        "id": 91,
+        "nombre": "Gran Aguila",
+        "x": 43,
+        "y": 59
+      },
+      {
+        "id": 6,
+        "nombre": "Guardia Imperial",
+        "x": 52,
+        "y": 59
+      },
+      {
+        "id": 91,
+        "nombre": "Gran Aguila",
+        "x": 67,
+        "y": 59
+      },
+      {
+        "id": 44,
+        "nombre": "Carpintero",
+        "x": 19,
+        "y": 75
+      },
+      {
+        "id": 6,
+        "nombre": "Guardia Imperial",
+        "x": 43,
+        "y": 76
+      },
+      {
+        "id": 41,
+        "nombre": "Pescador",
+        "x": 78,
+        "y": 77
+      },
+      {
+        "id": 6,
+        "nombre": "Guardia Imperial",
+        "x": 62,
+        "y": 81
+      },
+      {
+        "id": 6,
+        "nombre": "Guardia Imperial",
+        "x": 27,
+        "y": 82
+      },
+      {
+        "id": 6,
+        "nombre": "Guardia Imperial",
+        "x": 86,
+        "y": 83
+      }
+    ],
+    "salidas": [
+      {
+        "mapa": 60,
+        "nombre": "Ciudad de Banderbill",
+        "casillas": 8
+      },
+      {
+        "mapa": 137,
+        "nombre": "Mar Nordico. muelle Banderbill",
+        "casillas": 74
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa61.inf"
+  },
+  {
+    "id": 62,
+    "nombre": "Ciudad de Lindos",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 16,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa62.dat",
+    "personajes": [
+      {
+        "id": 91,
+        "nombre": "Gran Aguila",
+        "x": 47,
+        "y": 26
+      },
+      {
+        "id": 95,
+        "nombre": "Jabali",
+        "x": 50,
+        "y": 29
+      },
+      {
+        "id": 941,
+        "nombre": "Icaro [Quest 6]",
+        "x": 44,
+        "y": 31
+      },
+      {
+        "id": 91,
+        "nombre": "Gran Aguila",
+        "x": 70,
+        "y": 32
+      },
+      {
+        "id": 79,
+        "nombre": "Tortuga de Mar",
+        "x": 44,
+        "y": 38
+      },
+      {
+        "id": 31,
+        "nombre": "Sastre",
+        "x": 54,
+        "y": 38
+      },
+      {
+        "id": 32,
+        "nombre": "Sastre",
+        "x": 55,
+        "y": 38
+      },
+      {
+        "id": 39,
+        "nombre": "Sastre",
+        "x": 56,
+        "y": 38
+      },
+      {
+        "id": 67,
+        "nombre": "Vaca",
+        "x": 62,
+        "y": 44
+      },
+      {
+        "id": 152,
+        "nombre": "Gobernador de Lindos",
+        "x": 66,
+        "y": 44
+      },
+      {
+        "id": 91,
+        "nombre": "Gran Aguila",
+        "x": 34,
+        "y": 45
+      },
+      {
+        "id": 113,
+        "nombre": "Armaduras",
+        "x": 63,
+        "y": 49
+      },
+      {
+        "id": 943,
+        "nombre": "Sir Arthur [Quest 8]",
+        "x": 26,
+        "y": 55
+      },
+      {
+        "id": 65,
+        "nombre": "Gallo",
+        "x": 56,
+        "y": 55
+      },
+      {
+        "id": 79,
+        "nombre": "Tortuga de Mar",
+        "x": 23,
+        "y": 56
+      },
+      {
+        "id": 56,
+        "nombre": "Herrero",
+        "x": 36,
+        "y": 57
+      },
+      {
+        "id": 938,
+        "nombre": "Artesano",
+        "x": 52,
+        "y": 73
+      },
+      {
+        "id": 80,
+        "nombre": "Mercader",
+        "x": 59,
+        "y": 73
+      },
+      {
+        "id": 69,
+        "nombre": "Mago",
+        "x": 39,
+        "y": 74
+      },
+      {
+        "id": 43,
+        "nombre": "Sorks",
+        "x": 53,
+        "y": 80
+      },
+      {
+        "id": 62,
+        "nombre": "Guldorf",
+        "x": 61,
+        "y": 80
+      },
+      {
+        "id": 91,
+        "nombre": "Gran Aguila",
+        "x": 19,
+        "y": 81
+      }
+    ],
+    "salidas": [
+      {
+        "mapa": 17,
+        "nombre": "Desierto",
+        "casillas": 1
+      },
+      {
+        "mapa": 63,
+        "nombre": "Abaida de Lindos",
+        "casillas": 40
+      },
+      {
+        "mapa": 64,
+        "nombre": "Ciudad de Lindos",
+        "casillas": 46
+      },
+      {
+        "mapa": 104,
+        "nombre": "Mar oeste de Lindos",
+        "casillas": 80
+      },
+      {
+        "mapa": 106,
+        "nombre": "Mar oriental. norte de Lindos",
+        "casillas": 74
+      },
+      {
+        "mapa": 286,
+        "nombre": "Ciudad de Nemahuak",
+        "casillas": 1
+      },
+      {
+        "mapa": 293,
+        "nombre": "Catas Interciudades",
+        "casillas": 2
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa62.inf"
+  },
+  {
+    "id": 63,
+    "nombre": "Abaida de Lindos",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 16,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa63.dat",
+    "personajes": [
+      {
+        "id": 533,
+        "nombre": "Cuervo Salvaje",
+        "x": 63,
+        "y": 25
+      },
+      {
+        "id": 91,
+        "nombre": "Gran Aguila",
+        "x": 65,
+        "y": 27
+      },
+      {
+        "id": 533,
+        "nombre": "Cuervo Salvaje",
+        "x": 34,
+        "y": 28
+      },
+      {
+        "id": 529,
+        "nombre": "Escorpion",
+        "x": 65,
+        "y": 38
+      },
+      {
+        "id": 533,
+        "nombre": "Cuervo Salvaje",
+        "x": 68,
+        "y": 49
+      },
+      {
+        "id": 91,
+        "nombre": "Gran Aguila",
+        "x": 71,
+        "y": 53
+      },
+      {
+        "id": 160,
+        "nombre": "Mario [Vendedor Monturas]",
+        "x": 64,
+        "y": 54
+      },
+      {
+        "id": 529,
+        "nombre": "Escorpion",
+        "x": 35,
+        "y": 60
+      },
+      {
+        "id": 91,
+        "nombre": "Gran Aguila",
+        "x": 34,
+        "y": 66
+      },
+      {
+        "id": 529,
+        "nombre": "Escorpion",
+        "x": 52,
+        "y": 81
+      },
+      {
+        "id": 539,
+        "nombre": "Tortuga Gigante",
+        "x": 44,
+        "y": 84
+      },
+      {
+        "id": 91,
+        "nombre": "Gran Aguila",
+        "x": 37,
+        "y": 86
+      }
+    ],
+    "salidas": [
+      {
+        "mapa": 62,
+        "nombre": "Ciudad de Lindos",
+        "casillas": 40
+      },
+      {
+        "mapa": 63,
+        "nombre": "Abaida de Lindos",
+        "casillas": 2
+      },
+      {
+        "mapa": 105,
+        "nombre": "Mar oeste de Lindos",
+        "casillas": 80
+      },
+      {
+        "mapa": 152,
+        "nombre": "Mar Oriental, sur de Lindos",
+        "casillas": 74
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa63.inf"
+  },
+  {
+    "id": 64,
+    "nombre": "Ciudad de Lindos",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 16,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa64.dat",
+    "personajes": [
+      {
+        "id": 91,
+        "nombre": "Gran Aguila",
+        "x": 32,
+        "y": 37
+      },
+      {
+        "id": 14,
+        "nombre": "Lilith",
+        "x": 49,
+        "y": 40
+      },
+      {
+        "id": 533,
+        "nombre": "Cuervo Salvaje",
+        "x": 25,
+        "y": 41
+      },
+      {
+        "id": 91,
+        "nombre": "Gran Aguila",
+        "x": 60,
+        "y": 41
+      },
+      {
+        "id": 5,
+        "nombre": "Sacerdote",
+        "x": 49,
+        "y": 47
+      },
+      {
+        "id": 533,
+        "nombre": "Cuervo Salvaje",
+        "x": 43,
+        "y": 61
+      },
+      {
+        "id": 24,
+        "nombre": "Banquero",
+        "x": 18,
+        "y": 77
+      },
+      {
+        "id": 91,
+        "nombre": "Gran Aguila",
+        "x": 41,
+        "y": 77
+      },
+      {
+        "id": 539,
+        "nombre": "Tortuga Gigante",
+        "x": 29,
+        "y": 82
+      },
+      {
+        "id": 533,
+        "nombre": "Cuervo Salvaje",
+        "x": 26,
+        "y": 83
+      },
+      {
+        "id": 533,
+        "nombre": "Cuervo Salvaje",
+        "x": 69,
+        "y": 88
+      }
+    ],
+    "salidas": [
+      {
+        "mapa": 62,
+        "nombre": "Ciudad de Lindos",
+        "casillas": 51
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa64.inf"
+  },
+  {
+    "id": 66,
+    "nombre": "Carcel de Banderbill",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 14,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa66.dat",
+    "personajes": [
+      {
+        "id": 66,
+        "nombre": "Cerdo",
+        "x": 66,
+        "y": 64
+      }
+    ],
+    "salidas": [
+      {
+        "mapa": 65,
+        "nombre": "Bosque sur, Carcel de Banderbill",
+        "casillas": 58
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa66.inf"
+  },
+  {
+    "id": 150,
+    "nombre": "Muelle de Arkhein",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 116,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa150.dat",
+    "personajes": [],
+    "salidas": [
+      {
+        "mapa": 92,
+        "nombre": "Mar norte de Arkhein",
+        "casillas": 73
+      },
+      {
+        "mapa": 151,
+        "nombre": "Ciudad de Arkhein",
+        "casillas": 76
+      },
+      {
+        "mapa": 221,
+        "nombre": "Mar Austral",
+        "casillas": 74
+      },
+      {
+        "mapa": 223,
+        "nombre": "Mar Austral",
+        "casillas": 80
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa150.inf"
+  },
+  {
+    "id": 151,
+    "nombre": "Ciudad de Arkhein",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 105,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa151.dat",
+    "personajes": [
+      {
+        "id": 14,
+        "nombre": "Lilith",
+        "x": 57,
+        "y": 21
+      },
+      {
+        "id": 111,
+        "nombre": "Armaduras",
+        "x": 64,
+        "y": 22
+      },
+      {
+        "id": 105,
+        "nombre": "Mago del Caos",
+        "x": 69,
+        "y": 23
+      },
+      {
+        "id": 107,
+        "nombre": "Golem Oscuro",
+        "x": 72,
+        "y": 23
+      },
+      {
+        "id": 40,
+        "nombre": "Tolloz",
+        "x": 39,
+        "y": 28
+      },
+      {
+        "id": 112,
+        "nombre": "Herrero",
+        "x": 44,
+        "y": 28
+      },
+      {
+        "id": 61,
+        "nombre": "Mago",
+        "x": 48,
+        "y": 28
+      },
+      {
+        "id": 24,
+        "nombre": "Banquero",
+        "x": 18,
+        "y": 29
+      },
+      {
+        "id": 5,
+        "nombre": "Sacerdote",
+        "x": 30,
+        "y": 29
+      },
+      {
+        "id": 28,
+        "nombre": "Sastre",
+        "x": 54,
+        "y": 40
+      },
+      {
+        "id": 29,
+        "nombre": "Sastre",
+        "x": 55,
+        "y": 40
+      },
+      {
+        "id": 30,
+        "nombre": "Sastre",
+        "x": 56,
+        "y": 40
+      },
+      {
+        "id": 41,
+        "nombre": "Pescador",
+        "x": 65,
+        "y": 40
+      },
+      {
+        "id": 44,
+        "nombre": "Carpintero",
+        "x": 74,
+        "y": 41
+      },
+      {
+        "id": 127,
+        "nombre": "Guardia Infernal",
+        "x": 33,
+        "y": 43
+      },
+      {
+        "id": 127,
+        "nombre": "Guardia Infernal",
+        "x": 35,
+        "y": 43
+      },
+      {
+        "id": 105,
+        "nombre": "Mago del Caos",
+        "x": 34,
+        "y": 45
+      },
+      {
+        "id": 107,
+        "nombre": "Golem Oscuro",
+        "x": 46,
+        "y": 46
+      },
+      {
+        "id": 101,
+        "nombre": "Vendedor de propiedades.",
+        "x": 20,
+        "y": 47
+      },
+      {
+        "id": 127,
+        "nombre": "Guardia Infernal",
+        "x": 33,
+        "y": 47
+      },
+      {
+        "id": 127,
+        "nombre": "Guardia Infernal",
+        "x": 35,
+        "y": 47
+      },
+      {
+        "id": 105,
+        "nombre": "Mago del Caos",
+        "x": 46,
+        "y": 48
+      },
+      {
+        "id": 105,
+        "nombre": "Mago del Caos",
+        "x": 70,
+        "y": 51
+      },
+      {
+        "id": 98,
+        "nombre": "Demonio Legionario",
+        "x": 16,
+        "y": 68
+      },
+      {
+        "id": 115,
+        "nombre": "SC",
+        "x": 19,
+        "y": 68
+      },
+      {
+        "id": 161,
+        "nombre": "SC",
+        "x": 20,
+        "y": 68
+      },
+      {
+        "id": 158,
+        "nombre": "Gobernador de Arkhein",
+        "x": 35,
+        "y": 68
+      },
+      {
+        "id": 105,
+        "nombre": "Mago del Caos",
+        "x": 36,
+        "y": 70
+      },
+      {
+        "id": 127,
+        "nombre": "Guardia Infernal",
+        "x": 44,
+        "y": 70
+      },
+      {
+        "id": 127,
+        "nombre": "Guardia Infernal",
+        "x": 35,
+        "y": 72
+      },
+      {
+        "id": 105,
+        "nombre": "Mago del Caos",
+        "x": 24,
+        "y": 73
+      },
+      {
+        "id": 107,
+        "nombre": "Golem Oscuro",
+        "x": 39,
+        "y": 73
+      },
+      {
+        "id": 938,
+        "nombre": "Artesano",
+        "x": 32,
+        "y": 75
+      },
+      {
+        "id": 127,
+        "nombre": "Guardia Infernal",
+        "x": 41,
+        "y": 83
+      },
+      {
+        "id": 107,
+        "nombre": "Golem Oscuro",
+        "x": 71,
+        "y": 83
+      },
+      {
+        "id": 127,
+        "nombre": "Guardia Infernal",
+        "x": 45,
+        "y": 84
+      },
+      {
+        "id": 127,
+        "nombre": "Guardia Infernal",
+        "x": 28,
+        "y": 88
+      },
+      {
+        "id": 105,
+        "nombre": "Mago del Caos",
+        "x": 26,
+        "y": 89
+      },
+      {
+        "id": 105,
+        "nombre": "Mago del Caos",
+        "x": 31,
+        "y": 89
+      }
+    ],
+    "salidas": [
+      {
+        "mapa": 93,
+        "nombre": "Mar norte de Arkhein",
+        "casillas": 66
+      },
+      {
+        "mapa": 150,
+        "nombre": "Muelle de Arkhein",
+        "casillas": 76
+      },
+      {
+        "mapa": 156,
+        "nombre": "Arkhein, Teatro \"El Juglar\"",
+        "casillas": 16
+      },
+      {
+        "mapa": 200,
+        "nombre": "Legión Oscura",
+        "casillas": 1
+      },
+      {
+        "mapa": 220,
+        "nombre": "Mar Austral",
+        "casillas": 27
+      },
+      {
+        "mapa": 286,
+        "nombre": "Ciudad de Nemahuak",
+        "casillas": 1
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa151.inf"
+  },
+  {
+    "id": 156,
+    "nombre": "Arkhein, Teatro \"El Juglar\"",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 105,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa156.dat",
+    "personajes": [
+      {
+        "id": 942,
+        "nombre": "Tulkas [Quest 7]",
+        "x": 76,
+        "y": 83
+      }
+    ],
+    "salidas": [
+      {
+        "mapa": 90,
+        "nombre": "Mar este de Arkhein",
+        "casillas": 73
+      },
+      {
+        "mapa": 91,
+        "nombre": "Bosque norte Arkhein",
+        "casillas": 74
+      },
+      {
+        "mapa": 151,
+        "nombre": "Ciudad de Arkhein",
+        "casillas": 16
+      },
+      {
+        "mapa": 219,
+        "nombre": "Mar Austral",
+        "casillas": 69
+      },
+      {
+        "mapa": 292,
+        "nombre": "Catacumbas Interciudades",
+        "casillas": 2
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa156.inf"
+  },
+  {
+    "id": 163,
+    "nombre": "Fuerte Pretoriano",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 20,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa163.dat",
+    "personajes": [
+      {
+        "id": 541,
+        "nombre": "Ogro",
+        "x": 69,
+        "y": 21
+      },
+      {
+        "id": 541,
+        "nombre": "Ogro",
+        "x": 73,
+        "y": 21
+      },
+      {
+        "id": 541,
+        "nombre": "Ogro",
+        "x": 30,
+        "y": 22
+      },
+      {
+        "id": 541,
+        "nombre": "Ogro",
+        "x": 38,
+        "y": 41
+      },
+      {
+        "id": 551,
+        "nombre": "Mago Malvado",
+        "x": 68,
+        "y": 59
+      },
+      {
+        "id": 541,
+        "nombre": "Ogro",
+        "x": 60,
+        "y": 74
+      },
+      {
+        "id": 551,
+        "nombre": "Mago Malvado",
+        "x": 35,
+        "y": 76
+      },
+      {
+        "id": 551,
+        "nombre": "Mago Malvado",
+        "x": 19,
+        "y": 81
+      }
+    ],
+    "salidas": [
+      {
+        "mapa": 59,
+        "nombre": "Ciudad de Banderbill",
+        "casillas": 1
+      },
+      {
+        "mapa": 151,
+        "nombre": "Ciudad de Arkhein",
+        "casillas": 1
+      },
+      {
+        "mapa": 165,
+        "nombre": "Aldea Pretoriana",
+        "casillas": 2
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa163.inf"
+  },
+  {
+    "id": 165,
+    "nombre": "Aldea Pretoriana",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 33,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa165.dat",
+    "personajes": [
+      {
+        "id": 551,
+        "nombre": "Mago Malvado",
+        "x": 39,
+        "y": 23
+      },
+      {
+        "id": 551,
+        "nombre": "Mago Malvado",
+        "x": 33,
+        "y": 28
+      },
+      {
+        "id": 537,
+        "nombre": "Beholder",
+        "x": 44,
+        "y": 34
+      },
+      {
+        "id": 537,
+        "nombre": "Beholder",
+        "x": 78,
+        "y": 47
+      },
+      {
+        "id": 537,
+        "nombre": "Beholder",
+        "x": 80,
+        "y": 74
+      },
+      {
+        "id": 548,
+        "nombre": "Leviathan",
+        "x": 33,
+        "y": 83
+      }
+    ],
+    "salidas": [
+      {
+        "mapa": 1,
+        "nombre": "Ciudad de Ullathorpe",
+        "casillas": 1
+      },
+      {
+        "mapa": 163,
+        "nombre": "Fuerte Pretoriano",
+        "casillas": 2
+      },
+      {
+        "mapa": 164,
+        "nombre": "Pie del Monte",
+        "casillas": 52
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa165.inf"
+  },
+  {
+    "id": 170,
+    "nombre": "Nubal",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa170.dat",
+    "personajes": [],
+    "salidas": [
+      {
+        "mapa": 1,
+        "nombre": "Ciudad de Ullathorpe",
+        "casillas": 1
+      },
+      {
+        "mapa": 49,
+        "nombre": "Mapa de GMs",
+        "casillas": 1
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa170.inf"
+  },
+  {
+    "id": 171,
+    "nombre": "Ciudad Abandonada",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa171.dat",
+    "personajes": [
+      {
+        "id": 14,
+        "nombre": "Lilith",
+        "x": 28,
+        "y": 18
+      },
+      {
+        "id": 99,
+        "nombre": "Mago",
+        "x": 37,
+        "y": 18
+      },
+      {
+        "id": 24,
+        "nombre": "Banquero",
+        "x": 48,
+        "y": 19
+      },
+      {
+        "id": 116,
+        "nombre": "Armaduras",
+        "x": 61,
+        "y": 19
+      },
+      {
+        "id": 71,
+        "nombre": "Herrero",
+        "x": 69,
+        "y": 19
+      },
+      {
+        "id": 120,
+        "nombre": "Ireth",
+        "x": 63,
+        "y": 32
+      },
+      {
+        "id": 121,
+        "nombre": "Isaac",
+        "x": 65,
+        "y": 32
+      },
+      {
+        "id": 122,
+        "nombre": "Nelvi",
+        "x": 67,
+        "y": 32
+      },
+      {
+        "id": 123,
+        "nombre": "Aile",
+        "x": 69,
+        "y": 32
+      },
+      {
+        "id": 125,
+        "nombre": "Torke",
+        "x": 70,
+        "y": 33
+      },
+      {
+        "id": 119,
+        "nombre": "Sacerdote",
+        "x": 49,
+        "y": 34
+      },
+      {
+        "id": 124,
+        "nombre": "Varinya",
+        "x": 70,
+        "y": 35
+      },
+      {
+        "id": 126,
+        "nombre": "Gourk",
+        "x": 70,
+        "y": 37
+      },
+      {
+        "id": 938,
+        "nombre": "Artesano",
+        "x": 73,
+        "y": 37
+      },
+      {
+        "id": 8,
+        "nombre": "Thorkis",
+        "x": 30,
+        "y": 40
+      },
+      {
+        "id": 117,
+        "nombre": "Sastre",
+        "x": 26,
+        "y": 59
+      },
+      {
+        "id": 109,
+        "nombre": "Sastre",
+        "x": 29,
+        "y": 59
+      },
+      {
+        "id": 110,
+        "nombre": "Sastre",
+        "x": 27,
+        "y": 61
+      },
+      {
+        "id": 168,
+        "nombre": "Gobernador de Ciudad Perdida",
+        "x": 46,
+        "y": 65
+      },
+      {
+        "id": 956,
+        "nombre": "Oromes [Quest 21]",
+        "x": 54,
+        "y": 86
+      }
+    ],
+    "salidas": [
+      {
+        "mapa": 103,
+        "nombre": "Mar este del desierto",
+        "casillas": 74
+      },
+      {
+        "mapa": 203,
+        "nombre": "Mar al norte del desierto",
+        "casillas": 79
+      },
+      {
+        "mapa": 260,
+        "nombre": "Mar sur del Dungeon Veriil",
+        "casillas": 23
+      },
+      {
+        "mapa": 293,
+        "nombre": "Catas Interciudades",
+        "casillas": 2
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa171.inf"
+  },
+  {
+    "id": 195,
+    "nombre": "Ciudad de Arghal. (Taberna)",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa195.dat",
+    "personajes": [
+      {
+        "id": 48,
+        "nombre": "Minero",
+        "x": 39,
+        "y": 15
+      },
+      {
+        "id": 44,
+        "nombre": "Carpintero",
+        "x": 66,
+        "y": 16
+      },
+      {
+        "id": 103,
+        "nombre": "Carahuel",
+        "x": 83,
+        "y": 25
+      },
+      {
+        "id": 2,
+        "nombre": "Gallo",
+        "x": 78,
+        "y": 26
+      },
+      {
+        "id": 4,
+        "nombre": "Vaca",
+        "x": 77,
+        "y": 30
+      },
+      {
+        "id": 3,
+        "nombre": "Cerdo",
+        "x": 83,
+        "y": 32
+      },
+      {
+        "id": 4,
+        "nombre": "Vaca",
+        "x": 82,
+        "y": 36
+      },
+      {
+        "id": 3,
+        "nombre": "Cerdo",
+        "x": 80,
+        "y": 38
+      },
+      {
+        "id": 2,
+        "nombre": "Gallo",
+        "x": 86,
+        "y": 38
+      },
+      {
+        "id": 4,
+        "nombre": "Vaca",
+        "x": 80,
+        "y": 42
+      },
+      {
+        "id": 3,
+        "nombre": "Cerdo",
+        "x": 85,
+        "y": 42
+      },
+      {
+        "id": 2,
+        "nombre": "Gallo",
+        "x": 78,
+        "y": 43
+      },
+      {
+        "id": 57,
+        "nombre": "Bhoemond",
+        "x": 60,
+        "y": 58
+      }
+    ],
+    "salidas": [
+      {
+        "mapa": 157,
+        "nombre": "Bosque oeste de Arghal",
+        "casillas": 79
+      },
+      {
+        "mapa": 161,
+        "nombre": "Bosque al este de Banderbill",
+        "casillas": 73
+      },
+      {
+        "mapa": 196,
+        "nombre": "Ciudad de Arghal",
+        "casillas": 76
+      },
+      {
+        "mapa": 244,
+        "nombre": "Mar sur de Arghal",
+        "casillas": 74
+      },
+      {
+        "mapa": 291,
+        "nombre": "Catacumbas Interciudades",
+        "casillas": 2
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa195.inf"
+  },
+  {
+    "id": 196,
+    "nombre": "Ciudad de Arghal",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa196.dat",
+    "personajes": [
+      {
+        "id": 63,
+        "nombre": "Steve",
+        "x": 68,
+        "y": 21
+      },
+      {
+        "id": 64,
+        "nombre": "Virgin",
+        "x": 69,
+        "y": 21
+      },
+      {
+        "id": 68,
+        "nombre": "Odkon",
+        "x": 70,
+        "y": 21
+      },
+      {
+        "id": 73,
+        "nombre": "Armaduras",
+        "x": 29,
+        "y": 24
+      },
+      {
+        "id": 14,
+        "nombre": "Lilith",
+        "x": 45,
+        "y": 25
+      },
+      {
+        "id": 160,
+        "nombre": "Mario [Vendedor Monturas]",
+        "x": 29,
+        "y": 28
+      },
+      {
+        "id": 5,
+        "nombre": "Sacerdote",
+        "x": 52,
+        "y": 47
+      },
+      {
+        "id": 59,
+        "nombre": "Mago",
+        "x": 76,
+        "y": 47
+      },
+      {
+        "id": 24,
+        "nombre": "Banquero",
+        "x": 29,
+        "y": 52
+      },
+      {
+        "id": 153,
+        "nombre": "Gobernador de Arghal",
+        "x": 44,
+        "y": 73
+      },
+      {
+        "id": 4,
+        "nombre": "Vaca",
+        "x": 34,
+        "y": 74
+      },
+      {
+        "id": 3,
+        "nombre": "Cerdo",
+        "x": 22,
+        "y": 75
+      },
+      {
+        "id": 103,
+        "nombre": "Carahuel",
+        "x": 28,
+        "y": 76
+      },
+      {
+        "id": 4,
+        "nombre": "Vaca",
+        "x": 22,
+        "y": 78
+      },
+      {
+        "id": 3,
+        "nombre": "Cerdo",
+        "x": 33,
+        "y": 79
+      },
+      {
+        "id": 3,
+        "nombre": "Cerdo",
+        "x": 26,
+        "y": 82
+      },
+      {
+        "id": 4,
+        "nombre": "Vaca",
+        "x": 33,
+        "y": 83
+      }
+    ],
+    "salidas": [
+      {
+        "mapa": 195,
+        "nombre": "Ciudad de Arghal. (Taberna)",
+        "casillas": 66
+      },
+      {
+        "mapa": 197,
+        "nombre": "Ciudad de Arghal. (Pescaderia)",
+        "casillas": 77
+      },
+      {
+        "mapa": 246,
+        "nombre": "Mar sur de Arghal",
+        "casillas": 74
+      },
+      {
+        "mapa": 286,
+        "nombre": "Ciudad de Nemahuak",
+        "casillas": 1
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa196.inf"
+  },
+  {
+    "id": 197,
+    "nombre": "Ciudad de Arghal. (Pescaderia)",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": null,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa197.dat",
+    "personajes": [
+      {
+        "id": 91,
+        "nombre": "Gran Aguila",
+        "x": 86,
+        "y": 10
+      },
+      {
+        "id": 91,
+        "nombre": "Gran Aguila",
+        "x": 69,
+        "y": 20
+      },
+      {
+        "id": 91,
+        "nombre": "Gran Aguila",
+        "x": 47,
+        "y": 22
+      },
+      {
+        "id": 91,
+        "nombre": "Gran Aguila",
+        "x": 58,
+        "y": 47
+      },
+      {
+        "id": 91,
+        "nombre": "Gran Aguila",
+        "x": 31,
+        "y": 57
+      },
+      {
+        "id": 91,
+        "nombre": "Gran Aguila",
+        "x": 49,
+        "y": 59
+      },
+      {
+        "id": 41,
+        "nombre": "Pescador",
+        "x": 57,
+        "y": 78
+      }
+    ],
+    "salidas": [
+      {
+        "mapa": 149,
+        "nombre": "Mar este de Arghal, muelle",
+        "casillas": 81
+      },
+      {
+        "mapa": 196,
+        "nombre": "Ciudad de Arghal",
+        "casillas": 79
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa197.inf"
+  },
+  {
+    "id": 277,
+    "nombre": "Ciudad del Totem",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 10,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa277.dat",
+    "personajes": [
+      {
+        "id": 504,
+        "nombre": "Serpiente",
+        "x": 76,
+        "y": 16
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 21,
+        "y": 18
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 30,
+        "y": 18
+      },
+      {
+        "id": 4,
+        "nombre": "Vaca",
+        "x": 54,
+        "y": 20
+      },
+      {
+        "id": 565,
+        "nombre": "Serpiente",
+        "x": 20,
+        "y": 22
+      },
+      {
+        "id": 504,
+        "nombre": "Serpiente",
+        "x": 85,
+        "y": 24
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 24,
+        "y": 25
+      },
+      {
+        "id": 14,
+        "nombre": "Lilith",
+        "x": 52,
+        "y": 25
+      },
+      {
+        "id": 38,
+        "nombre": "Herrero",
+        "x": 64,
+        "y": 25
+      },
+      {
+        "id": 44,
+        "nombre": "Carpintero",
+        "x": 75,
+        "y": 25
+      },
+      {
+        "id": 565,
+        "nombre": "Serpiente",
+        "x": 20,
+        "y": 33
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 40,
+        "y": 34
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 22,
+        "y": 35
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 23,
+        "y": 35
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 58,
+        "y": 35
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 74,
+        "y": 40
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 75,
+        "y": 40
+      },
+      {
+        "id": 504,
+        "nombre": "Serpiente",
+        "x": 80,
+        "y": 41
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 27,
+        "y": 44
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 75,
+        "y": 47
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 75,
+        "y": 48
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 75,
+        "y": 49
+      },
+      {
+        "id": 565,
+        "nombre": "Serpiente",
+        "x": 77,
+        "y": 50
+      },
+      {
+        "id": 565,
+        "nombre": "Serpiente",
+        "x": 77,
+        "y": 51
+      },
+      {
+        "id": 565,
+        "nombre": "Serpiente",
+        "x": 21,
+        "y": 52
+      },
+      {
+        "id": 504,
+        "nombre": "Serpiente",
+        "x": 71,
+        "y": 52
+      },
+      {
+        "id": 565,
+        "nombre": "Serpiente",
+        "x": 84,
+        "y": 53
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 21,
+        "y": 54
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 22,
+        "y": 54
+      },
+      {
+        "id": 565,
+        "nombre": "Serpiente",
+        "x": 84,
+        "y": 54
+      },
+      {
+        "id": 565,
+        "nombre": "Serpiente",
+        "x": 84,
+        "y": 55
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 82,
+        "y": 56
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 82,
+        "y": 57
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 82,
+        "y": 58
+      },
+      {
+        "id": 504,
+        "nombre": "Serpiente",
+        "x": 16,
+        "y": 61
+      },
+      {
+        "id": 504,
+        "nombre": "Serpiente",
+        "x": 71,
+        "y": 63
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 78,
+        "y": 70
+      },
+      {
+        "id": 504,
+        "nombre": "Serpiente",
+        "x": 14,
+        "y": 71
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 78,
+        "y": 71
+      },
+      {
+        "id": 565,
+        "nombre": "Serpiente",
+        "x": 21,
+        "y": 72
+      },
+      {
+        "id": 504,
+        "nombre": "Serpiente",
+        "x": 71,
+        "y": 74
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 19,
+        "y": 75
+      },
+      {
+        "id": 504,
+        "nombre": "Serpiente",
+        "x": 21,
+        "y": 76
+      },
+      {
+        "id": 504,
+        "nombre": "Serpiente",
+        "x": 33,
+        "y": 76
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 53,
+        "y": 76
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 55,
+        "y": 76
+      },
+      {
+        "id": 565,
+        "nombre": "Serpiente",
+        "x": 30,
+        "y": 80
+      },
+      {
+        "id": 565,
+        "nombre": "Serpiente",
+        "x": 85,
+        "y": 81
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 37,
+        "y": 82
+      },
+      {
+        "id": 565,
+        "nombre": "Serpiente",
+        "x": 45,
+        "y": 83
+      },
+      {
+        "id": 565,
+        "nombre": "Serpiente",
+        "x": 60,
+        "y": 84
+      },
+      {
+        "id": 565,
+        "nombre": "Serpiente",
+        "x": 70,
+        "y": 84
+      },
+      {
+        "id": 565,
+        "nombre": "Serpiente",
+        "x": 78,
+        "y": 84
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 21,
+        "y": 88
+      },
+      {
+        "id": 514,
+        "nombre": "Serpiente de Anthares",
+        "x": 37,
+        "y": 89
+      }
+    ],
+    "salidas": [
+      {
+        "mapa": 199,
+        "nombre": "Cueva de la Ladera",
+        "casillas": 3
+      },
+      {
+        "mapa": 279,
+        "nombre": "Ciudad del Totem",
+        "casillas": 79
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa277.inf"
+  },
+  {
+    "id": 279,
+    "nombre": "Ciudad del Totem",
+    "zona": "CIUDAD",
+    "terreno": "BOSQUE",
+    "mp3": 10,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa279.dat",
+    "personajes": [
+      {
+        "id": 14,
+        "nombre": "Lilith",
+        "x": 39,
+        "y": 22
+      },
+      {
+        "id": 15,
+        "nombre": "Thorkis",
+        "x": 35,
+        "y": 25
+      },
+      {
+        "id": 24,
+        "nombre": "Banquero",
+        "x": 53,
+        "y": 26
+      },
+      {
+        "id": 80,
+        "nombre": "Mercader",
+        "x": 35,
+        "y": 43
+      },
+      {
+        "id": 5,
+        "nombre": "Sacerdote",
+        "x": 54,
+        "y": 43
+      }
+    ],
+    "salidas": [
+      {
+        "mapa": 277,
+        "nombre": "Ciudad del Totem",
+        "casillas": 79
+      },
+      {
+        "mapa": 292,
+        "nombre": "Catacumbas Interciudades",
+        "casillas": 2
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa279.inf"
+  },
+  {
+    "id": 286,
+    "nombre": "Ciudad de Nemahuak",
+    "zona": "DUNGEON",
+    "terreno": "BOSQUE",
+    "mp3": 1,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa286.dat",
+    "personajes": [
+      {
+        "id": 643,
+        "nombre": "Clerigo Tutor I",
+        "x": 69,
+        "y": 21
+      },
+      {
+        "id": 631,
+        "nombre": "Cazador tutor I",
+        "x": 21,
+        "y": 22
+      },
+      {
+        "id": 629,
+        "nombre": "Guerrero tutor I",
+        "x": 29,
+        "y": 22
+      },
+      {
+        "id": 630,
+        "nombre": "Guerrero tutor II",
+        "x": 32,
+        "y": 22
+      },
+      {
+        "id": 647,
+        "nombre": "Paladin Tutor I",
+        "x": 38,
+        "y": 22
+      },
+      {
+        "id": 648,
+        "nombre": "Paladin Tutor II",
+        "x": 40,
+        "y": 22
+      },
+      {
+        "id": 639,
+        "nombre": "Mago tutor I",
+        "x": 59,
+        "y": 22
+      },
+      {
+        "id": 640,
+        "nombre": "Mago tutor II",
+        "x": 63,
+        "y": 22
+      },
+      {
+        "id": 644,
+        "nombre": "Clerigo Tutor II",
+        "x": 71,
+        "y": 22
+      },
+      {
+        "id": 641,
+        "nombre": "Bardo Tutor I",
+        "x": 77,
+        "y": 22
+      },
+      {
+        "id": 632,
+        "nombre": "Cazador tutor II",
+        "x": 23,
+        "y": 23
+      },
+      {
+        "id": 642,
+        "nombre": "Bardo Tutor II",
+        "x": 80,
+        "y": 23
+      },
+      {
+        "id": 154,
+        "nombre": "Lilith (Vende Pociones newbie)",
+        "x": 73,
+        "y": 37
+      },
+      {
+        "id": 155,
+        "nombre": "Armaduras Newbie",
+        "x": 21,
+        "y": 38
+      },
+      {
+        "id": 156,
+        "nombre": "Armas Newbie",
+        "x": 28,
+        "y": 38
+      },
+      {
+        "id": 157,
+        "nombre": "Magia Newbie",
+        "x": 80,
+        "y": 38
+      },
+      {
+        "id": 149,
+        "nombre": "Guardia Infernal",
+        "x": 40,
+        "y": 50
+      },
+      {
+        "id": 5,
+        "nombre": "Sacerdote",
+        "x": 49,
+        "y": 50
+      },
+      {
+        "id": 24,
+        "nombre": "Banquero",
+        "x": 55,
+        "y": 50
+      },
+      {
+        "id": 148,
+        "nombre": "Guardia Imperial",
+        "x": 60,
+        "y": 50
+      },
+      {
+        "id": 633,
+        "nombre": "Pirata tutor I",
+        "x": 20,
+        "y": 61
+      },
+      {
+        "id": 634,
+        "nombre": "Pirata tutor II",
+        "x": 23,
+        "y": 61
+      },
+      {
+        "id": 645,
+        "nombre": "Druida Tutor I",
+        "x": 27,
+        "y": 61
+      },
+      {
+        "id": 646,
+        "nombre": "Druida Tutor II",
+        "x": 30,
+        "y": 61
+      },
+      {
+        "id": 652,
+        "nombre": "Minero Tutor",
+        "x": 72,
+        "y": 61
+      },
+      {
+        "id": 651,
+        "nombre": "Herrero Tutor",
+        "x": 81,
+        "y": 62
+      },
+      {
+        "id": 656,
+        "nombre": "Trabajador Tutor I",
+        "x": 70,
+        "y": 70
+      },
+      {
+        "id": 657,
+        "nombre": "Trabajador Tutor II",
+        "x": 74,
+        "y": 70
+      },
+      {
+        "id": 924,
+        "nombre": "Mark [Quest 1]",
+        "x": 47,
+        "y": 76
+      },
+      {
+        "id": 637,
+        "nombre": "Ladron tutor I",
+        "x": 32,
+        "y": 77
+      },
+      {
+        "id": 635,
+        "nombre": "Bandido tutor I",
+        "x": 26,
+        "y": 78
+      },
+      {
+        "id": 636,
+        "nombre": "Bandido tutor II",
+        "x": 29,
+        "y": 78
+      },
+      {
+        "id": 638,
+        "nombre": "Ladron tutor II",
+        "x": 36,
+        "y": 78
+      },
+      {
+        "id": 654,
+        "nombre": "Talador Tutor",
+        "x": 59,
+        "y": 78
+      },
+      {
+        "id": 655,
+        "nombre": "Pescador Tutor",
+        "x": 72,
+        "y": 78
+      },
+      {
+        "id": 653,
+        "nombre": "Carpintero Tutor",
+        "x": 77,
+        "y": 78
+      },
+      {
+        "id": 649,
+        "nombre": "Asesino Tutor I",
+        "x": 20,
+        "y": 79
+      },
+      {
+        "id": 650,
+        "nombre": "Asesino Tutor II",
+        "x": 23,
+        "y": 79
+      }
+    ],
+    "salidas": [
+      {
+        "mapa": 1,
+        "nombre": "Ciudad de Ullathorpe",
+        "casillas": 1
+      },
+      {
+        "mapa": 34,
+        "nombre": "Ciudad de Nix",
+        "casillas": 1
+      },
+      {
+        "mapa": 59,
+        "nombre": "Ciudad de Banderbill",
+        "casillas": 1
+      },
+      {
+        "mapa": 62,
+        "nombre": "Ciudad de Lindos",
+        "casillas": 1
+      },
+      {
+        "mapa": 151,
+        "nombre": "Ciudad de Arkhein",
+        "casillas": 1
+      },
+      {
+        "mapa": 168,
+        "nombre": "Dungeon Newbie",
+        "casillas": 2
+      },
+      {
+        "mapa": 196,
+        "nombre": "Ciudad de Arghal",
+        "casillas": 1
+      },
+      {
+        "mapa": 287,
+        "nombre": "Bosque de Taurgul",
+        "casillas": 74
+      },
+      {
+        "mapa": 288,
+        "nombre": "Bosque de Eatempa",
+        "casillas": 80
+      },
+      {
+        "mapa": 289,
+        "nombre": "Desierto de Urdor",
+        "casillas": 80
+      },
+      {
+        "mapa": 290,
+        "nombre": "Ruinas de Kal…oli",
+        "casillas": 74
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa286.inf"
+  },
+  {
+    "id": 296,
+    "nombre": "Ciudad de Gotland",
+    "zona": "CIUDAD",
+    "terreno": "NIEVE",
+    "mp3": 31,
+    "origen": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa296.dat",
+    "personajes": [
+      {
+        "id": 80,
+        "nombre": "Mercader",
+        "x": 49,
+        "y": 21
+      },
+      {
+        "id": 160,
+        "nombre": "Mario [Vendedor Monturas]",
+        "x": 29,
+        "y": 22
+      },
+      {
+        "id": 8,
+        "nombre": "Thorkis",
+        "x": 42,
+        "y": 22
+      },
+      {
+        "id": 41,
+        "nombre": "Pescador",
+        "x": 63,
+        "y": 22
+      },
+      {
+        "id": 33,
+        "nombre": "Talador",
+        "x": 75,
+        "y": 22
+      },
+      {
+        "id": 44,
+        "nombre": "Carpintero",
+        "x": 76,
+        "y": 22
+      },
+      {
+        "id": 116,
+        "nombre": "Armaduras",
+        "x": 26,
+        "y": 36
+      },
+      {
+        "id": 112,
+        "nombre": "Herrero",
+        "x": 41,
+        "y": 36
+      },
+      {
+        "id": 12,
+        "nombre": "Sastre",
+        "x": 64,
+        "y": 36
+      },
+      {
+        "id": 109,
+        "nombre": "Sastre",
+        "x": 65,
+        "y": 36
+      },
+      {
+        "id": 110,
+        "nombre": "Sastre",
+        "x": 66,
+        "y": 36
+      },
+      {
+        "id": 117,
+        "nombre": "Sastre",
+        "x": 67,
+        "y": 36
+      },
+      {
+        "id": 14,
+        "nombre": "Lilith",
+        "x": 76,
+        "y": 36
+      },
+      {
+        "id": 169,
+        "nombre": "Gobernador de Ciudad Gotland",
+        "x": 50,
+        "y": 53
+      },
+      {
+        "id": 5,
+        "nombre": "Sacerdote",
+        "x": 43,
+        "y": 68
+      },
+      {
+        "id": 24,
+        "nombre": "Banquero",
+        "x": 65,
+        "y": 69
+      },
+      {
+        "id": 927,
+        "nombre": "Zhireles [Quest 11]",
+        "x": 48,
+        "y": 80
+      }
+    ],
+    "salidas": [
+      {
+        "mapa": 131,
+        "nombre": "Mar Nordico",
+        "casillas": 69
+      },
+      {
+        "mapa": 295,
+        "nombre": "Reino Helado",
+        "casillas": 73
+      },
+      {
+        "mapa": 297,
+        "nombre": "Reino Helado",
+        "casillas": 74
+      }
+    ],
+    "posiciones": "https://github.com/ao-libre/ao-server/blob/ca6ad7ff428a585475373474ec5640eabe05961b/Mundos/Alkon/Mapa296.inf"
+  }
+]

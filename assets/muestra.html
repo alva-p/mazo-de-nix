@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muestra de arte · Tres Estandartes</title>
+<style>
+  :root{color-scheme:dark;--bg:#14201f;--card:#1d2c2a;--ink:#e9e1cf;--dim:#a99f8a}
+  body{margin:0;padding:24px;background:var(--bg);color:var(--ink);font:15px/1.4 Georgia,serif}
+  h1{margin:0 0 4px}h2{margin:32px 0 12px;border-bottom:1px solid #ffffff22;padding-bottom:6px}
+  p.note{color:var(--dim);margin:0 0 8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+  .hero{background:var(--card);border-radius:10px;padding:12px;text-align:center}
+  .hero img{width:167px;height:210px;border-radius:6px}
+  .hero b{display:block;font-size:18px;margin-top:6px}
+  .tag{font-size:13px;color:var(--dim)}
+  .sprites{display:flex;justify-content:center;gap:4px;min-height:144px;align-items:end;margin-top:8px}
+  .walk{width:128px;height:144px;background-size:768px 144px;image-rendering:pixelated;animation:walk .8s steps(6) infinite}
+  @keyframes walk{to{background-position:-768px 0}}
+  .missing{color:#d9a35b;font-size:13px;align-self:center}
+  .fx{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .fx div{background:#0b1110;border-radius:10px;padding:12px;text-align:center}
+  .fx i{display:block;margin:0 auto 8px;animation:fx var(--t) steps(var(--n)) infinite}
+  @keyframes fx{to{background-position:calc(-1 * var(--w)) 0}}
+  @media (prefers-reduced-motion:reduce){.walk,.fx i{animation:none}}
+</style>
+</head>
+<body>
+<h1>Muestra de arte</h1>
+<p class="note">Retratos (167 × 210), tiras de caminata (6 cuadros de 64 × 72, a 2×) y efectos de hechizo. Todo sale de Argentum Online Libre (AGPL-3.0).</p>
+
+<h2>Las seis clases</h2>
+<div class="grid" id="heroes"></div>
+
+<h2>Efectos de hechizo</h2>
+<div class="fx" id="fx"></div>
+
+<script>
+// Muestra descartable: en la etapa 6 todo esto pasa por assets/manifest.json.
+const heroes=[
+  ['paladin','Paladín','Enano','Acero','enano'],
+  ['guerrero','Guerrero','Enano (antes Orco)','Acero','enano'],
+  ['clerigo','Clérigo','Humano','Fe',null],
+  ['asesino','Asesino','Elfo oscuro','Sombra',null],
+  ['druida','Druida','Elfo','Sombra','elfo'],
+  ['mago','Mago','Gnomo','Arcana','gnomo'],
+];
+document.getElementById('heroes').innerHTML=heroes.map(([id,n,race,school,strip])=>
+  `<div class="hero"><img src="${id}.jpg" alt="Retrato de ${n}"><b>${n}</b><span class="tag">${race} · ${school}</span>
+   <div class="sprites">${strip
+     ?['you','foe'].map(s=>`<span class="walk" role="img" aria-label="${n} caminando (${s==='you'?'tu lado':'rival'})" style="background-image:url(campo/${id}-${strip}-${s}-0.png)"></span>`).join('')
+     :'<span class="missing">Falta preparar la tira de caminata</span>'}</div></div>`).join('');
+
+// [archivo, nombre, ancho de cuadro, alto, cuadros]
+const fx=[
+  ['fx-11','Descarga eléctrica',128,128,15],
+  ['fx-15','Dardo mágico',15,15,8],
+  ['fx-9','Efecto 9',96,96,10],
+  ['fx-12','Efecto 12',128,128,15],
+  ['fx-2','Efecto 2',32,32,3],
+  ['fx-3','Efecto 3',32,32,3],
+];
+document.getElementById('fx').innerHTML=fx.map(([f,n,w,h,k])=>{
+  const z=w<64?4:1; // los cuadros chicos se agrandan para verlos
+  return `<div><i role="img" aria-label="${n}" style="width:${w*z}px;height:${h*z}px;background:url(campo/${f}.png) 0 0/${w*k*z}px ${h*z}px;image-rendering:pixelated;--w:${w*k*z}px;--n:${k};--t:${k*70}ms"></i>${n}<br><span class="tag">${f}.png · ${k} cuadros</span></div>`}).join('');
+</script>
+</body>
+</html>
