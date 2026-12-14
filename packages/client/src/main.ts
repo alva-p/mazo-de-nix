@@ -247,7 +247,7 @@ async function endMyTurn() {
 function selectScreen() {
   S = null;
   app.innerHTML = `<section class="select">
-    <h1>Tres Estandartes</h1><p>Elegí tres héroes para tu compañía.</p>
+    <h1>Mazo de Nix</h1><p>Elegí tres héroes para tu compañía.</p>
     <div class="picks">${E.CLASS_IDS.map((id) => {
       const c = E.CLASSES[id], race = E.RULES.races[id] ?? c.race;
       return `<div class="pickwrap"><button class="pick" data-pick="${id}" aria-pressed="${picked.includes(id)}"><span class="stage">${figure(gearOf(id), 'front', E.CLASS_IDS.indexOf(id))}</span><b>${c.n}</b><small>${E.RACES[race].n} · ${E.SCHOOLS[c.school].n} · ${E.RACES[race].hp} de vida</small></button>`

@@ -35,7 +35,7 @@ async function main() {
   const total = Object.values(P).reduce((n, p) => n + Object.keys(p).length, 0);
 
   app.innerHTML = `<section class="sample">
-  <h1>Muestra de Tres Estandartes</h1>
+  <h1>Muestra de Mazo de Nix</h1>
   <p>Todo el arte y el sonido que usa el juego, leído de <code>manifest.json</code>: lo que se suma ahí aparece acá solo. Tocá una figura para verla caminar y pegar, y una carta para ver su efecto con su sonido. Gráficos y sonidos de Argentum Online Libre y aoweb (AGPL-3.0).</p>
   <nav>${['Clases', 'Equipo', 'Cartas', 'Sonidos', 'Mapas'].map((s) => `<a href="#${s.toLowerCase()}">${s}</a>`).join('')}<a href="/catalogo/index.html">Archivo completo de AO</a><a href="/">Volver al juego</a></nav>
 

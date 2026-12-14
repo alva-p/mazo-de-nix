@@ -1,4 +1,4 @@
-# Tres Estandartes · avance
+# Mazo de Nix · avance
 
 Última actualización: 14/12/2026.
 
