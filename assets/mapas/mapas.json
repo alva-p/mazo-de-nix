@@ -1,0 +1,44 @@
+[
+ {
+  "id": "ullathorpe",
+  "name": "Ullathorpe",
+  "background": "mapas/ullathorpe.webp",
+  "map": 1
+ },
+ {
+  "id": "nix",
+  "name": "Nix",
+  "background": "mapas/nix.webp",
+  "map": 34
+ },
+ {
+  "id": "muelle",
+  "name": "Muelle de Banderbill",
+  "background": "mapas/muelle.webp",
+  "map": 61
+ },
+ {
+  "id": "catacumbas",
+  "name": "Catacumbas",
+  "background": "mapas/catacumbas.webp",
+  "map": 40
+ },
+ {
+  "id": "inferno",
+  "name": "Dungeon Inferno",
+  "background": "mapas/inferno.webp",
+  "map": 184
+ },
+ {
+  "id": "veriil",
+  "name": "Dungeon Veriil",
+  "background": "mapas/veriil.webp",
+  "map": 140
+ },
+ {
+  "id": "cementerio",
+  "name": "Cementerio de Viejas Glorias",
+  "background": "mapas/cementerio.webp",
+  "map": 159
+ }
+]

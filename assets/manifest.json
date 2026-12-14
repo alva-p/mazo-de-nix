@@ -1,203 +1,612 @@
 {
-  "_doc": "Todo el arte y el sonido del juego. El código nunca nombra archivos sueltos: los pide acá. Rutas relativas a assets/. Origen y licencia: Argentum Online Libre (AGPL-3.0), ver Creditos-AO.txt.",
-  "board": {
-    "background": "campo/plaza.webp"
+ "_doc": "Todo el arte y el sonido del juego: el código nunca nombra archivos sueltos. Rutas relativas a assets/. Generado por tools/arte/manifest.py. Origen: Argentum Online Libre y aoweb (gráficos libres, AGPL-3.0); ver Creditos-AO.txt.",
+ "view": "front",
+ "heroes": {
+  "mago": {
+   "figure": {
+    "front": "heroes/mago-front.png",
+    "you": "heroes/mago-you.png",
+    "foe": "heroes/mago-foe.png"
+   },
+   "size": [
+    80,
+    100
+   ],
+   "tile": [
+    24,
+    76
+   ],
+   "portrait": "mago.jpg"
   },
-  "heroes": {
-    "mago": {
-      "portrait": "mago.jpg",
-      "walk": {
-        "you": "campo/mago-gnomo-you-0.png",
-        "foe": "campo/mago-gnomo-foe-1.png",
-        "frame": [
-          64,
-          72
-        ],
-        "frames": 6,
-        "fps": 7
-      }
-    },
-    "clerigo": {
-      "portrait": "clerigo.jpg"
-    },
-    "guerrero": {
-      "portrait": "guerrero.jpg",
-      "walk": {
-        "you": "campo/guerrero-enano-you-0.png",
-        "foe": "campo/guerrero-enano-foe-1.png",
-        "frame": [
-          64,
-          72
-        ],
-        "frames": 6,
-        "fps": 7
-      }
-    },
-    "asesino": {
-      "portrait": "asesino.jpg"
-    },
-    "druida": {
-      "portrait": "druida.jpg",
-      "walk": {
-        "you": "campo/druida-elfo-you-0.png",
-        "foe": "campo/druida-elfo-foe-1.png",
-        "frame": [
-          64,
-          72
-        ],
-        "frames": 6,
-        "fps": 7
-      }
-    },
-    "paladin": {
-      "portrait": "paladin.jpg",
-      "walk": {
-        "you": "campo/paladin-enano-you-0.png",
-        "foe": "campo/paladin-enano-foe-1.png",
-        "frame": [
-          64,
-          72
-        ],
-        "frames": 6,
-        "fps": 7
-      }
-    }
+  "clerigo": {
+   "figure": {
+    "front": "heroes/clerigo-front.png",
+    "you": "heroes/clerigo-you.png",
+    "foe": "heroes/clerigo-foe.png"
+   },
+   "size": [
+    80,
+    100
+   ],
+   "tile": [
+    24,
+    76
+   ],
+   "portrait": "clerigo.jpg"
   },
-  "fx": {
-    "apocalipsis": {
-      "sheet": "campo/fx-13.png",
-      "frame": [
-        145,
-        145
-      ],
-      "frames": 21,
-      "fps": 18,
-      "scale": 1.6,
-      "anchor": "bottom",
-      "sound": "catalogo/sonidos/27.wav",
-      "shake": true
-    },
-    "descarga": {
-      "sheet": "campo/fx-11.png",
-      "frame": [
-        128,
-        128
-      ],
-      "frames": 15,
-      "fps": 20,
-      "scale": 1,
-      "anchor": "bottom",
-      "sound": "catalogo/sonidos/113.wav"
-    },
-    "dardo": {
-      "sheet": "campo/fx-15.png",
-      "frame": [
-        15,
-        15
-      ],
-      "frames": 8,
-      "fps": 16,
-      "scale": 4,
-      "anchor": "center",
-      "sound": "catalogo/sonidos/114.wav"
-    }
+  "guerrero": {
+   "figure": {
+    "front": "heroes/guerrero-front.png",
+    "you": "heroes/guerrero-you.png",
+    "foe": "heroes/guerrero-foe.png"
+   },
+   "size": [
+    80,
+    100
+   ],
+   "tile": [
+    24,
+    76
+   ],
+   "portrait": "guerrero.jpg"
   },
-  "cards": {
-    "apocalipsis": {
-      "fxFrame": [
-        "apocalipsis",
-        12
-      ]
-    },
-    "descarga": {
-      "fxFrame": [
-        "descarga",
-        6
-      ]
-    },
-    "dardo": {
-      "icon": "16057.png"
-    },
-    "chispa": {
-      "icon": "16057.png"
-    },
-    "tormenta": {
-      "icon": "16057.png"
-    },
-    "paralizar": {
-      "icon": "25060.png"
-    },
-    "contrahechizo": {
-      "icon": "25060.png"
-    },
-    "curarHeridas": {
-      "icon": "25016.png"
-    },
-    "resucitar": {
-      "icon": "25016.png"
-    },
-    "luz": {
-      "icon": "25016.png"
-    },
-    "bendicion": {
-      "icon": "16004.png"
-    },
-    "plegaria": {
-      "icon": "16004.png"
-    },
-    "tajo": {
-      "icon": "16052.png"
-    },
-    "embestida": {
-      "icon": "20013.png"
-    },
-    "martillo": {
-      "icon": "16051.png"
-    },
-    "grito": {
-      "icon": "20011.png"
-    },
-    "pomo": {
-      "icon": "16055.png"
-    },
-    "flecha": {
-      "icon": "25068.png"
-    },
-    "apunalar": {
-      "icon": "25068.png"
-    },
-    "invisibilidad": {
-      "icon": "25068.png"
-    },
-    "emboscada": {
-      "icon": "16052.png"
-    },
-    "corteProfundo": {
-      "icon": "25068.png"
-    },
-    "enredadera": {
-      "icon": "16000.png"
-    },
-    "nube": {
-      "icon": "16000.png"
-    },
-    "curarVeneno": {
-      "icon": "16000.png"
-    },
-    "trampaEspinas": {
-      "icon": "16000.png"
-    },
-    "juramento": {
-      "icon": "20010.png"
-    },
-    "golpeSagrado": {
-      "icon": "16055.png"
-    },
-    "removerParalisis": {
-      "icon": "20010.png"
-    },
-    "ultimoAliento": {
-      "icon": "20010.png"
-    }
+  "asesino": {
+   "figure": {
+    "front": "heroes/asesino-front.png",
+    "you": "heroes/asesino-you.png",
+    "foe": "heroes/asesino-foe.png"
+   },
+   "size": [
+    80,
+    100
+   ],
+   "tile": [
+    24,
+    76
+   ],
+   "portrait": "asesino.jpg"
+  },
+  "druida": {
+   "figure": {
+    "front": "heroes/druida-front.png",
+    "you": "heroes/druida-you.png",
+    "foe": "heroes/druida-foe.png"
+   },
+   "size": [
+    80,
+    100
+   ],
+   "tile": [
+    24,
+    76
+   ],
+   "portrait": "druida.jpg"
+  },
+  "paladin": {
+   "figure": {
+    "front": "heroes/paladin-front.png",
+    "you": "heroes/paladin-you.png",
+    "foe": "heroes/paladin-foe.png"
+   },
+   "size": [
+    80,
+    100
+   ],
+   "tile": [
+    24,
+    76
+   ],
+   "portrait": "paladin.jpg"
+  },
+  "fantasma": {
+   "figure": {
+    "front": "heroes/fantasma-front.png",
+    "you": "heroes/fantasma-you.png",
+    "foe": "heroes/fantasma-foe.png"
+   },
+   "size": [
+    80,
+    100
+   ],
+   "tile": [
+    24,
+    76
+   ]
   }
+ },
+ "fx": {
+  "2": {
+   "sheet": "fx/fx-2.png",
+   "frame": [
+    32,
+    32
+   ],
+   "frames": 3,
+   "fps": 23.3,
+   "offset": [
+    0,
+    -20
+   ]
+  },
+  "3": {
+   "sheet": "fx/fx-3.png",
+   "frame": [
+    32,
+    32
+   ],
+   "frames": 3,
+   "fps": 23.3,
+   "offset": [
+    0,
+    -20
+   ]
+  },
+  "7": {
+   "sheet": "fx/fx-7.png",
+   "frame": [
+    128,
+    128
+   ],
+   "frames": 15,
+   "fps": 11.8,
+   "offset": [
+    -45,
+    -70
+   ]
+  },
+  "8": {
+   "sheet": "fx/fx-8.png",
+   "frame": [
+    96,
+    128
+   ],
+   "frames": 10,
+   "fps": 11.8,
+   "offset": [
+    -32,
+    -60
+   ]
+  },
+  "9": {
+   "sheet": "fx/fx-9.png",
+   "frame": [
+    96,
+    96
+   ],
+   "frames": 10,
+   "fps": 11.8,
+   "offset": [
+    -30,
+    -50
+   ]
+  },
+  "10": {
+   "sheet": "fx/fx-10.png",
+   "frame": [
+    64,
+    64
+   ],
+   "frames": 10,
+   "fps": 11.8,
+   "offset": [
+    -15,
+    -30
+   ]
+  },
+  "11": {
+   "sheet": "fx/fx-11.png",
+   "frame": [
+    128,
+    128
+   ],
+   "frames": 15,
+   "fps": 11.8,
+   "offset": [
+    -48,
+    -90
+   ]
+  },
+  "12": {
+   "sheet": "fx/fx-12.png",
+   "frame": [
+    128,
+    128
+   ],
+   "frames": 15,
+   "fps": 11.8,
+   "offset": [
+    -49,
+    -70
+   ]
+  },
+  "13": {
+   "sheet": "fx/fx-13.png",
+   "frame": [
+    145,
+    145
+   ],
+   "frames": 21,
+   "fps": 11.8,
+   "offset": [
+    -56,
+    -110
+   ]
+  },
+  "14": {
+   "sheet": "fx/fx-14.png",
+   "frame": [
+    32,
+    32
+   ],
+   "frames": 5,
+   "fps": 14.0,
+   "offset": [
+    0,
+    -10
+   ]
+  },
+  "15": {
+   "sheet": "fx/fx-15.png",
+   "frame": [
+    15,
+    15
+   ],
+   "frames": 8,
+   "fps": 11.8,
+   "offset": [
+    8,
+    0
+   ]
+  },
+  "17": {
+   "sheet": "fx/fx-17.png",
+   "frame": [
+    84,
+    76
+   ],
+   "frames": 8,
+   "fps": 11.8,
+   "offset": [
+    -27,
+    -40
+   ]
+  },
+  "20": {
+   "sheet": "fx/fx-20.png",
+   "frame": [
+    84,
+    76
+   ],
+   "frames": 7,
+   "fps": 11.8,
+   "offset": [
+    -27,
+    -40
+   ]
+  },
+  "26": {
+   "sheet": "fx/fx-26.png",
+   "frame": [
+    96,
+    128
+   ],
+   "frames": 10,
+   "fps": 11.8,
+   "offset": [
+    -32,
+    -90
+   ]
+  },
+  "33": {
+   "sheet": "fx/fx-33.png",
+   "frame": [
+    64,
+    64
+   ],
+   "frames": 5,
+   "fps": 14.0,
+   "offset": [
+    -17,
+    -25
+   ]
+  }
+ },
+ "sounds": {
+  "swing": "catalogo/sonidos/2.wav",
+  "impacto": "catalogo/sonidos/10.wav",
+  "impacto2": "catalogo/sonidos/12.wav",
+  "muerte": "catalogo/sonidos/11.wav",
+  "escudo": "catalogo/sonidos/37.wav",
+  "sacarArma": "catalogo/sonidos/25.wav",
+  "curarSacerdote": "catalogo/sonidos/214.wav",
+  "resucitarSacerdote": "catalogo/sonidos/213.wav"
+ },
+ "cards": {
+  "dardo": {
+   "on": "target",
+   "fx": "15",
+   "sound": "catalogo/sonidos/114.wav",
+   "art": {
+    "icon": "16057.png"
+   }
+  },
+  "descarga": {
+   "on": "target",
+   "fx": "11",
+   "sound": "catalogo/sonidos/113.wav",
+   "art": {
+    "fx": "11",
+    "frame": 7
+   }
+  },
+  "paralizar": {
+   "on": "target",
+   "fx": "8",
+   "sound": "catalogo/sonidos/16.wav",
+   "art": {
+    "fx": "8",
+    "frame": 5
+   }
+  },
+  "apocalipsis": {
+   "on": "target",
+   "shake": true,
+   "fx": "13",
+   "sound": "catalogo/sonidos/27.wav",
+   "art": {
+    "fx": "13",
+    "frame": 12
+   }
+  },
+  "tormenta": {
+   "on": "foes",
+   "fx": "7",
+   "sound": "catalogo/sonidos/69.wav",
+   "art": {
+    "fx": "7",
+    "frame": 8
+   }
+  },
+  "chispa": {
+   "on": "target",
+   "fx": "10",
+   "sound": "catalogo/sonidos/111.wav",
+   "art": {
+    "fx": "10",
+    "frame": 4
+   }
+  },
+  "contrahechizo": {
+   "on": "trigger",
+   "fx": "3",
+   "sound": "catalogo/sonidos/16.wav",
+   "art": {
+    "icon": "25060.png"
+   }
+  },
+  "curarHeridas": {
+   "on": "target",
+   "fx": "9",
+   "sound": "catalogo/sonidos/18.wav",
+   "art": {
+    "fx": "9",
+    "frame": 5
+   }
+  },
+  "resucitar": {
+   "on": "target",
+   "fx": "9",
+   "sound": "catalogo/sonidos/20.wav",
+   "art": {
+    "fx": "9",
+    "frame": 7
+   }
+  },
+  "luz": {
+   "on": "target",
+   "fx": "33",
+   "sound": "catalogo/sonidos/19.wav",
+   "art": {
+    "icon": "25016.png"
+   }
+  },
+  "bendicion": {
+   "on": "target",
+   "fx": "20",
+   "sound": "catalogo/sonidos/17.wav",
+   "art": {
+    "fx": "20",
+    "frame": 3
+   }
+  },
+  "plegaria": {
+   "on": "target",
+   "fx": "9",
+   "sound": "catalogo/sonidos/110.wav",
+   "art": {
+    "icon": "16004.png"
+   }
+  },
+  "removerParalisis": {
+   "on": "target",
+   "fx": "2",
+   "sound": "catalogo/sonidos/110.wav",
+   "art": {
+    "icon": "20010.png"
+   }
+  },
+  "curarVeneno": {
+   "on": "target",
+   "fx": "2",
+   "sound": "catalogo/sonidos/16.wav",
+   "art": {
+    "icon": "16000.png"
+   }
+  },
+  "nube": {
+   "on": "foes",
+   "fx": "3",
+   "sound": "catalogo/sonidos/16.wav",
+   "art": {
+    "fx": "3",
+    "frame": 1
+   }
+  },
+  "enredadera": {
+   "on": "target",
+   "fx": "12",
+   "sound": "catalogo/sonidos/16.wav",
+   "art": {
+    "fx": "12",
+    "frame": 8
+   }
+  },
+  "trampaEspinas": {
+   "on": "trigger",
+   "fx": "12",
+   "sound": "catalogo/sonidos/16.wav",
+   "art": {
+    "fx": "12",
+    "frame": 10
+   }
+  },
+  "invisibilidad": {
+   "on": "self",
+   "sound": "catalogo/sonidos/16.wav",
+   "art": {
+    "icon": "25068.png"
+   }
+  },
+  "flecha": {
+   "on": "target",
+   "fx": "14",
+   "sound": "catalogo/sonidos/10.wav",
+   "art": {
+    "icon": "25068.png"
+   }
+  },
+  "juramento": {
+   "on": "self",
+   "fx": "17",
+   "sound": "catalogo/sonidos/37.wav",
+   "art": {
+    "icon": "20010.png"
+   }
+  },
+  "grito": {
+   "on": "allies",
+   "fx": "17",
+   "sound": "catalogo/sonidos/112.wav",
+   "art": {
+    "fx": "17",
+    "frame": 4
+   }
+  },
+  "ultimoAliento": {
+   "on": "trigger",
+   "fx": "20",
+   "sound": "catalogo/sonidos/213.wav",
+   "art": {
+    "icon": "20010.png"
+   }
+  },
+  "tajo": {
+   "melee": true,
+   "art": {
+    "icon": "16052.png"
+   }
+  },
+  "embestida": {
+   "melee": true,
+   "art": {
+    "icon": "20013.png"
+   }
+  },
+  "martillo": {
+   "melee": true,
+   "art": {
+    "icon": "16051.png"
+   }
+  },
+  "pomo": {
+   "melee": true,
+   "art": {
+    "icon": "16055.png"
+   }
+  },
+  "apunalar": {
+   "melee": true,
+   "hit": "impacto2",
+   "art": {
+    "icon": "25068.png"
+   }
+  },
+  "emboscada": {
+   "melee": true,
+   "hit": "impacto2",
+   "art": {
+    "icon": "16052.png"
+   }
+  },
+  "corteProfundo": {
+   "melee": true,
+   "hit": "impacto2",
+   "art": {
+    "icon": "25068.png"
+   }
+  },
+  "golpeSagrado": {
+   "melee": true,
+   "on": "self",
+   "fx": "9",
+   "sound": "catalogo/sonidos/18.wav",
+   "art": {
+    "icon": "16055.png"
+   }
+  }
+ },
+ "maps": [
+  {
+   "id": "ullathorpe",
+   "name": "Ullathorpe",
+   "background": "mapas/ullathorpe.webp",
+   "map": 1
+  },
+  {
+   "id": "nix",
+   "name": "Nix",
+   "background": "mapas/nix.webp",
+   "map": 34
+  },
+  {
+   "id": "muelle",
+   "name": "Muelle de Banderbill",
+   "background": "mapas/muelle.webp",
+   "map": 61
+  },
+  {
+   "id": "catacumbas",
+   "name": "Catacumbas",
+   "background": "mapas/catacumbas.webp",
+   "map": 40
+  },
+  {
+   "id": "inferno",
+   "name": "Dungeon Inferno",
+   "background": "mapas/inferno.webp",
+   "map": 184
+  },
+  {
+   "id": "veriil",
+   "name": "Dungeon Veriil",
+   "background": "mapas/veriil.webp",
+   "map": 140
+  },
+  {
+   "id": "cementerio",
+   "name": "Cementerio de Viejas Glorias",
+   "background": "mapas/cementerio.webp",
+   "map": 159
+  }
+ ]
 }
