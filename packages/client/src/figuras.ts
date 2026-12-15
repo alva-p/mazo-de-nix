@@ -67,7 +67,8 @@ export function cardFace(c: CardInfo, cost = c.cost, owner = '', schoolName = ''
   const stats = [c.dmg && `<i class="dmg" title="Daño">${c.dmg}</i>`, c.shield && `<i class="sh" title="Escudo">${c.shield}</i>`, c.heal && `<i class="heal" title="Curación">${c.heal}</i>`].filter(Boolean).join('');
   const text = c.text.replace(/^Preparada\. /, '').replace(KEYWORDS, '<em>$1</em>');
   const tag = c.prep ? 'Preparada' : c.melee ? 'Cuerpo a cuerpo' : schoolName;  // la escuela ya la dice el color
-  return `<span class="face"><span class="art" style="--map:url(${M.maps.find((m) => m.id === SCHOOL_MAP[c.school])?.background ?? ''})">${cardArt(c.id)}</span>
+  // url() dentro de una variable de CSS va con ruta absoluta: el navegador la resuelve contra el .css, que en producción está en /assets/
+  return `<span class="face"><span class="art" style="--map:url(/${M.maps.find((m) => m.id === SCHOOL_MAP[c.school])?.background ?? ''})">${cardArt(c.id)}</span>
     <b class="name">${c.n}</b><small class="text"><span>${text}</span></small><span class="tag">${tag}</span></span>
     <span class="cost${cost < c.cost ? ' cheap' : ''}">${cost}</span>${owner ? `<span class="owner">${owner}</span>` : ''}<span class="stats">${stats}</span>`;
 }

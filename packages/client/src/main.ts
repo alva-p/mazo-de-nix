@@ -290,7 +290,7 @@ function selectScreen() {
     }).join('')}</div>
     <h2>Campo de batalla</h2>
     <div class="maps"><button class="map azar" data-map="azar" aria-pressed="${mapPick === 'azar'}"><span>?</span><b>Al azar</b></button>${M.maps.map((m) =>
-      `<button class="map" data-map="${m.id}" aria-pressed="${mapPick === m.id}" style="--bg:url(${m.background})"><span></span><b>${m.name}</b></button>`).join('')}</div>
+      `<button class="map" data-map="${m.id}" aria-pressed="${mapPick === m.id}" style="--bg:url(/${m.background})"><span></span><b>${m.name}</b></button>`).join('')}</div>
     <div class="row"><button id="play" class="primary" ${picked.length === 3 ? '' : 'disabled'}>Jugar contra la máquina</button>
     <button id="demo">Probar Apocalipsis</button></div>
     <p class="credits">Gráficos y sonidos de <a href="https://github.com/ao-libre" target="_blank" rel="noopener">Argentum Online Libre</a> (AGPL-3.0). <a href="/muestra.html">Todo el arte y los sonidos</a>.</p>
@@ -343,7 +343,7 @@ function render() {
   const sel = selected != null ? P.hand.find((c) => c.uid === selected) : undefined;
   const targets = sel ? E.targetsFor(S, ME, sel) : [];
   const mine = S.turn === ME && !busy && !S.over;
-  app.innerHTML = `<div class="board" style="--bg:url(${field.background})">
+  app.innerHTML = `<div class="board" style="--bg:url(/${field.background})">
     <header class="top">
       <span class="round">Ronda <b>${S.round}</b>${S.rules.bleedFrom && S.round >= S.rules.bleedFrom ? ' <em>Sangrado</em>' : ''}</span>
       <span class="turn ${mine ? 'mine' : ''}">${S.over ? 'Fin' : S.turn === ME ? 'Tu turno' : 'Turno del rival'}</span>
