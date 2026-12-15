@@ -149,8 +149,9 @@ function fxTargets(on: CardArt['on'], cast: Extract<E.GameEvent, { t: 'cast' }>,
 function float(id: string, text: string, kind: string, delay = 0) {
   const el = heroEl(id); if (!el) return;
   const r = el.getBoundingClientRect(), d = document.createElement('div');
-  d.className = `float ${kind}`; d.textContent = text;
-  Object.assign(d.style, { left: r.left + r.width / 2 + 'px', top: r.top + r.height * .3 + 'px', animationDelay: delay + 'ms' });
+  const n = fxLayer.querySelectorAll(`[data-for="${id}"]`).length; // varios a la vez sobre el mismo héroe: uno debajo del otro
+  d.className = `float ${kind}`; d.textContent = text; d.dataset.for = id;
+  Object.assign(d.style, { left: r.left + r.width / 2 + 'px', top: r.top + r.height * .3 + n * 24 + 'px', animationDelay: delay + 'ms' });
   fxLayer.append(d); setTimeout(() => d.remove(), 1400 + delay);
 }
 
