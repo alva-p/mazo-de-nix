@@ -1,4 +1,4 @@
-// Etapa 5: Fantasma a lo Axie (vidas que se gastan jugando y recibiendo ataques), críticos por clase y bloqueo con escudo.
+// Etapa 5: Fantasma a lo Axie, críticos por clase (el cuerpo a cuerpo deja Herido), bloqueo con escudo y contras del Veneno.
 import { describe, expect, it } from 'vitest';
 import { endTurn, random, RULES, targetsFor } from '../src';
 import { h, jugar, mesa } from './helpers';
@@ -68,6 +68,17 @@ describe('críticos', () => {
     jugar(T, 'p2', 'tajo', 'e0');
     expect(h(T, 'e0').hp).toBe(380 - 67);
   });
+  it('el crítico cuerpo a cuerpo deja Herido; el de un hechizo, no', () => {
+    const S = mesa(undefined, undefined, RULES); S.rng = seedFor(.12, true);
+    jugar(S, 'p2', 'tajo', 'e0');
+    expect(h(S, 'e0').st.wound).toBe(1);
+    const T = mesa(undefined, undefined, RULES); T.rng = seedFor(.12, false);
+    jugar(T, 'p2', 'tajo', 'e0');
+    expect(h(T, 'e0').st.wound).toBeUndefined();
+    const U = mesa(undefined, undefined, RULES); U.rng = seedFor(.06, true);
+    const ev = jugar(U, 'p0', 'dardo', 'e0');
+    expect([ev.find((e) => e.t === 'cast'), h(U, 'e0').st.wound]).toEqual([expect.objectContaining({ crit: 1 }), undefined]);
+  });
   it('×1,5 a la curación', () => {
     const S = mesa(undefined, undefined, RULES); S.rng = seedFor(.06, true); h(S, 'p0').hp = 50;
     jugar(S, 'p1', 'curarHeridas', 'p0'); // (100 + 30 por estar bajo) × 1,5
@@ -93,5 +104,17 @@ describe('bloqueo con escudo', () => {
     const S = sinCrit(), r = S.rng;
     jugar(S, 'p0', 'dardo', 'e2'); jugar(S, 'p2', 'tajo', 'e0');
     expect(S.rng).toBe(r);
+  });
+});
+
+describe('contras del Veneno', () => {
+  it('Plegaria y Remover parálisis también sacan el Veneno (+10 por pila)', () => {
+    const S = sinCrit();
+    Object.assign(h(S, 'p0'), { hp: 200, st: { poison: 3, para: 1 } });
+    jugar(S, 'p1', 'plegaria', 'p0');
+    expect([h(S, 'p0').st, h(S, 'p0').hp]).toEqual([{}, 250]); // 20 de Plegaria + 30 por las 3 pilas
+    Object.assign(h(S, 'e1'), { st: { poison: 2 } }); S.turn = 'e';
+    jugar(S, 'e2', 'removerParalisis', 'e1');
+    expect(h(S, 'e1').st.poison).toBeUndefined();
   });
 });

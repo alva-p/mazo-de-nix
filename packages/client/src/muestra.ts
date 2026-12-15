@@ -42,7 +42,7 @@ async function main() {
       fig({ ...M.heroes[c].default, [s]: n }, 'front', 1.6, s === 'cabeza' ? `Cara ${i + 1}` : P[s][n].n)).join('')}</div>`).join('')}</details>`).join('')}
 
   <h2 id="cartas">Cartas <small>${Object.keys(M.cards).length}, con su dibujo, su efecto y su sonido de AO</small></h2>
-  <div class="mrow">${Object.entries(M.cards).map(([id, c]) => { const d = E.CARD[id], cls = E.CLASS_IDS.find((k) => E.classCards(E.RULES, k).includes(id))!;
+  <div class="mrow">${Object.entries(M.cards).map(([id, c]) => { const d = E.cardOf({ rules: E.RULES } as E.State, id), cls = E.CLASS_IDS.find((k) => E.classCards(E.RULES, k).includes(id))!;
     return `<div class="mcard" data-card="${id}"><button class="card s-${d.school} r-${d.rar}" title="${E.CLASSES[cls].n}">${cardFace(d, d.cost, figure(M.heroes[cls].default, 'front', 0, .8), E.SCHOOLS[d.school].n)}</button>
     <span class="fxbox">${c.fx ? fxStrip(c.fx, 110) : c.melee ? '<em>⚔ cuerpo a cuerpo</em>' : ''}</span><small>${[E.CLASSES[cls].n, c.fx && `efecto ${c.fx}`, c.sound && 'con sonido', c.melee && 'golpe'].filter(Boolean).join(' · ')}</small></div>`; }).join('')}</div>
 

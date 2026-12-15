@@ -112,6 +112,8 @@ export interface Rules {
   lastStand: boolean; lastStandCut: number;
   /** críticos con la chance de cada clase */
   crits: boolean; critMult: number;
+  /** un crítico cuerpo a cuerpo deja Herido (cura 50 % menos): la contra de la curación para los que pegan */
+  critWound: boolean;
   /** bloqueo con escudo (CLASSES.block) */
   blocks: boolean; blockCut: number;
   /** cambia la raza de una clase */
@@ -123,7 +125,7 @@ export interface Rules {
 export const PROTO_RULES: Rules = {
   startMana: 3, manaPerTurn: 3, maxMana: 10, firstDraw: 5, draw: 4, maxHand: 10, ghostTurns: 2, maxRounds: 20, poisonPerStack: 6,
   firstMana: 3, firstHand: 5, bleedFrom: 0, bleedBase: 20, bleedStep: 10, extraCards: false, prepCards: false, maxPrepared: 2, races: {}, cardMods: {},
-  lastStand: false, lastStandCut: .2, crits: false, critMult: 1.5, blocks: false, blockCut: .5,
+  lastStand: false, lastStandCut: .2, crits: false, critMult: 1.5, critWound: false, blocks: false, blockCut: .5,
 };
 /** Reglas actuales del juego. */
 export const RULES: Rules = {
@@ -131,7 +133,7 @@ export const RULES: Rules = {
   // los dos arrancan con 3 de maná y 5 cartas, como el prototipo; quién empieza sale de piedra, papel o tijera (docs/sim/09)
   bleedFrom: 10, bleedStep: 20, // como la luna de sangre de Axie: así la curación no estira la partida (docs/sim/11)
   extraCards: true, prepCards: true,
-  lastStand: true, crits: true, blocks: true,
+  lastStand: true, crits: true, critWound: true, blocks: true,
   races: { guerrero: 'enano', paladin: 'humano' },
   cardMods: {
     apunalar: { fx: { bonusActed: .3 }, text: '+30 % de daño si el objetivo jugó una carta en su último turno.' },
@@ -143,5 +145,8 @@ export const RULES: Rules = {
     curarHeridas: { heal: 100 },
     flecha: { fx: { poison: 2 }, text: 'Aplica 2 de Veneno.' },
     emboscada: { dmg: 90 },
+    // el Veneno no tenía más contra que el Druida, que es el que envenena (docs/sim/12-contras.md)
+    plegaria: { fx: { cleanseCC: 1, cleansePoison: 10 }, text: 'Cura 20 y quita Parálisis, Inmovilizado y Veneno a un aliado (+10 por pila).' },
+    removerParalisis: { fx: { cleanseCC: 1, cleansePoison: 10 }, text: 'Quita Parálisis, Inmovilizado y Veneno de un aliado (+10 de vida por pila de Veneno).' },
   },
 };

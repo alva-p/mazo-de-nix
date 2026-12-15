@@ -301,7 +301,7 @@ export function playCard(S: State, side: Side, uid: number, targetId?: string | 
       if (fx.poison) { f.st.poison = (f.st.poison || 0) + fx.poison; ev.push({ t: 'status', id: f.id, k: 'poison' }); }
       if (fx.vuln) setSt(f, 'vuln', 1, ev);
       if (fx.root) setSt(f, 'root', 1, ev);
-      if (fx.wound) setSt(f, 'wound', 1, ev);
+      if (fx.wound || (crit && card.melee && S.rules.critWound)) setSt(f, 'wound', 1, ev);
     }
     if (h.st.rally) { delete h.st.rally; ev.push({ t: 'status', id: h.id, k: 'rally' }); }
   }
