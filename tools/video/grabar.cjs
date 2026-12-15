@@ -1,41 +1,48 @@
-// Graba una partida contra el bot (Mago, Cazador y Guerrero) y anota en eventos.json en qué segundo pasa cada cosa.
-//   npm run dev -w @te/client -- --port 5199     (en otra terminal)
-//   node tools/video/grabar.cjs <carpeta> [semilla] [ancho] [alto]
+// Graba una partida armada contra el bot, con la hora de cada cuadro y de cada sonido, para armar un video con audio en sincronía.
+//   npm run dev -w @te/client -- --port 5199                     (en otra terminal)
+//   node tools/video/grabar.cjs <carpeta> <semilla> bardo,mago,guerrero "Canción de Celeridad,Golpe de pomo;Apocalipsis,Tajo"
+//   python3 tools/video/armar.py <carpeta> compartir/video.mp4
+// La semilla fija la partida (rival y mazo): probá varias hasta que la mano traiga las cartas del plan (una ronda por ";").
 // Pide playwright-core (PLAYWRIGHT=ruta si no está instalado) y Chromium (CHROME=ruta del ejecutable).
-// El webm sale un poco más lento que el reloj: segundo del video ≈ segundo de eventos.json × (duración del webm / último evento).
-// Recortes que se usaron para docs/media y compartir/ (V = el webm):
-//   GIF:  ffmpeg -ss A -to B -i V -vf "crop=840:600:400:100,fps=12,scale=520:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=3:diff_mode=rectangle" x.gif
-//   MP4:  ffmpeg -ss A -to B -i V -vf "scale=1280:720:flags=lanczos,fps=30,format=yuv420p" -c:v libx264 -crf 20 -movflags +faststart -an x.mp4
+const fs = require('fs');
 const { chromium } = require(process.env.PLAYWRIGHT ?? 'playwright-core');
-const [out, seed = '1', W = '1600', H = '900'] = process.argv.slice(2);
-const PRIO = ['Apocalipsis', 'Descarga eléctrica', 'Lluvia de flechas', 'Flecha eléctrica', 'Flecha élfica', 'Flecha certera', 'Golpe de martillo', 'Tajo', 'Dardo mágico', 'Tiro rápido', 'Embestida'];
+const [out, seed, team, plan] = process.argv.slice(2);
+const PLAN = plan.split(';').map((r) => r.split(','));
 (async () => {
-  const b = await chromium.launch({ executablePath: process.env.CHROME });
-  const ctx = await b.newContext({ viewport: { width: +W, height: +H }, recordVideo: { dir: out, size: { width: +W, height: +H } } });
-  await ctx.addInitScript((s) => { let a = s >>> 0; Math.random = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }, +seed);
-  const p = await ctx.newPage(); const T0 = Date.now(); const ev = []; const mark = (s) => ev.push([(Date.now() - T0) / 1000, s]);
-  const errs = []; p.on('pageerror', (e) => errs.push(e.message));
-  await p.goto('http://localhost:5199/'); await p.waitForSelector('[data-pick]'); mark('select'); await p.waitForTimeout(1500);
+  fs.mkdirSync(out + '/f', { recursive: true });
+  const b = await chromium.launch({ executablePath: process.env.CHROME, args: ['--autoplay-policy=no-user-gesture-required'] });
+  const ctx = await b.newContext({ viewport: { width: 1600, height: 900 } });
+  await ctx.addInitScript((s) => {
+    let a = s >>> 0; Math.random = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    localStorage.setItem('te-volumen', '0.8');
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () { (window.__snd ||= []).push([Date.now() / 1000, this.src, this.volume]); return play.call(this); };
+  }, +seed);
+  const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+  const cdp = await ctx.newCDPSession(p); const frames = []; let n = 0;
+  cdp.on('Page.screencastFrame', (f) => { const name = `f/${String(n++).padStart(5, '0')}.jpg`; fs.writeFileSync(`${out}/${name}`, Buffer.from(f.data, 'base64')); frames.push([f.metadata.timestamp, name]); cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {}); });
+  await p.goto('http://localhost:5199/'); await p.waitForSelector('[data-pick]');
   while (await p.locator('[data-pick][aria-pressed="true"]').count()) await p.locator('[data-pick][aria-pressed="true"]').first().click();
-  for (const c of ['mago', 'cazador', 'guerrero']) { await p.click(`[data-pick="${c}"]`); await p.waitForTimeout(500); }
-  await p.waitForTimeout(800); await p.click('#play'); await p.waitForSelector('.orden', { timeout: 8000 }); mark('board');
-  let last = '';
-  const poll = async () => { const l = await p.evaluate(() => [...document.querySelectorAll('.log p')].map((x) => x.textContent)); const i = l.lastIndexOf(last); for (const x of l.slice(i + 1)) mark(x); if (l.length) last = l[l.length - 1]; const fx = await p.evaluate(() => [...new Set([...document.querySelectorAll('.sheet')].map((d) => (d.style.backgroundImage.match(/fx-([a-z0-9]+)\.png/) || [])[1]).filter(Boolean))]); for (const f of fx) mark('fx ' + f); };
-  for (let r = 0; r < 20; r++) {
+  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1600, maxHeight: 900 });
+  await p.mouse.move(800, 450); await p.waitForTimeout(1500);
+  for (const c of team.split(',')) { const el = p.locator(`[data-pick="${c}"]`); await el.hover(); await p.waitForTimeout(700); await el.click(); await p.waitForTimeout(600); }
+  await p.locator('#play').hover(); await p.waitForTimeout(600); await p.click('#play'); await p.waitForSelector('.orden');
+  for (const ronda of PLAN) {
     await p.waitForFunction(() => document.querySelector('.turn')?.textContent?.includes('Elegí') || document.querySelector('.endscreen'), null, { timeout: 120000 });
-    if (await p.locator('.endscreen').count()) { mark('fin'); await p.waitForTimeout(3000); break; }
-    mark('elegir'); await p.waitForTimeout(900);
-    for (let k = 0; k < 5; k++) {
-      const hand = p.locator('.hand .card:not(.off):not(.jugada)'); if (!(await hand.count())) break;
-      let c = hand.first();
-      for (const n of PRIO) { const m = hand.filter({ hasText: n }); if (await m.count()) { c = m.first(); break; } }
-      await c.hover(); await p.waitForTimeout(350); await c.click(); await p.waitForTimeout(450);
-      const t = p.locator('.hero.target'); if (await t.count()) { const tt = t.nth((r + k) % (await t.count())); await tt.hover(); await p.waitForTimeout(300); await tt.click(); await p.waitForTimeout(400); }
+    if (await p.locator('.endscreen').count()) break;
+    await p.waitForTimeout(1500);
+    for (const name of ronda) {
+      const c = p.locator('.hand .card:not(.off):not(.jugada)').filter({ has: p.locator('.name', { hasText: new RegExp(`^${name}$`) }) }).first();
+      if (!(await c.count())) { console.log('no está en la mano (o no alcanza el maná):', name); continue; }
+      await c.hover(); await p.waitForTimeout(900); await c.click(); await p.waitForTimeout(600);
+      const t = p.locator('.hero.target'); if (await t.count()) { const tt = t.nth(Math.min(1, (await t.count()) - 1)); await tt.hover(); await p.waitForTimeout(600); await tt.click(); await p.waitForTimeout(500); }
     }
-    await p.waitForTimeout(500); await p.click('#end'); mark('resolver');
-    const t1 = Date.now();
-    while (Date.now() - t1 < 60000) { await poll(); if (await p.evaluate(() => document.querySelector('.turn')?.textContent?.includes('Elegí') || !!document.querySelector('.endscreen'))) break; await p.waitForTimeout(80); }
+    await p.locator('#end').hover(); await p.waitForTimeout(500); await p.click('#end');
+    await p.waitForFunction(() => document.querySelector('.turn')?.textContent?.includes('Elegí') || document.querySelector('.endscreen'), null, { timeout: 120000 });
   }
-  require('fs').writeFileSync(`${out}/eventos.json`, JSON.stringify({ ev, errs }, null, 0));
-  await ctx.close(); await b.close(); console.log('listo', ev.length, 'errores', errs.length);
+  await p.waitForTimeout(1200);
+  await cdp.send('Page.stopScreencast');
+  const snd = await p.evaluate(() => window.__snd || []);
+  fs.writeFileSync(`${out}/datos.json`, JSON.stringify({ frames, snd, log: await p.locator('.log p').allTextContents(), errs }));
+  await b.close(); console.log('cuadros', frames.length, 'sonidos', snd.length, 'errores', errs);
 })().catch((e) => { console.error('FALLA', e.message); process.exit(1); });
