@@ -1,0 +1,22 @@
+# El servidor no publica puertos: solo lo alcanza el túnel de Cloudflare (cloudflared), que conecta hacia afuera.
+# En Cloudflare Zero Trust → Networks → Tunnels: crear un túnel, copiar su token a .env (TUNNEL_TOKEN=...) y agregar
+# un Public Hostname (por ejemplo nix.tudominio.com) que apunte a http://servidor:8787.
+services:
+  servidor:
+    build: { context: ../.., dockerfile: packages/server/Dockerfile }
+    restart: unless-stopped
+    environment:
+      ORIGENES: ${ORIGENES:-https://mazo-de-nix.vercel.app}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    pids_limit: 100
+  tunel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?Falta TUNNEL_TOKEN en .env}
+    restart: unless-stopped
+    depends_on: [servidor]

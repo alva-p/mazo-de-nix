@@ -1,10 +1,10 @@
 /// <reference types="vite/client" />
-// Modo práctica: el motor corre en el navegador y el rival es botPlan. Todo el arte sale de /manifest.json.
+// Contra la máquina el motor corre en el navegador y el rival es botPlan; en el 1 contra 1 la partida la lleva el servidor (packages/server). Todo el arte sale de /manifest.json.
 import * as E from '@te/engine';
 import './style.css';
 import { type MapInfo, animLayers, cardFace, figure, M, setManifest, type CardArt, type Gear, type Manifest, type Slot, type View } from './figuras';
 
-const ME: E.Side = 'p', BOT: E.Side = 'e';
+let ME: E.Side = 'p', BOT: E.Side = 'e'; // en el 1 contra 1, el que se une a la sala juega del lado e
 const app = document.getElementById('app')!, fxLayer = document.getElementById('fx')!, toastEl = document.getElementById('toast')!;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
@@ -266,6 +266,7 @@ async function botTurn() {
   if (!S!.over) await myTurn();
 }
 async function play(uid: number, target: string | null) {
+  if (online) { selected = null; render(); return mandar({ a: 'jugar', uid, objetivo: target }); }
   selected = null; busy = true; render();
   try { await animate(E.playCard(S!, ME, uid, target)); }
   catch (err) { toast((err as Error).message); render(); }
@@ -273,14 +274,73 @@ async function play(uid: number, target: string | null) {
 }
 async function endMyTurn() {
   if (busy || S!.turn !== ME || S!.over) return;
+  if (online) { selected = null; return mandar({ a: 'fin' }); }
   selected = null; busy = true;
   await animate(E.endTurn(S!, ME));
   if (!S!.over) await botTurn();
 }
 
+// ---------- 1 contra 1: el servidor manda lo que cada uno puede ver y las jugadas van por POST ----------
+const SERVIDOR: string = import.meta.env.VITE_SERVIDOR ?? (import.meta.env.DEV ? 'http://localhost:8787' : '');
+let online: { code: string; token: string; es: EventSource } | null = null, rpsBox: HTMLElement | null = null;
+async function api(path: string, body: object) {
+  const r = await fetch(SERVIDOR + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({ error: 'El servidor no responde' }));
+  if (!r.ok) throw new Error(j.error);
+  return j;
+}
+const mandar = (body: object) => api(`/salas/${online!.code}`, { token: online!.token, ...body }).catch((e) => toast((e as Error).message));
+async function entrar(code?: string) {
+  try {
+    const mapa = mapPick !== 'azar' ? mapPick : M.maps[Math.floor(Math.random() * M.maps.length)].id;
+    const r = code ? await api(`/salas/${encodeURIComponent(code)}/unirse`, { team: picked }) : await api('/salas', { team: picked, mapa });
+    ME = r.lado; BOT = E.other(ME);
+    online = { code: r.code, token: r.token, es: new EventSource(`${SERVIDOR}/salas/${r.code}/eventos?token=${r.token}`) };
+    let cola = Promise.resolve();
+    online.es.onmessage = (m) => { const msg = JSON.parse(m.data); cola = cola.then(() => recibir(msg)); };
+    app.innerHTML = `<section class="select"><h1>Sala ${r.code}</h1>
+      <p>${code ? 'Entrando…' : 'Pasale este código a tu amigo para que entre desde su navegador.'}</p><div class="row"><button id="quit">Salir</button></div></section>`;
+  } catch (e) { toast((e as Error).message); }
+}
+async function recibir(m: { t: string; [k: string]: any }) {
+  if (m.t === 'estado') {
+    rpsBox?.remove(); rpsBox = null;
+    if (!S) { field = M.maps.find((x) => x.id === m.mapa) ?? M.maps[0]; log.length = 0; }
+    busy = true; S = m.S as E.State;
+    await animate(m.ev);
+    busy = false; render();
+    return;
+  }
+  if (!rpsBox) { rpsBox = document.createElement('div'); rpsBox.className = 'endscreen rps'; document.body.append(rpsBox); }
+  const box = rpsBox;
+  if (m.t === 'rps') {
+    let left: number = m.secs;
+    box.innerHTML = `<div role="dialog" aria-label="Piedra, papel o tijera"><h2>¿Quién empieza?</h2>
+      <p>Elegí en <b class="secs">${left}</b> segundos. Si no elegís, se sortea.</p>
+      <div class="hands">${E.HANDS.map((h) => `<button data-hand="${h}"><span aria-hidden="true">${HAND[h][0]}</span>${HAND[h][1]}</button>`).join('')}</div></div>`;
+    box.querySelector<HTMLElement>('[data-hand]')!.focus();
+    const timer = setInterval(() => { const s = box.querySelector('.secs'); if (!s || left <= 1) return clearInterval(timer); s.textContent = String(--left); }, 1000);
+    box.onclick = (ev) => {
+      const h = (ev.target as HTMLElement).closest<HTMLElement>('[data-hand]'); if (!h) return;
+      clearInterval(timer); box.querySelector('p')!.textContent = 'Esperando al rival…'; box.querySelector('.hands')!.remove();
+      mandar({ a: 'mano', mano: h.dataset.hand });
+    };
+  } else if (m.t === 'rpsres') {
+    const yo = HAND[m[ME] as E.Hand], el = HAND[m[BOT] as E.Hand], won = m.winner === ME;
+    box.innerHTML = `<div role="dialog" aria-live="polite"><h2>${yo[0]} contra ${el[0]}</h2>
+      <p>Vos ${yo[1].toLowerCase()}, el rival ${el[1].toLowerCase()}. ${m.winner === null ? 'Empate, otra vez.' : won ? '¡Ganaste! Elegí:' : 'Gana el rival y elige quién empieza.'}</p>
+      ${won ? '<div class="row"><button class="primary" data-go="first">Empiezo yo</button><button data-go="second">Que empiece el rival</button></div>' : ''}</div>`;
+    box.querySelector<HTMLElement>('[data-go]')?.focus();
+    box.onclick = (ev) => {
+      const g = (ev.target as HTMLElement).closest<HTMLElement>('[data-go]'); if (!g) return;
+      box.querySelector('.row')!.remove(); mandar({ a: 'orden', primero: g.dataset.go === 'first' });
+    };
+  }
+}
+
 // ---------- pantallas ----------
 function selectScreen() {
-  S = null;
+  S = null; online?.es.close(); online = null; rpsBox?.remove(); rpsBox = null; ME = 'p'; BOT = 'e';
   app.innerHTML = `<section class="select">
     <h1>Mazo de Nix</h1><p>Elegí tres héroes para tu compañía.</p>
     <div class="picks">${E.CLASS_IDS.map((id) => {
@@ -293,6 +353,8 @@ function selectScreen() {
       `<button class="map" data-map="${m.id}" aria-pressed="${mapPick === m.id}" style="--bg:url(/${m.background})"><span></span><b>${m.name}</b></button>`).join('')}</div>
     <div class="row"><button id="play" class="primary" ${picked.length === 3 ? '' : 'disabled'}>Jugar contra la máquina</button>
     <button id="demo">Probar Apocalipsis</button></div>
+    ${SERVIDOR ? `<h2>Jugar con un amigo</h2><div class="row"><button id="crear" ${picked.length === 3 ? '' : 'disabled'}>Crear sala</button>
+      <form class="unirme"><input name="code" maxlength="5" placeholder="Código" aria-label="Código de la sala" autocomplete="off"><button ${picked.length === 3 ? '' : 'disabled'}>Unirme</button></form></div>` : ''}
     <p class="credits">Gráficos y sonidos de <a href="https://github.com/ao-libre" target="_blank" rel="noopener">Argentum Online Libre</a> (AGPL-3.0). <a href="/muestra.html">Todo el arte y los sonidos</a>.</p>
   </section>${editing ? editorHTML(editing) : ''}`;
   if (editing) app.querySelector<HTMLElement>('.editor [data-slot]')?.focus();
@@ -408,6 +470,7 @@ app.addEventListener('click', (ev) => {
   if (mp) { mapPick = mp.dataset.map!; return selectScreen(); }
   if (t.closest('#play')) return void start(picked);
   if (t.closest('#demo')) return void start(['mago', 'clerigo', 'guerrero'], true);
+  if (t.closest('#crear')) return void entrar();
   if (t.closest('[data-again]') || t.closest('#quit')) return selectScreen();
   if (t.closest('#mute')) { muted = !muted; return render(); }
   if (!S) return;
@@ -426,6 +489,11 @@ app.addEventListener('click', (ev) => {
   }
   const heroBtn = t.closest<HTMLElement>('.hero.target');
   if (heroBtn && selected != null) return void play(selected, heroBtn.dataset.id!);
+});
+app.addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const code = new FormData(ev.target as HTMLFormElement).get('code')!.toString().trim().toUpperCase();
+  if (code) void entrar(code);
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && selected != null) { selected = null; render(); }

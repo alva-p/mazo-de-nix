@@ -137,6 +137,11 @@ http://localhost:5173/muestra.html muestra todo el arte y el sonido del juego: c
 - **Cartas nuevas**: marco de metal según la rareza (bronce común, plata rara, oro épica con brillo), cara teñida por escuela, ventana de arte con el fondo de un mapa (Arcana Inferno, Acero Minas, Sombra Catacumbas, Fe Ullathorpe), el efecto de AO que se anima al pasar el mouse o elegirla, gema de maná, retrato de quien la juega, daño/escudo/curación como insignias, cinta con el nombre y estados resaltados. Escalan con el tamaño de la carta (`cqw`). Las arma `cardFace` en `figuras.ts`, que usan el juego y la muestra. Los íconos de objetos de AO ahora tienen el fondo transparente.
 - **Equipo para elegir, animaciones con el arma y página de muestra** (ver "Lo visual").
 
+### Hecho el 15/12
+- **Publicado en Vercel**: https://mazo-de-nix.vercel.app (contra la máquina).
+- **1 contra 1 con salas** (`packages/server`): uno crea la sala y le pasa el código de 5 letras al otro. Piedra, papel o tijera en el servidor (si el ganador no elige en 15 s, empieza él). El servidor tiene la única copia de la partida: los jugadores mandan la jugada y el motor la valida. A cada uno le manda la partida sin la mano, las preparadas ni los mazos del rival, sin los uid de esas cartas (delatan cuál es) y sin la semilla. Salas que no se tocan en 2 horas se borran; hasta 200 a la vez. Probado con dos navegadores, partida completa, también contra el contenedor.
+- **Falta en el 1 contra 1**: tiempo por turno (si el rival se va, la partida queda trabada), aviso de que el rival se desconectó y revancha.
+
 ### Ideas de mecánica (de Axie Origins y Kojin Arena, sin copiar)
 - **Mantener los turnos alternados.** Son más claros y ya están balanceados.
   - Para sumar decisión, probar un **bono de +10 %** si jugás dos cartas de la misma escuela en el turno.

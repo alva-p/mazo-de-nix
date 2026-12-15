@@ -47,6 +47,8 @@ npm test        # pruebas del motor
 npm run sim -- --n 50 --compare   # simulación de balance
 ```
 
+Para el 1 contra 1 en la compu: `npm run start -w @te/server` (puerto 8787). El juego en desarrollo lo busca ahí solo y muestra "Jugar con un amigo".
+
 En `/muestra.html` está todo el arte y el sonido que usa el juego: clases, todo el equipo de cada una, las cartas con su efecto y sonido, los sonidos y los mapas.
 
 ## Cómo está hecho
@@ -57,6 +59,7 @@ TypeScript, con npm workspaces:
 |---|---|
 | `packages/engine` | El motor: reglas, cartas, bot. Puro y determinista (azar con semilla), sin pantalla, listo para correr en un servidor. |
 | `packages/client` | El juego en el navegador, con Vite y sin frameworks. |
+| `packages/server` | El 1 contra 1: salas con código. El servidor lleva la partida con el motor y a cada jugador le manda solo lo que puede ver. Sin dependencias (HTTP y Server-Sent Events). |
 | `packages/sim` | Simulación de balance por línea de comandos. |
 | `tools/arte` | Scripts en Python que arman figuras, equipo, efectos, mapas y el manifiesto a partir de las tablas de AO. |
 | `assets` | Lo que usa el juego: `manifest.json`, piezas de equipo, efectos, sonidos y mapas. |
@@ -65,6 +68,11 @@ TypeScript, con npm workspaces:
 Las figuras se arman en el navegador apilando piezas reales de AO (cuerpo, cabeza, casco, arma y escudo), así que cualquier combinación de equipo sale sin dibujarla antes.
 
 Qué está hecho y qué falta: [`docs/avance.md`](docs/avance.md).
+
+## Publicarlo
+
+- **El juego** (página estática) está en Vercel: https://mazo-de-nix.vercel.app. Se vuelve a publicar con cada push a `main` (`vercel.json`). La variable `VITE_SERVIDOR` de Vercel dice dónde está el servidor del 1 contra 1; sin ella, el botón "Jugar con un amigo" no aparece.
+- **El servidor del 1 contra 1** corre en Docker detrás de un túnel de Cloudflare, sin abrir puertos: `packages/server/compose.yml` (los pasos están en el archivo). `ORIGENES` dice desde qué páginas se lo puede usar.
 
 ## Créditos y licencia
 

@@ -1,0 +1,12 @@
+{
+  "name": "@te/server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/server.ts"
+  },
+  "dependencies": {
+    "@te/engine": "*",
+    "tsx": "^4.23.16"
+  }
+}

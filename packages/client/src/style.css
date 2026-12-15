@@ -269,3 +269,6 @@ body.muestra { overflow: auto; }
 .mmaps figure { margin: 0; background: var(--panel); border-radius: 10px; overflow: hidden; }
 .mmaps img { width: 100%; display: block; image-rendering: pixelated; }
 .mmaps figcaption { padding: 6px 10px; font-size: 14px; }
+
+.unirme { display: flex; gap: 6px; }
+.unirme input { width: 7em; text-transform: uppercase; letter-spacing: .15em; font: inherit; padding: 6px 8px; background: #0d0a07; color: inherit; border: 1px solid var(--line); border-radius: 6px; }

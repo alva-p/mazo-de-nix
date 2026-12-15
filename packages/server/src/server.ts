@@ -1,0 +1,47 @@
+// Servidor del 1 contra 1, sin dependencias: HTTP para las jugadas y Server-Sent Events para avisar a cada jugador.
+//   POST /salas {team, mapa}            → {code, token, lado}
+//   POST /salas/CODE/unirse {team}      → {code, token, lado}
+//   GET  /salas/CODE/eventos?token=…    → mensajes de la partida (sala.ts: Mensaje)
+//   POST /salas/CODE {token, a, …}      → jugada: mano, orden, jugar, fin
+import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { accion, conectar, crearSala, ErrorSala, limpiar, unirse } from './sala';
+
+const PUERTO = Number(process.env.PUERTO ?? 8787);
+const ORIGENES = (process.env.ORIGENES ?? 'https://mazo-de-nix.vercel.app,http://localhost:5199').split(',');
+
+function leer(req: IncomingMessage): Promise<Record<string, unknown>> {
+  return new Promise((ok, mal) => {
+    let txt = '';
+    req.on('data', (d) => { txt += d; if (txt.length > 2048) { mal(new ErrorSala('Pedido muy grande')); req.destroy(); } });
+    req.on('end', () => { try { const j = JSON.parse(txt || '{}'); ok(j && typeof j === 'object' ? j : {}); } catch { mal(new ErrorSala('JSON inválido')); } });
+  });
+}
+const json = (res: ServerResponse, code: number, body: unknown) => { res.writeHead(code, { 'content-type': 'application/json' }); res.end(JSON.stringify(body ?? { ok: true })); };
+
+createServer(async (req, res) => {
+  const origen = req.headers.origin;
+  if (origen && ORIGENES.includes(origen)) res.setHeader('access-control-allow-origin', origen);
+  if (req.method === 'OPTIONS') { res.writeHead(204, { 'access-control-allow-methods': 'GET, POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' }); return res.end(); }
+  const url = new URL(req.url ?? '/', 'http://x'), parts = url.pathname.split('/').filter(Boolean);
+  try {
+    if (req.method === 'GET' && url.pathname === '/salud') return json(res, 200, { ok: true });
+    if (parts[0] !== 'salas') return json(res, 404, { error: 'No existe' });
+    if (req.method === 'POST' && parts.length === 1) { const b = await leer(req); return json(res, 200, crearSala(b.team, b.mapa)); }
+    if (req.method === 'POST' && parts.length === 3 && parts[2] === 'unirse') { const b = await leer(req); return json(res, 200, unirse(parts[1], b.team)); }
+    if (req.method === 'POST' && parts.length === 2) { accion(parts[1], await leer(req)); return json(res, 200, null); }
+    if (req.method === 'GET' && parts.length === 3 && parts[2] === 'eventos') {
+      // cabeceras antes de conectar: conectar ya puede mandar el primer mensaje; si falla, json() las reemplaza
+      for (const [k, v] of Object.entries({ 'content-type': 'text/event-stream', 'cache-control': 'no-cache', 'x-accel-buffering': 'no' })) res.setHeader(k, v);
+      const salir = conectar(parts[1], url.searchParams.get('token'), (m) => res.write(`data: ${JSON.stringify(m)}\n\n`));
+      res.write(': hola\n\n');
+      const latido = setInterval(() => res.write(': latido\n\n'), 25_000); // Cloudflare corta a los 100 s sin datos
+      res.on('close', () => { clearInterval(latido); salir(); }); // req 'close' salta apenas se lee el pedido, no al cortar
+      return;
+    }
+    return json(res, 404, { error: 'No existe' });
+  } catch (err) {
+    if (err instanceof ErrorSala) return json(res, 400, { error: err.message });
+    console.error(err); return json(res, 500, { error: 'Error del servidor' });
+  }
+}).listen(PUERTO, () => console.log(`Mazo de Nix: servidor en el puerto ${PUERTO}`));
+setInterval(() => limpiar(), 10 * 60 * 1000);
