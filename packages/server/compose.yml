@@ -2,7 +2,10 @@
 # En Cloudflare Zero Trust → Networks → Tunnels: crear un túnel, copiar su token a .env (TUNNEL_TOKEN=...) y agregar
 # un Public Hostname (por ejemplo nix.tudominio.com) que apunte a http://servidor:8787. Levantar con:
 #   docker compose -f packages/server/compose.yml --profile tunel up -d --build
-# Si el homelab ya tiene su cloudflared, levantar solo el servidor (sin --profile) y llegarle desde ese túnel.
+# Si el homelab ya tiene su cloudflared fuera de Docker (así está el de nix.alvaropineda.xyz): un compose.override.yml con
+# ports: ["127.0.0.1:8787:8787"], el túnel apunta a http://localhost:8787, y para levantar o actualizar hay que nombrar el override
+# (con -f, Compose no lo carga solo; sin él el sitio da 502):
+#   git pull && docker compose -f packages/server/compose.yml -f packages/server/compose.override.yml up -d --build
 services:
   servidor:
     build: { context: ../.., dockerfile: packages/server/Dockerfile }
