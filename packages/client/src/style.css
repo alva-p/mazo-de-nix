@@ -181,6 +181,10 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .endscreen { position: fixed; inset: 0; background: #000a; display: grid; place-items: center; z-index: 30; }
 .endscreen > div { background: var(--panel); border: 1px solid var(--gold); border-radius: 14px; padding: 30px 50px; text-align: center; }
 .endscreen h2 { font-size: 40px; margin: 0; color: var(--gold); }
+.rps p { max-width: 380px; margin: 10px auto 18px; }
+.rps .hands { display: flex; gap: 14px; justify-content: center; }
+.rps .hands button { display: grid; gap: 4px; width: 104px; padding: 12px 0; font-size: 15px; }
+.rps .hands span { font-size: 46px; line-height: 1; }
 
 @media (max-width: 900px) {
   .board { grid-template-columns: 1fr; }

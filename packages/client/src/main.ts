@@ -198,15 +198,50 @@ async function animate(ev: E.GameEvent[]) {
 }
 
 // ---------- flujo ----------
-function start(team: E.ClassId[], demo = false) {
+async function start(team: E.ClassId[], demo = false) {
+  const first = demo ? ME : await whoStarts();
   const seed = (Math.random() * 2 ** 32) >>> 0; // shortcut: semilla local; en online la elige el servidor
   const r = E.rngFrom(seed), foe = [...E.CLASS_IDS].sort(() => r() - .5).slice(0, 3);
-  S = E.newGame(team, foe, seed, { first: demo || r() < .5 ? ME : BOT });
+  S = E.newGame(team, foe, seed, { first });
   field = M.maps.find((m) => m.id === mapPick) ?? M.maps[Math.floor(Math.random() * M.maps.length)];
   botRand = E.rngFrom(seed ^ 0x9e3779b9);
   log.length = 0; selected = null; busy = false;
   render();
   if (S.first === BOT) botTurn(); else myTurn(demo);
+}
+// quién empieza: piedra, papel o tijera contra el bot; el cartel va aparte de #app para que nada lo redibuje
+const HAND: Record<E.Hand, [string, string]> = { piedra: ['✊', 'Piedra'], papel: ['✋', 'Papel'], tijera: ['✌️', 'Tijera'] };
+function whoStarts(): Promise<E.Side> {
+  return new Promise((done) => {
+    const box = document.createElement('div'), rand = E.rngFrom((Math.random() * 2 ** 32) >>> 0);
+    box.className = 'endscreen rps'; document.body.append(box);
+    const finish = (s: E.Side) => { box.remove(); done(s); };
+    const round = (msg: string) => {
+      let left = E.RPS_SECONDS;
+      box.innerHTML = `<div role="dialog" aria-label="Piedra, papel o tijera"><h2>¿Quién empieza?</h2>
+        <p>${msg}Elegí en <b class="secs">${left}</b> segundos. Si no elegís, se sortea.</p>
+        <div class="hands">${E.HANDS.map((h) => `<button data-hand="${h}"><span aria-hidden="true">${HAND[h][0]}</span>${HAND[h][1]}</button>`).join('')}</div></div>`;
+      box.querySelector<HTMLElement>('[data-hand]')!.focus();
+      const timer = setInterval(() => { box.querySelector('.secs')!.textContent = String(--left); if (!left) play(null); }, 1000);
+      const play = (mine: E.Hand | null) => {
+        clearInterval(timer);
+        const r = E.rpsRound(mine, E.botHand(rand), rand), won = r.winner === ME;
+        box.innerHTML = `<div role="dialog" aria-live="polite"><h2>${HAND[r.p][0]} contra ${HAND[r.e][0]}</h2>
+          <p>${mine ? '' : `No elegiste: te tocó ${HAND[r.p][1].toLowerCase()}. `}Vos ${HAND[r.p][1].toLowerCase()}, el rival ${HAND[r.e][1].toLowerCase()}.
+          ${r.winner === null ? 'Empate.' : won ? '¡Ganaste! Elegí:' : 'Gana el rival y elige empezar.'}</p>
+          ${won ? '<div class="row"><button class="primary" data-go="first">Empiezo yo</button><button data-go="second">Que empiece el rival</button></div>' : ''}</div>`;
+        if (r.winner === null) setTimeout(() => round('Empate, otra vez. '), 1500);
+        else if (!won) setTimeout(() => finish(E.botGoesFirst ? BOT : ME), 2000);
+        else box.querySelector<HTMLElement>('[data-go]')!.focus();
+      };
+      box.onclick = (ev) => {
+        const t = ev.target as HTMLElement, h = t.closest<HTMLElement>('[data-hand]'), g = t.closest<HTMLElement>('[data-go]');
+        if (h) play(h.dataset.hand as E.Hand);
+        if (g) finish(g.dataset.go === 'first' ? ME : BOT);
+      };
+    };
+    round('');
+  });
 }
 async function myTurn(demo = false) {
   const ev = E.startTurn(S!, ME);
@@ -370,8 +405,8 @@ app.addEventListener('click', (ev) => {
   }
   const mp = t.closest<HTMLElement>('[data-map]');
   if (mp) { mapPick = mp.dataset.map!; return selectScreen(); }
-  if (t.closest('#play')) return start(picked);
-  if (t.closest('#demo')) return start(['mago', 'clerigo', 'guerrero'], true);
+  if (t.closest('#play')) return void start(picked);
+  if (t.closest('#demo')) return void start(['mago', 'clerigo', 'guerrero'], true);
   if (t.closest('[data-again]') || t.closest('#quit')) return selectScreen();
   if (t.closest('#mute')) { muted = !muted; return render(); }
   if (!S) return;

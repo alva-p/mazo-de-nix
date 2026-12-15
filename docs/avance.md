@@ -36,6 +36,7 @@ http://localhost:5173/muestra.html muestra todo el arte y el sonido del juego: c
 - Ajustes de 7 cartas.
 - **Maná**: los dos arrancan con 3 de maná y 5 cartas (antes el primero 3 y 4, el segundo 4 y 5). Se gana 3 por turno, con tope de 10. Nunca se arranca con 10.
   Empezar da ventaja (54 % en `docs/sim/09-inicio-parejo.md`); se probaron compensaciones para el segundo y se descartaron: quién empieza lo decide piedra, papel o tijera.
+- **Quién empieza**: piedra, papel o tijera (`packages/engine/src/inicio.ts`). Cada mano dura 7 segundos; al que no elige se le sortea la mano. Si empatan se repite. El que gana elige si va primero o segundo. El bot elige su mano al azar y, si gana, va primero. "Probar Apocalipsis" se lo saltea.
 - Balance medido en 20.000 partidas (`docs/sim/05-mana-3.md`):
   - El que empieza gana el **50,0 %**; en el prototipo ganaba el 59,4 %.
   - Las 6 clases quedan entre 46 y 53 %.
