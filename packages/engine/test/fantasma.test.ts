@@ -4,7 +4,7 @@ import { endTurn, random, RULES, targetsFor } from '../src';
 import { h, jugar, mesa } from './helpers';
 
 // p0 Mago (Gnomo 300), p1 Clérigo (Humano 380), p2 Guerrero (Enano 450) contra e0 Clérigo, e1 Druida (Elfo 340), e2 Paladín
-const sinCrit = () => mesa(undefined, undefined, { ...RULES, crits: false });
+const sinCrit = () => mesa(undefined, undefined, { ...RULES, crits: false, hpScale: 1 });
 /** semilla cuyo primer tiro da (o no) por debajo de p */
 const seedFor = (p: number, want: boolean) => { for (let r = 1; ; r++) if ((random({ rng: r }) < p) === want) return r; };
 
@@ -29,7 +29,7 @@ describe('Fantasma (lastStand)', () => {
     jugar(S, 'p0', 'descarga', 'e0');
     expect([h(S, 'p0').ghost, h(S, 'e0').hp]).toEqual([1, 260]);
     jugar(S, 'p0', 'dardo', 'e0');
-    expect([h(S, 'p0').state, h(S, 'e0').hp]).toEqual(['out', 160]);
+    expect([h(S, 'p0').state, h(S, 'e0').hp]).toEqual(['out', 180]);
   });
   it('se lo puede atacar: cada ataque le saca 2 vidas y ningún daño, también en área o sin daño', () => {
     const S = sinCrit(); Object.assign(h(S, 'e1'), { hp: 0, state: 'ghost', ghost: 3 });
@@ -60,29 +60,29 @@ describe('Fantasma (lastStand)', () => {
 
 describe('críticos', () => {
   it('×1,5 al daño, avisado en el cast; sin crítico, el daño normal', () => {
-    const S = mesa(undefined, undefined, RULES); S.rng = seedFor(.12, true);
+    const S = mesa(undefined, undefined, { ...RULES, hpScale: 1 }); S.rng = seedFor(.12, true);
     const ev = jugar(S, 'p2', 'tajo', 'e0');
     expect(ev.find((e) => e.t === 'cast')).toMatchObject({ crit: 1 });
     expect(h(S, 'e0').hp).toBe(380 - 100); // 70 × 0,95 del Guerrero × 1,5
-    const T = mesa(undefined, undefined, RULES); T.rng = seedFor(.12, false);
+    const T = mesa(undefined, undefined, { ...RULES, hpScale: 1 }); T.rng = seedFor(.12, false);
     jugar(T, 'p2', 'tajo', 'e0');
     expect(h(T, 'e0').hp).toBe(380 - 67);
   });
   it('el crítico cuerpo a cuerpo deja Herido; el de un hechizo, no', () => {
-    const S = mesa(undefined, undefined, RULES); S.rng = seedFor(.12, true);
+    const S = mesa(undefined, undefined, { ...RULES, hpScale: 1 }); S.rng = seedFor(.12, true);
     jugar(S, 'p2', 'tajo', 'e0');
     expect(h(S, 'e0').st.wound).toBe(1);
-    const T = mesa(undefined, undefined, RULES); T.rng = seedFor(.12, false);
+    const T = mesa(undefined, undefined, { ...RULES, hpScale: 1 }); T.rng = seedFor(.12, false);
     jugar(T, 'p2', 'tajo', 'e0');
     expect(h(T, 'e0').st.wound).toBeUndefined();
-    const U = mesa(undefined, undefined, RULES); U.rng = seedFor(.06, true);
+    const U = mesa(undefined, undefined, { ...RULES, hpScale: 1 }); U.rng = seedFor(.06, true);
     const ev = jugar(U, 'p0', 'dardo', 'e0');
     expect([ev.find((e) => e.t === 'cast'), h(U, 'e0').st.wound]).toEqual([expect.objectContaining({ crit: 1 }), undefined]);
   });
   it('×1,5 a la curación', () => {
-    const S = mesa(undefined, undefined, RULES); S.rng = seedFor(.06, true); h(S, 'p0').hp = 50;
-    jugar(S, 'p1', 'curarHeridas', 'p0'); // (100 + 30 por estar bajo) × 1,5
-    expect(h(S, 'p0').hp).toBe(50 + 195);
+    const S = mesa(undefined, undefined, { ...RULES, hpScale: 1 }); S.rng = seedFor(.06, true); h(S, 'p0').hp = 50;
+    jugar(S, 'p1', 'curarHeridas', 'p0'); // 70 × 1,5
+    expect(h(S, 'p0').hp).toBe(50 + 105);
   });
   it('apagados no tiran el azar', () => {
     const S = sinCrit(), r = S.rng;

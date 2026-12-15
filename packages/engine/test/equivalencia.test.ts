@@ -12,9 +12,10 @@ describe('igual al prototipo', () => {
   it('mismas tablas de datos', () => {
     for (const k of ['SCHOOLS', 'RACES'] as const) expect(E[k]).toEqual(proto[k]);
     // crit, force, souls y block son de la etapa 5 (solo se usan con crits/lastStand/blocks)
-    expect(Object.fromEntries(Object.entries(E.CLASSES).map(([k, { crit, force, souls, block, ...c }]) => [k, c]))).toEqual(proto.CLASSES);
+    expect(Object.fromEntries(Object.entries(E.CLASSES).filter(([k]) => k in proto.CLASSES).map(([k, { crit, force, souls, block, speed, ...c }]) => [k, c]))).toEqual(proto.CLASSES);
     for (const c of proto.CARDS) expect(E.CARD[c.id]).toEqual(c);
-    for (const [k, v] of Object.entries(proto.STATUS)) expect(E.STATUS[k as E.StatusId]).toEqual(v);
+    // la descripción sigue a las reglas de hoy; el nombre, al prototipo
+    for (const [k, v] of Object.entries(proto.STATUS) as [E.StatusId, { n: string }][]) expect(E.STATUS[k].n).toEqual(v.n);
     for (const [k, v] of Object.entries(proto.RULES)) expect(E.PROTO_RULES[k as keyof E.Rules]).toEqual(v);
   });
 

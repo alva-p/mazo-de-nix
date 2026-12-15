@@ -1,10 +1,10 @@
 // ===== DATOS (todo el juego sale de estas tablas) =====
 export type SchoolId = 'arcana' | 'acero' | 'sombra' | 'fe';
 export type RaceId = 'humano' | 'elfo' | 'elfoOscuro' | 'enano' | 'gnomo' | 'orco';
-export type ClassId = 'mago' | 'clerigo' | 'guerrero' | 'asesino' | 'druida' | 'paladin';
-export type StatusId = 'poison' | 'para' | 'root' | 'invis' | 'vuln' | 'bless' | 'rally' | 'taunt' | 'wound';
+export type ClassId = 'mago' | 'clerigo' | 'guerrero' | 'asesino' | 'druida' | 'paladin' | 'cazador' | 'bardo';
+export type StatusId = 'poison' | 'para' | 'root' | 'invis' | 'vuln' | 'bless' | 'rally' | 'taunt' | 'wound' | 'haste' | 'slow';
 /** Cartas preparadas: se juegan boca abajo y se activan solas en el turno del rival. */
-export type PrepTrigger = 'enemyArcana' | 'enemyMelee' | 'allyDying';
+export type PrepTrigger = 'enemyArcana' | 'enemyCard' | 'enemyMelee' | 'allyDying';
 export type Target = 'enemy' | 'ally' | 'allyGhost' | 'self' | 'enemies' | 'allies';
 export type Rarity = 'comun' | 'rara' | 'epica';
 
@@ -14,6 +14,10 @@ export interface Fx {
   invis?: number; bonusActed?: number; taunt?: number; bonusCC?: number; rally?: number;
   healLowest?: number; root?: number; vuln?: number; bless?: number;
   wound?: number; thorns?: number;
+  /** Celeridad a los aliados objetivo / Torpeza a los enemigos golpeados (cuentan para el orden de la ronda siguiente) */
+  haste?: number; slow?: number;
+  /** +daño si el lanzador actúa antes que el objetivo en la ronda */
+  bonusFirst?: number;
 }
 export interface CardDef {
   id: string; n: string; cost: number; dmg?: number; shield?: number; heal?: number;
@@ -37,14 +41,18 @@ export const RACES: Record<RaceId, { n: string; hp: number; spd: number; trait: 
 };
 /** block: chance de bloquear con el escudo un golpe cuerpo a cuerpo (le saca blockCut del daño); solo las clases que llevan escudo.
  *  crit: chance de crítico (×critMult al daño y la curación de la carta); force: daño base con crits (el precio de critear más); souls: vidas de Fantasma.
- *  Pegadores: más crítico, menos daño base y menos vidas. */
-export const CLASSES: Record<ClassId, { n: string; race: RaceId; school: SchoolId; cards: string[]; crit: number; force: number; souls: number; block: number }> = {
+ *  Pegadores: más crítico, menos daño base y menos vidas.
+ *  speed: se suma a la velocidad de la raza en el modo a la vez, para que dos de la misma raza no empaten siempre. */
+export const CLASSES: Record<ClassId, { n: string; race: RaceId; school: SchoolId; cards: string[]; crit: number; force: number; souls: number; block: number; speed?: number }> = {
   mago: { n: 'Mago', race: 'gnomo', school: 'arcana', cards: ['dardo', 'descarga', 'paralizar', 'apocalipsis'], crit: .06, force: 1, souls: 3, block: 0 },
   clerigo: { n: 'Clérigo', race: 'humano', school: 'fe', cards: ['curarHeridas', 'bendicion', 'luz', 'resucitar'], crit: .06, force: 1, souls: 3, block: 0 },
   guerrero: { n: 'Guerrero', race: 'orco', school: 'acero', cards: ['tajo', 'embestida', 'martillo', 'grito'], crit: .12, force: 0.95, souls: 2, block: .2 },
-  asesino: { n: 'Asesino', race: 'elfoOscuro', school: 'sombra', cards: ['flecha', 'apunalar', 'invisibilidad', 'emboscada'], crit: .2, force: 0.9, souls: 2, block: 0 },
+  asesino: { n: 'Asesino', race: 'elfoOscuro', school: 'sombra', cards: ['flecha', 'apunalar', 'invisibilidad', 'emboscada'], crit: .2, force: 0.9, souls: 2, block: 0, speed: 3 },
   druida: { n: 'Druida', race: 'elfo', school: 'sombra', cards: ['enredadera', 'nube', 'curarVeneno', 'tormenta'], crit: .06, force: 1, souls: 3, block: 0 },
-  paladin: { n: 'Paladín', race: 'enano', school: 'acero', cards: ['juramento', 'golpeSagrado', 'curarHeridas', 'removerParalisis'], crit: .08, force: 1, souls: 2, block: .2 },
+  paladin: { n: 'Paladín', race: 'enano', school: 'acero', cards: ['juramento', 'golpeSagrado', 'curarHeridas', 'removerParalisis'], crit: .08, force: 1, souls: 2, block: .2, speed: -2 },
+  // los de la velocidad (docs/sim/17): el Cazador premia actuar primero, el Bardo cambia el orden
+  cazador: { n: 'Cazador', race: 'elfo', school: 'acero', cards: ['flechaCertera', 'flechaElfica', 'flechaElectrica', 'lluviaFlechas'], crit: .12, force: 0.95, souls: 2, block: 0, speed: 3 },
+  bardo: { n: 'Bardo', race: 'humano', school: 'arcana', cards: ['cancionCeleridad', 'baladaTorpeza', 'acordeEstridente', 'curarLeves'], crit: .06, force: 1, souls: 3, block: 0, speed: 2 },
 };
 export const CLASS_IDS = Object.keys(CLASSES) as ClassId[];
 
@@ -56,6 +64,9 @@ export const CARDS: CardDef[] = [
   { id: 'tormenta', n: 'Tormenta de fuego', cost: 3, dmg: 70, school: 'arcana', rar: 'rara', target: 'enemies', fx: { vuln: 1 }, art: 'flame', text: 'Golpea a todos los enemigos y los deja Vulnerables.' },
   { id: 'flecha', n: 'Flecha envenenada', cost: 1, dmg: 50, shield: 20, school: 'sombra', rar: 'comun', target: 'enemy', fx: { poison: 3 }, art: 'arrow', text: 'Aplica 3 de Veneno.' },
   { id: 'nube', n: 'Nube tóxica', cost: 2, dmg: 30, school: 'sombra', rar: 'rara', target: 'enemies', fx: { poison: 2 }, art: 'cloud', text: 'Aplica 2 de Veneno a cada enemigo.' },
+  { id: 'elementalAgua', n: 'Elemental de agua', cost: 2, heal: 30, school: 'fe', rar: 'rara', target: 'allies', fx: {}, art: 'water', text: 'Invoca un elemental de agua que cura a todos tus aliados.' },
+  { id: 'juicio', n: 'Juicio', cost: 1, dmg: 80, school: 'fe', rar: 'comun', target: 'enemy', fx: {}, art: 'judgement', text: 'Un rayo de castigo.' },
+  { id: 'curarLeves', n: 'Curar heridas leves', cost: 1, heal: 35, school: 'fe', rar: 'comun', target: 'ally', fx: {}, art: 'heart', text: 'Cierra un corte o un raspón.' },
   { id: 'curarVeneno', n: 'Curar veneno', cost: 0, shield: 10, school: 'fe', rar: 'comun', target: 'ally', fx: { cleansePoison: 10 }, art: 'drop', text: 'Quita el Veneno de un aliado y lo cura 10 por pila.' },
   { id: 'curarHeridas', n: 'Curar heridas', cost: 2, heal: 90, school: 'fe', rar: 'comun', target: 'ally', fx: { lowBonus: 30 }, art: 'heart', text: 'Si el aliado tiene menos del 50 % de vida, cura 30 más.' },
   { id: 'resucitar', n: 'Resucitar', cost: 3, school: 'fe', rar: 'epica', target: 'allyGhost', fx: { revive: .4 }, art: 'wings', text: 'Devuelve a un aliado Fantasma con 40 % de vida. Una vez por partida.' },
@@ -80,33 +91,48 @@ export const CARDS: CardDef[] = [
   // etapa 4: cartas preparadas
   { id: 'contrahechizo', n: 'Contrahechizo', cost: 2, school: 'arcana', rar: 'rara', target: 'self', prep: 'enemyArcana', fx: {}, art: 'counter', text: 'Preparada. Anula la próxima carta de Arcana del rival (la paga igual).' },
   { id: 'trampaEspinas', n: 'Trampa de espinas', cost: 1, school: 'sombra', rar: 'rara', target: 'self', prep: 'enemyMelee', fx: { thorns: 60, root: 1 }, art: 'thorns', text: 'Preparada. Cuando un enemigo juega cuerpo a cuerpo, recibe 60 y queda Inmovilizado.' },
+  // Cazador y Bardo
+  { id: 'flechaCertera', n: 'Flecha certera', cost: 1, dmg: 60, school: 'acero', rar: 'comun', target: 'enemy', fx: { bonusFirst: .3 }, art: 'arrow', text: '+30 % de daño si actúa antes que el objetivo.' },
+  { id: 'flechaElfica', n: 'Flecha élfica', cost: 1, dmg: 60, shield: 20, school: 'acero', rar: 'comun', target: 'enemy', fx: { slow: 1 }, art: 'arrow', text: 'Deja Torpeza: 20 % menos de velocidad la ronda que viene.' },
+  { id: 'flechaElectrica', n: 'Flecha eléctrica', cost: 2, dmg: 90, school: 'acero', rar: 'rara', target: 'enemy', fx: { pierce: .5 }, art: 'bolt', text: 'Ignora la mitad del escudo.' },
+  { id: 'lluviaFlechas', n: 'Lluvia de flechas', cost: 2, dmg: 40, school: 'acero', rar: 'rara', target: 'enemies', fx: {}, art: 'arrow', text: 'Golpea a todos los enemigos.' },
+  { id: 'tiroRapido', n: 'Tiro rápido', cost: 0, dmg: 20, school: 'acero', rar: 'comun', target: 'enemy', fx: { bonusFirst: .3 }, art: 'arrow', text: '+30 % de daño si actúa antes que el objetivo.' },
+  { id: 'cancionCeleridad', n: 'Canción de Celeridad', cost: 1, shield: 30, school: 'fe', rar: 'comun', target: 'allies', fx: { haste: 1 }, art: 'horn', text: 'Tus aliados ganan Celeridad: 20 % más de velocidad la ronda que viene.' },
+  { id: 'baladaTorpeza', n: 'Balada de Torpeza', cost: 1, dmg: 80, school: 'arcana', rar: 'comun', target: 'enemy', fx: { slow: 1 }, art: 'horn', text: 'Deja Torpeza: 20 % menos de velocidad la ronda que viene.' },
+  { id: 'acordeEstridente', n: 'Acorde estridente', cost: 2, dmg: 60, school: 'arcana', rar: 'rara', target: 'enemy', fx: { paralyze: 1, failIfFaster: 1 }, art: 'horn', text: 'Si actúa antes que el objetivo, lo Paraliza.' },
+  { id: 'notaDisonante', n: 'Nota disonante', cost: 0, dmg: 25, school: 'arcana', rar: 'comun', target: 'enemy', fx: {}, art: 'horn', text: 'Una nota que duele en los oídos.' },
   { id: 'ultimoAliento', n: 'Último aliento', cost: 1, school: 'fe', rar: 'rara', target: 'self', prep: 'allyDying', fx: {}, art: 'lastbreath', text: 'Preparada. Cuando un aliado va a quedar Fantasma, queda con 1 de vida.' },
 ];
-export const EXTRA_CARDS: Partial<Record<ClassId, string[]>> = { mago: ['chispa'], clerigo: ['plegaria'], guerrero: ['pomo'], asesino: ['corteProfundo'] };
+export const EXTRA_CARDS: Partial<Record<ClassId, string[]>> = { mago: ['chispa'], clerigo: ['plegaria'], druida: ['curarVeneno'], guerrero: ['pomo'], asesino: ['corteProfundo'], cazador: ['tiroRapido'], bardo: ['notaDisonante'] };
 export const PREP_CARDS: Partial<Record<ClassId, string[]>> = { mago: ['contrahechizo'], druida: ['trampaEspinas'], paladin: ['ultimoAliento'] };
 export const CARD: Record<string, CardDef> = Object.fromEntries(CARDS.map((c) => [c.id, c]));
 
 export const STATUS: Record<StatusId, { n: string; d: string }> = {
-  poison: { n: 'Veneno', d: 'Pierde 6 de vida por pila cada vez que actúa. Baja 1 pila por turno.' },
-  para: { n: 'Parálisis', d: 'Su próxima carta se pierde sin efecto.' },
-  root: { n: 'Inmovilizado', d: 'No puede usar cartas cuerpo a cuerpo este turno.' },
+  poison: { n: 'Veneno', d: 'Por cada carta que se juega, de cualquiera, pierde 1,5 de vida por pila. Se acumula y no se va solo: hay que curarlo.' },
+  para: { n: 'Parálisis', d: 'Su próxima carta de esta ronda se pierde sin efecto.' },
+  root: { n: 'Inmovilizado', d: 'No puede usar cartas cuerpo a cuerpo esta ronda.' },
   invis: { n: 'Invisible', d: 'No lo pueden elegir mientras haya otro aliado en pie. Se pierde al atacar.' },
   vuln: { n: 'Vulnerable', d: 'Recibe 20 % más de daño del próximo golpe.' },
   bless: { n: 'Bendecido', d: 'Recibe 20 % menos de daño del próximo golpe.' },
   rally: { n: 'Furia', d: 'Su próximo ataque hace 20 % más de daño.' },
   taunt: { n: 'Juramento', d: 'Los ataques a un solo objetivo tienen que ir a este héroe.' },
   wound: { n: 'Herida', d: 'Cura 50 % menos hasta el final de su próximo turno.' },
+  haste: { n: 'Celeridad', d: '20 % más de velocidad la ronda que viene.' },
+  slow: { n: 'Torpeza', d: '20 % menos de velocidad la ronda que viene.' },
 };
 
 export interface Rules {
   startMana: number; manaPerTurn: number; maxMana: number; firstDraw: number; draw: number;
   maxHand: number; ghostTurns: number; maxRounds: number; poisonPerStack: number;
+  /** a la vez, como Kojin: cada carta que se juega le saca esto por pila a cada envenenado, y el Veneno no baja solo; 0 = el del prototipo (al actuar, baja 1 por turno) */
+  poisonPerCard: number;
   /** maná y robo del primer turno del que empieza */
   firstMana: number; firstHand: number;
   /** desde esta ronda cada héroe pierde bleedBase (+bleedStep por ronda) al empezar su turno; 0 = apagado y desempate por vida */
   bleedFrom: number; bleedBase: number; bleedStep: number;
   extraCards: boolean; prepCards: boolean; maxPrepared: number;
-  /** Fantasma a lo Axie: vidas por clase (souls), −1 por carta que juega, −2 por ataque que recibe, −1 si pasa el turno sin jugar;
+  /** Fantasma a lo Axie: vidas por clase (souls), −1 por carta que juega, −2 por ataque que recibe, −1 si pasa el turno sin jugar
+   *  (a la vez: −1 por cada carta de la ronda, de cualquiera, y nada por no jugar);
    *  juega cualquier carta y se lo puede atacar. No queda Fantasma si muere por veneno o sangrado, o si el golpe le sobra más de lastStandCut × vida máxima.
    *  Apagado: el Fantasma del prototipo (ghostTurns turnos, solo costo 0, no se lo ataca). */
   lastStand: boolean; lastStandCut: number;
@@ -116,37 +142,57 @@ export interface Rules {
   critWound: boolean;
   /** bloqueo con escudo (CLASSES.block) */
   blocks: boolean; blockCut: number;
+  /** cambia las 4 cartas de una clase */
+  kits: Partial<Record<ClassId, string[]>>;
   /** cambia la raza de una clase */
   races: Partial<Record<ClassId, RaceId>>;
   /** retoques de cartas para balance: { apunalar: { fx: { bonusActed: .3 } } } */
   cardMods: Record<string, Partial<Omit<CardDef, 'fx'>> & { fx?: Fx }>;
+  /** a lo Axie/Kojin: los dos arman la ronda a escondidas y se resuelve del héroe más rápido al más lento (startRound / resolveRound) */
+  simultaneous: boolean;
+  /** vida de cada raza × hpScale, redondeada a 10 */
+  hpScale: number;
 }
+export const raceHp = (rules: Rules, race: RaceId) => Math.round(RACES[race].hp * rules.hpScale / 10) * 10;
 /** Reglas del prototipo, sin ningún cambio de la etapa 4. */
 export const PROTO_RULES: Rules = {
-  startMana: 3, manaPerTurn: 3, maxMana: 10, firstDraw: 5, draw: 4, maxHand: 10, ghostTurns: 2, maxRounds: 20, poisonPerStack: 6,
-  firstMana: 3, firstHand: 5, bleedFrom: 0, bleedBase: 20, bleedStep: 10, extraCards: false, prepCards: false, maxPrepared: 2, races: {}, cardMods: {},
-  lastStand: false, lastStandCut: .2, crits: false, critMult: 1.5, critWound: false, blocks: false, blockCut: .5,
+  startMana: 3, manaPerTurn: 3, maxMana: 10, firstDraw: 5, draw: 4, maxHand: 10, ghostTurns: 2, maxRounds: 20, poisonPerStack: 6, poisonPerCard: 0,
+  firstMana: 3, firstHand: 5, bleedFrom: 0, bleedBase: 20, bleedStep: 10, extraCards: false, prepCards: false, maxPrepared: 2, races: {}, kits: {}, cardMods: {},
+  lastStand: false, lastStandCut: .2, simultaneous: false, hpScale: 1, crits: false, critMult: 1.5, critWound: false, blocks: false, blockCut: .5,
 };
 /** Reglas actuales del juego. */
 export const RULES: Rules = {
   ...PROTO_RULES,
   // los dos arrancan con 3 de maná y 5 cartas, como el prototipo; quién empieza sale de piedra, papel o tijera (docs/sim/09)
-  bleedFrom: 10, bleedStep: 20, // como la luna de sangre de Axie: así la curación no estira la partida (docs/sim/11)
+  bleedFrom: 12, bleedStep: 20, // como la luna de sangre de Axie: así la curación no estira la partida (docs/sim/11, 18, 20)
+  poisonPerCard: 1.5,
+  hpScale: .85, // menos vida: las partidas con sanadores duraban 13 rondas (docs/sim/18-aguante.md)
   extraCards: true, prepCards: true,
   lastStand: true, crits: true, critWound: true, blocks: true,
   races: { guerrero: 'enano', paladin: 'humano' },
+  // Curar heridas graves solo para el Clérigo, Leves para el Bardo; el Paladín de AO casi no cura y el Druida invoca elementales (docs/sim/20)
+  kits: { paladin: ['juramento', 'golpeSagrado', 'juicio', 'removerParalisis'], druida: ['enredadera', 'nube', 'elementalAgua', 'tormenta'] },
   cardMods: {
     apunalar: { fx: { bonusActed: .3 }, text: '+30 % de daño si el objetivo jugó una carta en su último turno.' },
     // iteración de balance (docs/sim/04-etapa4-acumulado.md)
-    dardo: { dmg: 100 },
     chispa: { dmg: 40 },
-    contrahechizo: { cost: 1 },
-    luz: { dmg: 80, fx: { healLowest: 30 }, text: 'Cura 30 a tu aliado con menos vida.' },
-    curarHeridas: { heal: 100 },
+    // docs/sim/18-aguante.md: menos curación y más daño para los sanadores
+    golpeSagrado: { dmg: 100, fx: { healLowest: 25 }, text: 'Cura 25 a tu aliado con menos vida.' },
+    bendicion: { heal: 30, text: 'Cura 30 y Bendice: el próximo golpe le hace 20 % menos.' },
+    // docs/sim/20-pedido-wiki.md
+    luz: { dmg: 90, fx: { healLowest: 30 }, text: 'Cura 30 a tu aliado con menos vida.' },
+    tormenta: { n: 'Elemental de fuego', text: 'Invoca un elemental de fuego que golpea a todos los enemigos y los deja Vulnerables.' },
+    contrahechizo: { cost: 1, prep: 'enemyCard', text: 'Preparada. Anula la próxima carta del rival, sea hechizo o golpe (la paga igual).' },
+    dardo: { dmg: 80, fx: { pierce: .2 }, text: 'Ignora el 20 % del escudo.' },
+    // la única que paraliza es Paralizar; la Descarga deja Torpeza
+    descarga: { fx: { paraIfNoShield: 0, slow: 1 }, text: 'Deja Torpeza: 20 % menos de velocidad la ronda que viene.' },
+    paralizar: { cost: 1, text: 'Si actuás antes que el objetivo, su próxima carta de la ronda se pierde. Si ya actuó, falla.' },
+    // solo la tiene el Clérigo (docs/sim/19-fantasma-curas.md)
+    curarHeridas: { n: 'Curar heridas graves', cost: 1, heal: 70, fx: { lowBonus: 0 }, text: 'Cierra una herida profunda.' },
     flecha: { fx: { poison: 2 }, text: 'Aplica 2 de Veneno.' },
-    emboscada: { dmg: 90 },
+    emboscada: { dmg: 80 },
     // el Veneno no tenía más contra que el Druida, que es el que envenena (docs/sim/12-contras.md)
     plegaria: { fx: { cleanseCC: 1, cleansePoison: 10 }, text: 'Cura 20 y quita Parálisis, Inmovilizado y Veneno a un aliado (+10 por pila).' },
-    removerParalisis: { fx: { cleanseCC: 1, cleansePoison: 10 }, text: 'Quita Parálisis, Inmovilizado y Veneno de un aliado (+10 de vida por pila de Veneno).' },
+    removerParalisis: { cost: 1, shield: 30, fx: { cleanseCC: 1, cleansePoison: 10 }, text: 'Quita Parálisis, Inmovilizado y Veneno de un aliado (+10 de vida por pila de Veneno).' },
   },
 };

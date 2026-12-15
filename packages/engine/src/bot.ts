@@ -1,8 +1,6 @@
 // ===== BOT ===== Puntúa cada jugada posible y elige la mejor.
 import { CLASSES, SCHOOLS } from './data';
-import { alive, cardOf, classCards, effCost, hero, other, targetsFor, whyNot, type Side, type State } from './engine';
-
-export interface Plan { uid: number; target: string | null }
+import { alive, before, cardOf, classCards, effCost, hero, other, planError, playCard, targetsFor, whyNot, type Plan, type Side, type State } from './engine';
 
 /** `rand` es el azar del bot: pasale uno propio (rngFrom) para no tocar el azar de la partida. */
 export function botPlan(S: State, side: Side, rand: () => number): Plan | null {
@@ -17,6 +15,7 @@ export function botPlan(S: State, side: Side, rand: () => number): Plan | null {
       else if (card.prep) {
         // vale según cuántos rivales la pueden disparar
         const foes = alive(S, other(side)), uses = (pred: (id: string) => boolean) => foes.filter((f) => classCards(S.rules, f.cls).some(pred)).length;
+        if (card.prep === 'enemyCard') sc += 60;
         if (card.prep === 'enemyArcana') sc += 25 * uses((id) => cardOf(S, id).school === 'arcana');
         if (card.prep === 'enemyMelee') sc += 20 * uses((id) => !!cardOf(S, id).melee);
         if (card.prep === 'allyDying') sc += 15 + (alive(S, side).some((a) => a.hp < a.max * .4) ? 30 : 0);
@@ -34,9 +33,12 @@ export function botPlan(S: State, side: Side, rand: () => number): Plan | null {
           if (fx.wound && !f.st.wound) sc += 12;
           if (fx.bonusActed && f.acted) sc += card.dmg! * fx.bonusActed;
           if (fx.bonusCC && (f.st.para || f.st.root)) sc += card.dmg! * fx.bonusCC;
+          if (fx.bonusFirst && before(S, h, f)) sc += card.dmg! * fx.bonusFirst;
+          if (fx.slow && !f.st.slow) sc += 20;
           if (SCHOOLS[card.school].beats === CLASSES[f.cls].school) sc += 15;
         }
-        if (fx.paralyze) sc += t!.spd > h.spd ? -30 : 70;
+        if (fx.paralyze) sc += before(S, t!, h) ? -30 : 70;
+        if (card.heal && card.target === 'allies') for (const a of alive(S, side)) sc += Math.min(card.heal, a.max - a.hp);
         if (card.heal && t) { const miss = t.max - t.hp; sc += Math.min(card.heal + (t.hp < t.max / 2 ? fx.lowBonus || 0 : 0), miss); }
         if (fx.cleansePoison && t) sc += t.st.poison ? t.st.poison * 18 : -30;
         if (fx.cleanseCC && t) sc += (t.st.para || t.st.root) ? 45 : -30;
@@ -44,6 +46,7 @@ export function botPlan(S: State, side: Side, rand: () => number): Plan | null {
         if (fx.revive) sc += 500;
         if (fx.invis) sc += h.st.invis ? -5 : alive(S, side).length > 1 ? 30 : 0;
         if (fx.taunt) sc += h.st.taunt ? 0 : 45;
+        if (fx.haste) sc += (card.target === 'allies' ? alive(S, side) : t ? [t] : []).filter((a) => !a.st.haste).length * 15;
         if (fx.rally) sc += alive(S, side).filter((a) => !a.st.rally).length * 15;
         if (fx.healLowest) sc += 20;
         if (card.shield) sc += card.shield * .35;
@@ -56,4 +59,16 @@ export function botPlan(S: State, side: Side, rand: () => number): Plan | null {
   }
   opts.sort((a, b) => b.sc - a.sc);
   return opts[0] && opts[0].sc > 0 ? { uid: opts[0].uid, target: opts[0].target } : null;
+}
+
+/** Modo a la vez: arma la ronda entera jugando sobre una copia, sin ver las preparadas del rival ni lo que va a jugar. */
+export function botRound(S: State, side: Side, rand: () => number): Plan[] {
+  const C = structuredClone(S), out: Plan[] = [];
+  C.turn = side; C.sides[other(side)].prepared = [];
+  for (let k = 0; k < 30 && !C.over; k++) {
+    const pl = botPlan(C, side, rand);
+    if (!pl || planError(S, side, [...out, pl])) break;
+    out.push(pl); playCard(C, side, pl.uid, pl.target);
+  }
+  return out;
 }

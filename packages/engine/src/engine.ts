@@ -1,5 +1,5 @@
 // ===== MOTOR ===== Puro: sin DOM ni red. Todo el azar sale de S.rng, así la partida se reproduce con semilla + jugadas.
-import { CARD, CLASSES, EXTRA_CARDS, PREP_CARDS, RACES, RULES, SCHOOLS, type CardDef, type ClassId, type RaceId, type Rules, type StatusId } from './data';
+import { CARD, CLASSES, EXTRA_CARDS, PREP_CARDS, RACES, RULES, raceHp, SCHOOLS, type CardDef, type ClassId, type RaceId, type Rules, type StatusId } from './data';
 
 export type Side = 'p' | 'e';
 export type HeroState = 'alive' | 'ghost' | 'out';
@@ -8,6 +8,7 @@ export interface Hero {
   st: Partial<Record<StatusId, number>>; state: HeroState; ghost: number; acted: boolean; gnomeUsed: boolean;
 }
 export interface CardInst { uid: number; card: string; owner: string }
+export interface Plan { uid: number; target: string | null }
 export interface SideState {
   heroes: Hero[]; deck: CardInst[]; hand: CardInst[]; discard: CardInst[];
   /** cartas preparadas, boca abajo para el rival */
@@ -19,6 +20,8 @@ export interface GameOver { winner: Side; reason: 'wipe' | 'rounds' | 'abandono'
 export interface State {
   round: number; turn: Side | null; over: GameOver | null; uid: number;
   rng: number; first: Side; rules: Rules; sides: Record<Side, SideState>;
+  /** modo a la vez: los 6 héroes del más rápido al más lento; se fija en startRound y no cambia en la ronda */
+  order: string[];
 }
 export type GameEvent =
   | { t: 'turn'; side: Side; round: number }
@@ -64,17 +67,17 @@ export function cardOf(S: State, id: string): CardDef {
   return t[id] ??= { ...CARD[id], ...mods[id], fx: { ...CARD[id].fx, ...mods[id].fx } };
 }
 export function classCards(rules: Rules, cls: ClassId): string[] {
-  return [...CLASSES[cls].cards, ...(rules.extraCards ? EXTRA_CARDS[cls] ?? [] : []), ...(rules.prepCards ? PREP_CARDS[cls] ?? [] : [])];
+  return [...(rules.kits[cls] ?? CLASSES[cls].cards), ...(rules.extraCards ? EXTRA_CARDS[cls] ?? [] : []), ...(rules.prepCards ? PREP_CARDS[cls] ?? [] : [])];
 }
 
 export interface GameOptions { rules?: Partial<Rules>; first?: Side }
 export function newGame(pTeam: ClassId[], eTeam: ClassId[], seed: number, opts: GameOptions = {}): State {
   const rules: Rules = { ...RULES, ...opts.rules };
-  const S: State = { round: 0, turn: null, over: null, uid: 0, rng: seed >>> 0, first: opts.first ?? 'p', rules, sides: {} as State['sides'] };
+  const S: State = { round: 0, turn: null, over: null, uid: 0, rng: seed >>> 0, first: opts.first ?? 'p', rules, sides: {} as State['sides'], order: [] };
   for (const [side, team] of [['p', pTeam], ['e', eTeam]] as const) {
     const heroes: Hero[] = team.map((cls, i) => {
-      const race = rules.races[cls] ?? CLASSES[cls].race, r = RACES[race];
-      return { id: side + i, side, cls, race, hp: r.hp, max: r.hp, spd: r.spd, shield: 0, st: {}, state: 'alive', ghost: 0, acted: false, gnomeUsed: false };
+      const race = rules.races[cls] ?? CLASSES[cls].race, r = RACES[race], hp = raceHp(rules, race);
+      return { id: side + i, side, cls, race, hp, max: hp, spd: r.spd + (rules.simultaneous ? CLASSES[cls].speed ?? 0 : 0), shield: 0, st: {}, state: 'alive', ghost: 0, acted: false, gnomeUsed: false };
     });
     const deck: CardInst[] = [];
     heroes.forEach((h) => classCards(rules, h.cls).forEach((c) => { deck.push({ uid: ++S.uid, card: c, owner: h.id }); deck.push({ uid: ++S.uid, card: c, owner: h.id }); }));
@@ -84,6 +87,10 @@ export function newGame(pTeam: ClassId[], eTeam: ClassId[], seed: number, opts: 
 }
 export const other = (s: Side): Side => (s === 'p' ? 'e' : 'p');
 export const hero = (S: State, id: string): Hero => S.sides[id[0] as Side].heroes.find((h) => h.id === id)!;
+/** a actúa antes que b: en el modo a la vez, según el orden de la ronda; si no, por velocidad */
+export const before = (S: State, a: Hero, b: Hero) => S.order.length ? S.order.indexOf(a.id) < S.order.indexOf(b.id) : a.spd > b.spd;
+/** Celeridad y Torpeza: ±20 % */
+export const speedOf = (h: Hero) => h.spd * (1 + (h.st.haste ? .2 : 0) - (h.st.slow ? .2 : 0));
 export const alive = (S: State, side: Side) => S.sides[side].heroes.filter((h) => h.state === 'alive');
 /** a quién le pueden pegar: con lastStand, también a los Fantasmas */
 const hittable = (S: State, side: Side) => S.sides[side].heroes.filter((h) => h.state === 'alive' || (S.rules.lastStand && h.state === 'ghost'));
@@ -98,7 +105,8 @@ function draw(S: State, side: Side, n: number, ev: GameEvent[]) {
   }
 }
 
-export function startTurn(S: State, side: Side): GameEvent[] {
+/** settle = false: no mira todavía si alguien perdió (modo a la vez: el sangrado y los Fantasmas les tocan a los dos antes). */
+export function startTurn(S: State, side: Side, settle = true): GameEvent[] {
   const ev: GameEvent[] = [], P = S.sides[side], R = S.rules;
   S.turn = side; if (side === S.first) S.round++;
   P.turns++;
@@ -117,7 +125,7 @@ export function startTurn(S: State, side: Side): GameEvent[] {
       ev.push({ t: 'hit', id: h.id, v, abs: 0, adv: 0, bleed: 1 });
       if (h.hp <= 0) fall(S, h, ev, 0, true);
     }
-    check(S, ev);
+    if (settle) check(S, ev);
     if (S.over) return ev;
   }
   draw(S, side, P.turns === 1 ? (side === S.first ? R.firstHand : R.firstDraw) : R.draw, ev);
@@ -140,7 +148,7 @@ export function targetsFor(S: State, side: Side, c: CardInst): string[] {
   switch (card.target) {
     case 'enemy': return enemyTargets(S, side).map((x) => x.id);
     case 'ally': return alive(S, side).map((x) => x.id);
-    case 'allyGhost': return S.sides[side].heroes.filter((x) => x.state === 'ghost').map((x) => x.id);
+    case 'allyGhost': return S.sides[side].heroes.filter((x) => x.state === 'ghost' && x !== h).map((x) => x.id); // un Fantasma no se resucita solo
     case 'self': return [h.id];
     default: return [];
   }
@@ -195,6 +203,7 @@ function goOut(S: State, h: Hero, ev: GameEvent[]) {
   h.state = 'out'; h.ghost = 0; ev.push({ t: 'out', id: h.id });
   P.hand = P.hand.filter(keep); P.deck = P.deck.filter(keep); P.discard = P.discard.filter(keep); P.prepared = P.prepared.filter(keep);
 }
+const perCard = (S: State) => S.rules.simultaneous && S.rules.poisonPerCard > 0;
 /** El Fantasma pierde vidas; en 0 sale. */
 function loseSouls(S: State, h: Hero, v: number, ev: GameEvent[]) {
   if (h.state !== 'ghost') return;
@@ -229,7 +238,8 @@ function damage(S: State, src: Hero, tgt: Hero, card: CardDef, base: number, opt
 }
 
 /** Juega una carta. Lanza Error si la jugada no es válida (whyNot u objetivo). */
-export function playCard(S: State, side: Side, uid: number, targetId?: string | null): GameEvent[] {
+/** guarded: el escudo y el Juramento ya se pusieron al empezar la ronda (modo a la vez). */
+export function playCard(S: State, side: Side, uid: number, targetId?: string | null, guarded = false): GameEvent[] {
   const P = S.sides[side], c = P.hand.find((x) => x.uid === uid);
   if (!c) throw new Error('carta inexistente');
   const why = whyNot(S, side, c); if (why) throw new Error(why);
@@ -246,7 +256,7 @@ export function playCard(S: State, side: Side, uid: number, targetId?: string | 
   // cada carta que juega un Fantasma le cuesta una vida; si era la última, la carta igual se resuelve
   if (S.rules.lastStand && h.state === 'ghost') loseSouls(S, h, 1, ev);
   // veneno al actuar
-  if (h.st.poison && h.state === 'alive') {
+  if (h.st.poison && h.state === 'alive' && !perCard(S)) {
     const v = Math.min(h.hp, h.st.poison * S.rules.poisonPerStack); h.hp -= v;
     ev.push({ t: 'hit', id: h.id, v, abs: 0, adv: 0, poison: 1 });
     if (h.hp <= 0) { fall(S, h, ev, 0, true); if (h.state !== 'alive') { ev.unshift({ t: 'cast', side, hero: h.id, card: card.id, target: null, fizzle: 1 }); check(S, ev); return ev; } }
@@ -259,8 +269,8 @@ export function playCard(S: State, side: Side, uid: number, targetId?: string | 
   }
   // cartas preparadas del rival
   const foe = other(side);
-  if (card.school === 'arcana') {
-    const counter = takePrepared(S, foe, 'enemyArcana');
+  {
+    const counter = takePrepared(S, foe, 'enemyCard') ?? (card.school === 'arcana' ? takePrepared(S, foe, 'enemyArcana') : null);
     if (counter) {
       ev.push({ t: 'trigger', side: foe, card: counter.card, on: h.id });
       ev.push({ t: 'cast', side, hero: h.id, card: card.id, target: tg && tg.id, fizzle: 1 });
@@ -295,6 +305,7 @@ export function playCard(S: State, side: Side, uid: number, targetId?: string | 
       let bonus = 0;
       if (fx.bonusActed && f.acted) bonus = fx.bonusActed;
       if (fx.bonusCC && (f.st.para || f.st.root)) bonus = fx.bonusCC;
+      if (fx.bonusFirst && before(S, h, f)) bonus = fx.bonusFirst;
       const hadShield = f.shield > 0;
       damage(S, h, f, card, card.dmg, { pierce: fx.pierce, bonus, crit }, ev);
       if (f.state !== 'alive') continue;
@@ -302,22 +313,26 @@ export function playCard(S: State, side: Side, uid: number, targetId?: string | 
       if (fx.poison) { f.st.poison = (f.st.poison || 0) + fx.poison; ev.push({ t: 'status', id: f.id, k: 'poison' }); }
       if (fx.vuln) setSt(f, 'vuln', 1, ev);
       if (fx.root) setSt(f, 'root', 1, ev);
+      if (fx.slow) setSt(f, 'slow', 2, ev);
       if (fx.wound || (crit && card.melee && S.rules.critWound)) setSt(f, 'wound', 1, ev);
     }
     if (h.st.rally) { delete h.st.rally; ev.push({ t: 'status', id: h.id, k: 'rally' }); }
   }
   if (fx.paralyze && tg && tg.state === 'alive') {
-    if (fx.failIfFaster && tg.spd > h.spd) ev.push({ t: 'miss', id: tg.id });
+    if (fx.failIfFaster && before(S, tg, h)) ev.push({ t: 'miss', id: tg.id });
     else setSt(tg, 'para', 1, ev);
   }
-  if (card.shield) gainShield(h, card.shield, ev);
+  if (card.shield && !guarded) gainShield(h, card.shield, ev);
+  if (card.heal && card.target === 'allies') for (const a of alive(S, side)) heal(a, crit ? Math.round(card.heal * S.rules.critMult) : card.heal, ev);
   if (card.heal && tg) { let v = card.heal; if (fx.lowBonus && tg.hp < tg.max / 2) v += fx.lowBonus; heal(tg, crit ? Math.round(v * S.rules.critMult) : v, ev); }
   if (fx.cleansePoison && tg) { const n = tg.st.poison || 0; delete tg.st.poison; ev.push({ t: 'status', id: tg.id, k: 'poison' }); if (n) heal(tg, n * fx.cleansePoison, ev); }
   if (fx.cleanseCC && tg) { delete tg.st.para; delete tg.st.root; ev.push({ t: 'status', id: tg.id, k: 'para' }); }
   if (fx.bless && tg) setSt(tg, 'bless', 1, ev);
   if (fx.invis) setSt(h, 'invis', 1, ev);
-  if (fx.taunt) setSt(h, 'taunt', 1, ev);
+  if (fx.taunt && !guarded) setSt(h, 'taunt', 1, ev);
   if (fx.rally) for (const a of alive(S, side)) setSt(a, 'rally', fx.rally, ev);
+  // 2: la ronda en curso y la que viene, que es la que ordena
+  if (fx.haste) for (const a of card.target === 'allies' ? alive(S, side) : tg ? [tg] : []) setSt(a, 'haste', 2, ev);
   if (fx.healLowest) { const a = alive(S, side).sort((x, y) => x.hp / x.max - y.hp / y.max)[0]; if (a) heal(a, fx.healLowest, ev); }
   if (fx.exhaust) { P.exhausted = true; ev.push({ t: 'exhaust', side }); }
   if (fx.revive && tg) {
@@ -328,27 +343,119 @@ export function playCard(S: State, side: Side, uid: number, targetId?: string | 
   return ev;
 }
 
-function check(S: State, ev: GameEvent[]) {
-  if (S.over) return;
-  for (const s of ['p', 'e'] as const) if (!hittable(S, s).length) { S.over = { winner: other(s), reason: 'wipe' }; ev.push({ t: 'end', ...S.over }); return; }
+// ---------- modo a la vez (rules.simultaneous) ----------
+/** Los dos lados empiezan la ronda juntos: maná, robo y sangrado. Después cada uno arma su jugada y se llama a resolveRound. */
+export function startRound(S: State): GameEvent[] {
+  const ev = startTurn(S, S.first, false);
+  ev.push(...startTurn(S, other(S.first)));
+  S.turn = null;
+  // el orden queda a la vista antes de elegir; los empates se sortean acá
+  const tie = new Map([...S.sides.p.heroes, ...S.sides.e.heroes].map((h) => [h, random(S)] as const));
+  S.order = [...tie.keys()].sort((a, b) => speedOf(b) - speedOf(a) || tie.get(b)! - tie.get(a)!).map((h) => h.id);
+  return ev;
+}
+/** maná que suma la jugada (el descuento del Gnomo vale para su primera carta de Arcana) */
+export function planCost(S: State, side: Side, plan: Plan[]): number {
+  const arcana = new Set<string>();
+  let cost = 0;
+  for (const pl of plan) {
+    const c = S.sides[side].hand.find((x) => x.uid === pl.uid); if (!c) continue;
+    const card = cardOf(S, c.card), h = hero(S, c.owner), gnome = h.race === 'gnomo' && card.school === 'arcana';
+    cost += gnome && !h.gnomeUsed && !arcana.has(h.id) ? Math.max(0, card.cost - 1) : card.cost;
+    if (gnome) arcana.add(h.id);
+  }
+  return cost;
+}
+/** null si el lado puede jugar esas cartas esta ronda, contra el estado del principio de la ronda; si no, el motivo. */
+export function planError(S: State, side: Side, plan: Plan[]): string | null {
+  const P = S.sides[side], seen = new Set<number>(), turn = S.turn;
+  S.turn = side;
+  try {
+    for (const pl of plan) {
+      const c = P.hand.find((x) => x.uid === pl.uid);
+      if (!c || seen.has(pl.uid)) return 'carta inexistente';
+      seen.add(pl.uid);
+      const card = cardOf(S, c.card), why = whyNot(S, side, c);
+      if (why && why !== 'Falta maná') return why;
+      if (needsTarget(card) && !targetsFor(S, side, c).includes(pl.target!)) return 'objetivo inválido';
+    }
+    return planCost(S, side, plan) > P.mana ? 'Falta maná' : null;
+  } finally { S.turn = turn; }
+}
+/** Resuelve las dos jugadas: primero los escudos y el Juramento de todos, después cada carta en el orden de la ronda
+ *  (S.order; las de un mismo héroe en el orden en que se eligieron). Si el objetivo ya cayó, va al primero que quede;
+ *  si la carta ya no se puede jugar (Inmovilizado, sin objetivo) se pierde con su maná. Termina la ronda de los dos.
+ *  step: se llama con los eventos de cada paso (escudos, cada carta, fin de ronda), para que la pantalla los anime de a uno. */
+export function resolveRound(S: State, plans: Record<Side, Plan[]>, step?: (ev: GameEvent[]) => void): GameEvent[] {
+  for (const s of ['p', 'e'] as const) { const why = planError(S, s, plans[s]); if (why) throw new Error(why); }
+  const ev: GameEvent[] = [];
+  const q = (['p', 'e'] as const).flatMap((side) => plans[side].map((pl, i) => ({ ...pl, side, i, c: S.sides[side].hand.find((x) => x.uid === pl.uid)! })));
+  for (const x of q) {
+    const card = cardOf(S, x.c.card), h = hero(S, x.c.owner);
+    if (card.shield) gainShield(h, card.shield, ev);
+    if (card.fx.taunt) setSt(h, 'taunt', 1, ev);
+  }
+  let from = 0;
+  const done = () => { if (step && ev.length > from) step(ev.slice(from)); from = ev.length; };
+  done();
+  const at = (x: (typeof q)[number]) => S.order.indexOf(x.c.owner);
+  q.sort((a, b) => at(a) - at(b) || a.i - b.i);
+  for (const x of q) {
+    if (S.over) break;
+    const P = S.sides[x.side], c = P.hand.find((y) => y.uid === x.uid);
+    if (!c) continue; // su héroe salió de la partida
+    S.turn = x.side;
+    const card = cardOf(S, c.card), ts = targetsFor(S, x.side, c);
+    if (whyNot(S, x.side, c) || (needsTarget(card) && !ts.length)) {
+      P.mana -= effCost(S, c, hero(S, c.owner)); P.hand = P.hand.filter((y) => y !== c); P.discard.push(c);
+      ev.push({ t: 'cast', side: x.side, hero: c.owner, card: card.id, target: null, fizzle: 1 });
+      done(); continue;
+    }
+    const ghosts = [...S.sides.p.heroes, ...S.sides.e.heroes].filter((g) => g.state === 'ghost').map((g) => [g, g.ghost] as const);
+    ev.push(...playCard(S, x.side, x.uid, needsTarget(card) && !ts.includes(x.target!) ? ts[0] : x.target, true));
+    // cada carta de la ronda le cuesta 1 vida a cada Fantasma (si no se la sacó ya: la jugó él o lo atacaron)
+    for (const [g, v] of ghosts) if (!S.over && g.state === 'ghost' && g.ghost === v) loseSouls(S, g, 1, ev);
+    // y le saca vida a cada envenenado (Kojin: 1,5 por pila por cada golpe o acción)
+    if (perCard(S)) for (const p of [...alive(S, 'p'), ...alive(S, 'e')]) if (p.st.poison) {
+      const v = Math.min(p.hp, Math.round(p.st.poison * S.rules.poisonPerCard)); p.hp -= v;
+      ev.push({ t: 'hit', id: p.id, v, abs: 0, adv: 0, poison: 1 });
+      if (p.hp <= 0) fall(S, p, ev, 0, true);
+    }
+    check(S, ev);
+    done();
+  }
+  if (!S.over) { S.turn = S.first; ev.push(...endTurn(S, S.first, false)); S.turn = other(S.first); ev.push(...endTurn(S, S.turn)); }
+  S.turn = null;
+  done();
+  return ev;
 }
 
-export function endTurn(S: State, side: Side): GameEvent[] {
+function check(S: State, ev: GameEvent[]) {
+  if (S.over) return;
+  const down = (['p', 'e'] as const).filter((s) => !hittable(S, s).length);
+  if (!down.length) return;
+  // caen los dos a la vez (sangrado en el modo a la vez): se sortea
+  const loser = down.length === 2 ? (random(S) < .5 ? 'p' : 'e') : down[0];
+  S.over = { winner: other(loser), reason: 'wipe' }; ev.push({ t: 'end', ...S.over });
+}
+
+export function endTurn(S: State, side: Side, settle = true): GameEvent[] {
   const ev: GameEvent[] = [], P = S.sides[side];
   if (S.over) return ev;
   for (const h of P.heroes) {
     if (h.state === 'alive') {
-      if (h.st.poison) { h.st.poison--; if (!h.st.poison) delete h.st.poison; ev.push({ t: 'status', id: h.id, k: 'poison' }); }
+      if (h.st.poison && !perCard(S)) { h.st.poison--; if (!h.st.poison) delete h.st.poison; ev.push({ t: 'status', id: h.id, k: 'poison' }); }
       if (h.st.root) { delete h.st.root; ev.push({ t: 'status', id: h.id, k: 'root' }); }
       // la parálisis dura hasta que el héroe juega una carta o termina su turno
       if (h.st.para) { delete h.st.para; ev.push({ t: 'status', id: h.id, k: 'para' }); }
       if (h.st.wound) { delete h.st.wound; ev.push({ t: 'status', id: h.id, k: 'wound' }); }
+      for (const k of ['haste', 'slow'] as const) if (h.st[k] && !--h.st[k]!) { delete h.st[k]; ev.push({ t: 'status', id: h.id, k }); }
     } else if (h.state === 'ghost') {
-      if (S.rules.lastStand) { if (!h.acted) loseSouls(S, h, 1, ev); }
+      if (S.rules.lastStand) { if (!h.acted && !S.rules.simultaneous) loseSouls(S, h, 1, ev); } // a la vez ya pierde 1 por cada carta de la ronda
       else if (--h.ghost <= 0) goOut(S, h, ev);
     }
   }
-  check(S, ev);
+  if (settle) check(S, ev);
   // sin sangrado, en la ronda tope gana quien tiene más vida total
   if (!S.over && !S.rules.bleedFrom && side !== S.first && S.round >= S.rules.maxRounds) {
     const tot = (s: Side) => S.sides[s].heroes.reduce((a, h) => a + h.hp, 0), a = tot('p'), b = tot('e');

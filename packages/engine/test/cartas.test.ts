@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { CARDS, endTurn, RULES, startTurn, targetsFor } from '../src';
+import { CARDS, CLASS_IDS, classCards, endTurn, RULES, startTurn, targetsFor } from '../src';
 import { h, jugar, mesa, motivo } from './helpers';
 
 describe('cartas', () => {
@@ -81,6 +81,24 @@ describe('cartas', () => {
     expect([h(S, 'p2').state, h(S, 'p2').hp]).toEqual(['alive', 168]);
     Object.assign(h(S, 'p0'), { hp: 0, state: 'ghost', ghost: 2 });
     expect(motivo(S, 'p1', 'resucitar')).toBe('Resucitar ya se usó en esta partida');
+  });
+  it('Dardo 80 que ignora 20 % del escudo; la Descarga deja Torpeza y no paraliza', () => {
+    const S = mesa(undefined, undefined, { ...RULES, crits: false, hpScale: 1 }); h(S, 'e0').shield = 50;
+    jugar(S, 'p0', 'dardo', 'e0'); expect(h(S, 'e0').hp).toBe(380 - 40); // 80 - (50 × 0,8)
+    jugar(S, 'p0', 'descarga', 'e0');
+    expect([h(S, 'e0').hp, h(S, 'e0').st.slow, h(S, 'e0').st.para]).toEqual([380 - 40 - 110, 2, undefined]); // le quedaban 10 de escudo
+  });
+  it('Elemental de agua cura 30 a cada aliado; Juicio pega 80', () => {
+    const S = mesa(['druida', 'paladin', 'mago'], undefined, { ...RULES, crits: false, hpScale: 1 });
+    for (const id of ['p0', 'p1', 'p2']) h(S, id).hp = 100;
+    jugar(S, 'p0', 'elementalAgua');
+    expect(['p0', 'p1', 'p2'].map((id) => h(S, id).hp)).toEqual([133, 130, 130]); // Elfo: +10 %
+    jugar(S, 'p1', 'juicio', 'e1'); expect(h(S, 'e1').hp).toBe(340 - 80);
+  });
+  it('un Fantasma no se puede resucitar a sí mismo', () => {
+    const S = mesa();
+    Object.assign(h(S, 'p1'), { hp: 0, state: 'ghost', ghost: 2 });
+    expect(targetsFor(S, 'p', { uid: 0, card: 'resucitar', owner: 'p1' })).toEqual([]);
   });
   it('Remover parálisis: quita Parálisis e Inmovilizado', () => {
     const S = mesa();
@@ -235,7 +253,7 @@ describe('cálculo de daño', () => {
 });
 
 describe('etapa 4 (reglas actuales)', () => {
-  const nueva = (p?: Parameters<typeof mesa>[0], e?: Parameters<typeof mesa>[1]) => mesa(p, e, { ...RULES, crits: false }); // sin el azar de los críticos (los prueba fantasma.test.ts)
+  const nueva = (p?: Parameters<typeof mesa>[0], e?: Parameters<typeof mesa>[1]) => mesa(p, e, { ...RULES, crits: false, hpScale: 1 }); // sin el azar de los críticos (los prueba fantasma.test.ts) y con la vida de la raza tal cual
   const turnoRival = (S: ReturnType<typeof mesa>) => { endTurn(S, 'p'); startTurn(S, 'e'); S.sides.e.mana = 10; S.sides.e.hand = []; };
 
   it('Guerrero Enano: 450 de vida, inmune a Inmovilizado, sin bono de Orco', () => {
@@ -265,10 +283,10 @@ describe('etapa 4 (reglas actuales)', () => {
     const S = nueva(); jugar(S, 'p0', 'corteProfundo', 'e0');
     expect([h(S, 'e0').hp, h(S, 'e0').st.wound]).toEqual([360, 1]);
     turnoRival(S); h(S, 'e0').hp = 300;
-    jugar(S, 'e0', 'curarHeridas', 'e0'); expect(h(S, 'e0').hp).toBe(350); // 100 a la mitad
+    jugar(S, 'e0', 'curarHeridas', 'e0'); expect(h(S, 'e0').hp).toBe(335); // 70 a la mitad
     endTurn(S, 'e'); expect(h(S, 'e0').st.wound).toBeUndefined();
   });
-  it('Contrahechizo: queda boca abajo y anula la próxima Arcana del rival, que la paga igual', () => {
+  it('Contrahechizo: queda boca abajo y anula la próxima carta del rival, sea cual sea, que la paga igual', () => {
     const S = nueva();
     const ev = jugar(S, 'p1', 'contrahechizo');
     expect(ev).toEqual([{ t: 'prepare', side: 'p', hero: 'p1', uid: S.uid }]);
@@ -277,6 +295,9 @@ describe('etapa 4 (reglas actuales)', () => {
     const ev2 = jugar(S, 'e0', 'descarga', 'p2');
     expect(ev2).toContainEqual({ t: 'trigger', side: 'p', card: 'contrahechizo', on: 'e0' });
     expect([h(S, 'p2').hp, S.sides.e.mana, S.sides.p.prepared.length]).toEqual([450, 8, 0]);
+    const T = nueva(); jugar(T, 'p1', 'contrahechizo'); turnoRival(T);
+    expect(jugar(T, 'e2', 'tajo', 'p2')).toContainEqual({ t: 'trigger', side: 'p', card: 'contrahechizo', on: 'e2' });
+    expect(h(T, 'p2').hp).toBe(450);
     jugar(S, 'e0', 'descarga', 'p2'); expect(h(S, 'p2').hp).toBeLessThan(450);
   });
   it('Trampa de espinas: el que juega cuerpo a cuerpo recibe 60 e Inmovilizado; su carta igual sale', () => {
@@ -308,5 +329,48 @@ describe('etapa 4 (reglas actuales)', () => {
     Object.assign(h(S, 'p1'), { hp: 0, state: 'ghost', ghost: 1, acted: false });  // pasa el turno sin jugar: pierde su última vida
     endTurn(S, 'p');
     expect(S.sides.p.prepared).toEqual([]);
+  });
+});
+
+// p0 Cazador (Elfo 340, vel 42, Acero), p1 Bardo (Humano, vel 35), p2 Guerrero; e0 Clérigo (vel 35, Fe), e1 Druida (vel 42), e2 Paladín (vel 28)
+describe('Cazador y Bardo', () => {
+  const m = () => mesa(['cazador', 'bardo', 'guerrero']);
+  it('Flecha certera: +30 % si actúa antes; con la misma velocidad, no', () => {
+    const S = m(); jugar(S, 'p0', 'flechaCertera', 'e0'); expect(h(S, 'e0').hp).toBe(380 - 78);
+    jugar(S, 'p0', 'flechaCertera', 'e1'); expect(h(S, 'e1').hp).toBe(340 - 69); // 60 × 1,15 de Acero contra Sombra
+  });
+  it('Tiro rápido: 20, +30 % si actúa antes', () => { const S = m(); jugar(S, 'p0', 'tiroRapido', 'e0'); expect(h(S, 'e0').hp).toBe(380 - 26); });
+  it('Flecha élfica: 60 y Torpeza por dos finales de turno', () => {
+    const S = m(); jugar(S, 'p0', 'flechaElfica', 'e0');
+    expect([h(S, 'e0').hp, h(S, 'e0').st.slow]).toEqual([320, 2]);
+  });
+  it('Flecha eléctrica: ignora la mitad del escudo', () => {
+    const S = m(); h(S, 'e0').shield = 100; jugar(S, 'p0', 'flechaElectrica', 'e0');
+    expect([h(S, 'e0').hp, h(S, 'e0').shield]).toEqual([340, 50]);
+  });
+  it('Lluvia de flechas: 40 a cada enemigo', () => {
+    const S = m(); jugar(S, 'p0', 'lluviaFlechas');
+    expect([h(S, 'e0').hp, h(S, 'e2').hp]).toEqual([340, 410]);
+  });
+  it('Canción de Celeridad: Celeridad a los aliados y escudo al Bardo', () => {
+    const S = m(); jugar(S, 'p1', 'cancionCeleridad');
+    expect(['p0', 'p1', 'p2'].map((id) => h(S, id).st.haste)).toEqual([2, 2, 2]);
+    expect(h(S, 'p1').shield).toBe(33);
+  });
+  it('Balada de Torpeza: 80 y Torpeza', () => {
+    const S = m(); jugar(S, 'p1', 'baladaTorpeza', 'e0');
+    expect([h(S, 'e0').hp, h(S, 'e0').st.slow]).toEqual([300, 2]);
+  });
+  it('Acorde estridente: Paraliza al más lento, falla contra el más rápido', () => {
+    const S = m(); jugar(S, 'p1', 'acordeEstridente', 'e2'); jugar(S, 'p1', 'acordeEstridente', 'e1');
+    expect([h(S, 'e2').st.para, h(S, 'e1').st.para]).toEqual([1, undefined]);
+  });
+  it('Curar heridas leves y Nota disonante', () => {
+    const S = m(); h(S, 'p2').hp = 300; jugar(S, 'p1', 'curarLeves', 'p2'); jugar(S, 'p1', 'notaDisonante', 'e0');
+    expect([h(S, 'p2').hp, h(S, 'e0').hp]).toEqual([335, 355]);
+  });
+  it('Curar heridas graves es solo del Clérigo y Leves del Bardo; el Druida trae Curar veneno de extra', () => {
+    const con = (id: string) => CLASS_IDS.filter((k) => classCards(RULES, k).includes(id));
+    expect([con('curarHeridas'), con('curarLeves'), con('curarVeneno')]).toEqual([['clerigo'], ['bardo'], ['druida']]);
   });
 });

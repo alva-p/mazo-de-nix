@@ -13,7 +13,8 @@ const { values } = parseArgs({ options: {
 const n = Number(values.n);
 
 const teams: ClassId[][] = [];
-for (let a = 0; a < 6; a++) for (let b = a + 1; b < 6; b++) for (let c = b + 1; c < 6; c++) teams.push([CLASS_IDS[a], CLASS_IDS[b], CLASS_IDS[c]]);
+const K = CLASS_IDS.length;
+for (let a = 0; a < K; a++) for (let b = a + 1; b < K; b++) for (let c = b + 1; c < K; c++) teams.push([CLASS_IDS[a], CLASS_IDS[b], CLASS_IDS[c]]);
 
 // por clase:carta, contando cada lado de cada partida en que la clase juega
 interface CardStat { games: number; played: number; plays: number; winPlayed: number; winNot: number }
