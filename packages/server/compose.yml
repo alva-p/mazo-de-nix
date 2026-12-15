@@ -1,6 +1,8 @@
 # El servidor no publica puertos: solo lo alcanza el túnel de Cloudflare (cloudflared), que conecta hacia afuera.
 # En Cloudflare Zero Trust → Networks → Tunnels: crear un túnel, copiar su token a .env (TUNNEL_TOKEN=...) y agregar
-# un Public Hostname (por ejemplo nix.tudominio.com) que apunte a http://servidor:8787.
+# un Public Hostname (por ejemplo nix.tudominio.com) que apunte a http://servidor:8787. Levantar con:
+#   docker compose -f packages/server/compose.yml --profile tunel up -d --build
+# Si el homelab ya tiene su cloudflared, levantar solo el servidor (sin --profile) y llegarle desde ese túnel.
 services:
   servidor:
     build: { context: ../.., dockerfile: packages/server/Dockerfile }
@@ -14,9 +16,10 @@ services:
     mem_limit: 256m
     pids_limit: 100
   tunel:
+    profiles: [tunel]
     image: cloudflare/cloudflared:latest
     command: tunnel --no-autoupdate run
     environment:
-      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?Falta TUNNEL_TOKEN en .env}
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
     restart: unless-stopped
     depends_on: [servidor]
