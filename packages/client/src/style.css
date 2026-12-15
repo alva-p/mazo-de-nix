@@ -77,6 +77,8 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .barca { position: absolute; left: 50%; bottom: 0; width: calc(112px * var(--k)); height: calc(66px * var(--k)); translate: -50% 0; background: 0 0 / 100% 100% no-repeat; pointer-events: none; }
 .barca.proa { clip-path: inset(calc(100% - 13px * var(--k)) 0 0 0); }
 .hero.onboat > .fig { left: calc(-18px * var(--k)); top: calc(-10px * var(--k)); }
+.hero.onboat > .shieldbadge { margin: calc(-10px * var(--k)) 0 0 calc(-18px * var(--k)); }
+.team.foe .hero.onboat > .shieldbadge { margin-left: calc(18px * var(--k)); }
 .team.foe .hero.onboat > .fig { left: calc(18px * var(--k)); }
 .hero.target { background: radial-gradient(#d9b45a33, transparent 70%); outline: 2px dashed var(--gold); animation: pulse 1s infinite; }
 .hero.shielded > .fig { filter: drop-shadow(0 0 3px #a8dcff) drop-shadow(0 0 9px #4aa8ffcc) drop-shadow(0 3px 0 #0007); }
@@ -99,10 +101,10 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .team.you .bar i { background: linear-gradient(#5ad08a, #23804c); }
 .hp { font-size: 10px; color: var(--dim); }
 .hp em { color: #9fd0ff; font-style: normal; font-weight: bold; }
-/* escudo: barra azul debajo de la vida (largo = escudo / vida máxima) e insignia con el número al costado del cartel */
+/* escudo: barra azul debajo de la vida (largo = escudo / vida máxima) e insignia con el número arriba a la izquierda de la cabeza */
 .shieldbar { height: 5px; background: #0f2236; border-radius: 3px; overflow: hidden; }
 .shieldbar i { display: block; height: 100%; background: linear-gradient(#bfe6ff, #3d8fe0); box-shadow: 0 0 4px #7cc4ff; transition: width .4s; }
-.shieldbadge { position: absolute; left: -13px; top: 50%; translate: 0 -50%; min-width: 24px; height: 26px; padding: 0 3px; display: grid; place-items: center;
+.shieldbadge { position: absolute; z-index: 100; left: calc(4px * var(--k)); top: calc(-4px * var(--k)); translate: -50% 0; min-width: 24px; height: 26px; padding: 0 3px; display: grid; place-items: center;
   font: bold 11px/1 system-ui, sans-serif; color: #fff; text-shadow: 0 1px 1px #000;
   background: linear-gradient(#7cc4ff, #2a6fc0); border: 1px solid #d6efff; border-radius: 50% 50% 45% 45% / 35% 35% 65% 65%; box-shadow: 0 0 6px #4aa8ff; }
 .chips { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; }

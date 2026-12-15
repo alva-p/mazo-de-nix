@@ -324,8 +324,8 @@ function heroHTML(h: E.Hero, targets: string[]) {
   const [tx, ty, boat] = field[h.side === ME ? 'you' : 'foe'][Number(h.id.slice(1))];
   const barca = boat ? `<span class="barca" style="background-image:url(equipo/barca-${viewOf(h)}.png)"></span>` : '';
   return `<button class="hero ${h.state}${isTarget ? ' target' : ''}${h.st.invis ? ' invis' : ''}${boat ? ' onboat' : ''}${h.shield ? ' shielded' : ''}" style="--tx:${tx};--ty:${ty}" data-id="${h.id}" ${isTarget ? '' : 'tabindex="-1"'} aria-label="${name}${h.side === ME ? '' : ' rival'}: ${h.hp} de ${h.max}">
-    ${barca}${heroSprite(h)}${barca.replace('barca"', 'barca proa"')}
-    <span class="plate">${h.shield ? `<span class="shieldbadge" title="Escudo: frena ${h.shield} de daño hasta tu próximo turno">${h.shield}</span>` : ''}<b>${name}</b><span class="bar"><i style="width:${h.hp / h.max * 100}%"></i></span>
+    ${barca}${heroSprite(h)}${barca.replace('barca"', 'barca proa"')}${h.shield ? `<span class="shieldbadge" title="Escudo: frena ${h.shield} de daño hasta tu próximo turno">${h.shield}</span>` : ''}
+    <span class="plate"><b>${name}</b><span class="bar"><i style="width:${h.hp / h.max * 100}%"></i></span>
     ${h.shield ? `<span class="shieldbar"><i style="width:${Math.min(100, h.shield / h.max * 100)}%"></i></span>` : ''}
     <span class="hp">${h.state === 'ghost' ? `Fantasma · ${souls(h.ghost)}` : h.state === 'out' ? 'Fuera' : `${h.hp}/${h.max}`}</span>
     <span class="chips">${chips}</span></span></button>`;
