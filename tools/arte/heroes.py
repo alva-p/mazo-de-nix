@@ -30,6 +30,7 @@ VIEWS = (('you', ao.E), ('foe', ao.W), ('front', ao.S))
 CLASSES = {
     'mago': ('MAGO', 'gnomo'), 'clerigo': ('CLERIGO', 'humano'), 'guerrero': ('GUERRERO', 'enano'),
     'asesino': ('ASESINO', 'elfoOscuro'), 'druida': ('DRUIDA', 'elfo'), 'paladin': ('PALADIN', 'humano'),
+    'cazador': ('CAZADOR', 'elfo'), 'bardo': ('BARDO', 'humano'),
 }
 SHORT = {'enano', 'gnomo'}  # usan las armaduras (E/G) y la animación de arma para razas bajas
 # Equipo con el que arranca cada clase (números de animación de AO, no de objeto)
@@ -40,6 +41,8 @@ DEFAULT = {
     'asesino': dict(cuerpo=140, cabeza=201, arma=52, casco=11),          # Túnica Negra, Daga +4, Casco de Lobo
     'druida': dict(cuerpo=339, cabeza=101, arma=9),                      # Brial del Bosque, Bastón Nudoso
     'paladin': dict(cuerpo=195, cabeza=9, arma=28, escudo=1, casco=8),   # Placas Completa +2, Martillo de Guerra, Escudo Imperial, Casco de Plata
+    'cazador': dict(cuerpo=58, cabeza=103, arma=47, casco=9),            # Armadura de Cazador, Arco de Cazador, Capucha de Cazador
+    'bardo': dict(cuerpo=492, cabeza=3, arma=12, casco=5),               # Armadura de Bardo, Daga, Laureles (AO no dibuja el laúd en la mano)
     'fantasma': dict(cuerpo=8, cabeza=500),                              # el fantasma de AO
 }
 # caras de AO de la raza de cada clase (hombres y mujeres)
@@ -50,6 +53,8 @@ FACES = {
     'asesino': [201, 203, 207, 270, 274],
     'druida': [101, 103, 105, 110, 113, 170, 172, 176],
     'paladin': [9, 2, 6, 12, 71, 73, 75],
+    'cazador': [103, 101, 105, 110, 113, 170, 172, 176],
+    'bardo': [3, 1, 5, 7, 70, 72, 74, 76],
 }
 # piel clara de las caras humanas de AO: una ropa que muestra mucha se ve mal en el elfo oscuro
 SKIN = [(255, 204, 139), (255, 203, 138), (255, 188, 106), (255, 211, 157), (255, 183, 94), (255, 174, 74), (255, 179, 85)]
