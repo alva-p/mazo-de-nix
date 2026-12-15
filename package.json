@@ -10,6 +10,7 @@
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
     "sim": "tsx packages/sim/src/sim.ts",
+    "mesa": "tsx packages/sim/src/mesa.ts",
     "dev": "npm run dev -w @te/client"
   },
   "devDependencies": {
