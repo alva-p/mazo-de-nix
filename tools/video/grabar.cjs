@@ -1,7 +1,7 @@
 // Graba una partida armada contra el bot, con la hora de cada cuadro y de cada sonido, para armar un video con audio en sincronía.
 //   npm run dev -w @te/client -- --port 5199                     (en otra terminal)
 //   node tools/video/grabar.cjs <carpeta> <semilla> bardo,mago,guerrero "Canción de Celeridad,Golpe de pomo;Apocalipsis,Tajo"
-//   python3 tools/video/armar.py <carpeta> compartir/video.mp4
+//   python3 tools/video/armar.py <carpeta> compartir/video.mp4 [--desde 30 --hasta 46.6] [--musica assets/campo/ullathorpe.mp3]
 // La semilla fija la partida (rival y mazo): probá varias hasta que la mano traiga las cartas del plan (una ronda por ";").
 // Pide playwright-core (PLAYWRIGHT=ruta si no está instalado) y Chromium (CHROME=ruta del ejecutable).
 const fs = require('fs');
@@ -11,7 +11,7 @@ const PLAN = plan.split(';').map((r) => r.split(','));
 (async () => {
   fs.mkdirSync(out + '/f', { recursive: true });
   const b = await chromium.launch({ executablePath: process.env.CHROME, args: ['--autoplay-policy=no-user-gesture-required'] });
-  const ctx = await b.newContext({ viewport: { width: 1600, height: 900 } });
+  const ctx = await b.newContext({ viewport: { width: 1600, height: 900 } }); // en otros tamaños el mapa no llena la mesa
   await ctx.addInitScript((s) => {
     let a = s >>> 0; Math.random = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
     localStorage.setItem('te-volumen', '0.8');
@@ -23,7 +23,7 @@ const PLAN = plan.split(';').map((r) => r.split(','));
   cdp.on('Page.screencastFrame', (f) => { const name = `f/${String(n++).padStart(5, '0')}.jpg`; fs.writeFileSync(`${out}/${name}`, Buffer.from(f.data, 'base64')); frames.push([f.metadata.timestamp, name]); cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {}); });
   await p.goto('http://localhost:5199/'); await p.waitForSelector('[data-pick]');
   while (await p.locator('[data-pick][aria-pressed="true"]').count()) await p.locator('[data-pick][aria-pressed="true"]').first().click();
-  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1600, maxHeight: 900 });
+  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 95, maxWidth: 1600, maxHeight: 900 });
   await p.mouse.move(800, 450); await p.waitForTimeout(1500);
   for (const c of team.split(',')) { const el = p.locator(`[data-pick="${c}"]`); await el.hover(); await p.waitForTimeout(700); await el.click(); await p.waitForTimeout(600); }
   await p.locator('#play').hover(); await p.waitForTimeout(600); await p.click('#play'); await p.waitForSelector('.orden');
