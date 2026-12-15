@@ -113,16 +113,16 @@ describe('etapa 4: turnos (reglas actuales)', () => {
     startTurn(S, 'p'); expect([S.sides.p.mana, S.sides.p.hand.length]).toEqual([3, 5]);
     endTurn(S, 'p'); startTurn(S, 'e'); expect([S.sides.e.mana, S.sides.e.hand.length]).toEqual([3, 5]);
   });
-  it('desde la ronda 15 cada héroe pierde 20 al empezar su turno, +10 por ronda; sin desempate en la 20', () => {
+  it('desde la ronda 10 cada héroe pierde 20 al empezar su turno, +20 por ronda; sin desempate en la 20', () => {
     const S = newGame(['mago', 'clerigo', 'guerrero'], ['clerigo', 'druida', 'paladin'], 7);
-    startTurn(S, 'p'); S.round = 13; endTurn(S, 'p'); startTurn(S, 'e'); endTurn(S, 'e');
-    startTurn(S, 'p'); expect(S.sides.p.heroes.map((x) => x.hp)).toEqual([300, 380, 450]); // ronda 14
+    startTurn(S, 'p'); S.round = 8; endTurn(S, 'p'); startTurn(S, 'e'); endTurn(S, 'e');
+    startTurn(S, 'p'); expect(S.sides.p.heroes.map((x) => x.hp)).toEqual([300, 380, 450]); // ronda 9
     endTurn(S, 'p'); startTurn(S, 'e'); endTurn(S, 'e');
-    const ev = startTurn(S, 'p'); // ronda 15
+    const ev = startTurn(S, 'p'); // ronda 10
     expect(ev.filter((e) => e.t === 'hit')).toHaveLength(3);
     expect(S.sides.p.heroes.map((x) => x.hp)).toEqual([280, 360, 430]);
     endTurn(S, 'p'); startTurn(S, 'e'); expect(S.sides.e.heroes.map((x) => x.hp)).toEqual([360, 320, 360]) // Paladín humano: 380 - 20;
-    endTurn(S, 'e'); startTurn(S, 'p'); expect(S.sides.p.heroes.map((x) => x.hp)).toEqual([250, 330, 400]); // ronda 16: 30
+    endTurn(S, 'e'); startTurn(S, 'p'); expect(S.sides.p.heroes.map((x) => x.hp)).toEqual([240, 320, 390]); // ronda 11: 40
     S.round = 20; endTurn(S, 'p'); startTurn(S, 'e'); endTurn(S, 'e');
     expect(S.over).toBeNull();
   });

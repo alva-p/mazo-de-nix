@@ -32,7 +32,7 @@ http://localhost:5173/muestra.html muestra todo el arte y el sonido del juego: c
 - 4 cartas nuevas de costo 0: Chispa, Plegaria, Golpe de pomo y Corte profundo.
 - Estado nuevo **Herida**: el herido cura la mitad.
 - **Cartas preparadas**: se juegan boca abajo y se activan solas. Son Contrahechizo, Trampa de espinas y Último aliento.
-- **Sangrado** desde la ronda 15, en lugar del desempate por vida en la ronda 20.
+- **Sangrado** desde la ronda 10 (20, +20 por ronda), en lugar del desempate por vida en la ronda 20. Antes arrancaba en la 15 y casi nunca llegaba: la curación estiraba las partidas a 14 rondas, y hasta 23 con cuatro sanadores en la mesa. Ahora duran 11,6, el que empieza gana el 49,5 % y las clases quedan entre 48 y 52 % (`docs/sim/11-duracion.md`).
 - Ajustes de 7 cartas.
 - **Maná**: los dos arrancan con 3 de maná y 5 cartas (antes el primero 3 y 4, el segundo 4 y 5). Se gana 3 por turno, con tope de 10. Nunca se arranca con 10.
   Empezar da ventaja (54 % en `docs/sim/09-inicio-parejo.md`); se probaron compensaciones para el segundo y se descartaron: quién empieza lo decide piedra, papel o tijera.
@@ -140,7 +140,7 @@ http://localhost:5173/muestra.html muestra todo el arte y el sonido del juego: c
   - Para sumar decisión, probar un **bono de +10 %** si jugás dos cartas de la misma escuela en el turno.
   - Una **barra de vida del equipo** arriba.
 - El modo simultáneo de Kojin (todos eligen a la vez y actúa el más rápido) puede ser un experimento aparte detrás de `RULES`, no el modo principal.
-- El sangrado de la ronda 15 ya cumple el papel de la "luna de sangre" de Axie. Ver con partidas reales si arranca demasiado tarde.
+- El sangrado desde la ronda 10 cumple el papel de la "luna de sangre" de Axie.
 
 ### Más personajes
 - **Hoy:** cara, ropa y equipo se eligen, pero son solo aspecto. A futuro, que el equipo se gane o se compre.

@@ -129,7 +129,7 @@ export const PROTO_RULES: Rules = {
 export const RULES: Rules = {
   ...PROTO_RULES,
   // los dos arrancan con 3 de maná y 5 cartas, como el prototipo; quién empieza sale de piedra, papel o tijera (docs/sim/09)
-  bleedFrom: 15,
+  bleedFrom: 10, bleedStep: 20, // como la luna de sangre de Axie: así la curación no estira la partida (docs/sim/11)
   extraCards: true, prepCards: true,
   lastStand: true, crits: true, blocks: true,
   races: { guerrero: 'enano', paladin: 'humano' },
