@@ -18,6 +18,7 @@ Elegís tres clases, te sentás frente al rival en Nix, Ullathorpe o el muelle d
 - **Estados:** Paralizado, Inmovilizado (no usa cartas cuerpo a cuerpo), Veneno, Vulnerable, Invisible, Herido, Bendito, Agotado.
 - **Fantasma:** el héroe que llega a 0 queda como fantasma con 2 o 3 vidas según la clase. Sigue jugando sus cartas, pero cada carta le cuesta 1 vida, cada ataque que recibe le saca 2 y si pasa el turno sin jugar pierde 1. Si murió por veneno o sangrado, o el golpe lo pasó por mucho, sale directo. Se lo puede resucitar una vez por partida.
 - **Críticos:** cada carta puede salir crítica y hace 1,5 veces el daño o la curación. Los que pegan cuerpo a cuerpo critean más pero pegan un poco menos y tienen menos vidas de fantasma: Asesino 20 %, Guerrero 12 %, Paladín 8 %, Mago, Druida y Clérigo 6 %.
+- **Escudo:** el Guerrero y el Paladín tienen 20 % de chance de frenar la mitad de un golpe cuerpo a cuerpo. Contra los hechizos no sirve.
 - **Sangrado:** desde la ronda 15 todos pierden vida al empezar su turno, para que ninguna partida sea eterna.
 - **Ganás** cuando el rival se queda sin héroes en pie.
 

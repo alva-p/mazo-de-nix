@@ -26,7 +26,7 @@ export type GameEvent =
   | { t: 'cast'; side: Side; hero: string; card: string; target: string | null; fizzle?: 1; crit?: 1 }
   | { t: 'prepare'; side: Side; hero: string; uid: number }
   | { t: 'trigger'; side: Side; card: string; on: string }
-  | { t: 'hit'; id: string; v: number; abs: number; adv: number; poison?: 1; bleed?: 1 }
+  | { t: 'hit'; id: string; v: number; abs: number; adv: number; poison?: 1; bleed?: 1; block?: 1 }
   | { t: 'status'; id: string; k: StatusId }
   | { t: 'immune'; id: string; k: StatusId }
   | { t: 'shield'; id: string; v: number }
@@ -212,6 +212,9 @@ function damage(S: State, src: Hero, tgt: Hero, card: CardDef, base: number, opt
   if (opts.bonus) m *= 1 + opts.bonus;
   if (S.rules.crits) m *= CLASSES[src.cls].force;
   if (opts.crit) m *= S.rules.critMult;
+  // el escudo frena golpes cuerpo a cuerpo; se tira solo si la clase lo lleva, para no tocar el azar de las demás
+  const block = S.rules.blocks && !!card.melee && CLASSES[tgt.cls].block > 0 && random(S) < CLASSES[tgt.cls].block;
+  if (block) m *= 1 - S.rules.blockCut;
   if (tgt.st.vuln) { m *= 1.2; delete tgt.st.vuln; }
   if (tgt.st.bless) { m *= .8; delete tgt.st.bless; }
   let dmg = Math.round(base * m);
@@ -219,7 +222,7 @@ function damage(S: State, src: Hero, tgt: Hero, card: CardDef, base: number, opt
   const abs = Math.min(usable, dmg); tgt.shield -= abs; dmg -= abs;
   const excess = dmg - tgt.hp;
   dmg = Math.min(dmg, tgt.hp); tgt.hp -= dmg;
-  ev.push({ t: 'hit', id: tgt.id, v: dmg, abs, adv });
+  ev.push({ t: 'hit', id: tgt.id, v: dmg, abs, adv, ...(block ? { block: 1 as const } : {}) });
   if (tgt.hp <= 0) fall(S, tgt, ev, excess);
   return dmg;
 }

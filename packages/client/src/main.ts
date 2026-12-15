@@ -31,7 +31,7 @@ function fmt(e: E.GameEvent): string | null {
     case 'turn': return `Ronda ${e.round}: ${e.side === ME ? 'tu turno' : 'turno del rival'}`;
     case 'cast': return `${heroName(e.hero)} juega ${cardName(e.card)}${e.target && e.target !== e.hero ? ' sobre ' + heroName(e.target) : ''}${e.fizzle ? ' y se pierde' : ''}.${e.crit ? ' ¡Crítico!' : ''}`;
     case 'hit': return e.poison ? `${heroName(e.id)} pierde ${e.v} por Veneno.` : e.bleed ? `${heroName(e.id)} sangra ${e.v}.`
-      : `${heroName(e.id)} recibe ${e.v}${e.abs ? ` (${e.abs} al escudo)` : ''}${e.adv > 0 ? ', con ventaja de escuela' : e.adv < 0 ? ', con desventaja de escuela' : ''}.`;
+      : `${heroName(e.id)} recibe ${e.v}${e.abs ? ` (${e.abs} al escudo)` : ''}${e.block ? ', frenado a medias con el escudo' : ''}${e.adv > 0 ? ', con ventaja de escuela' : e.adv < 0 ? ', con desventaja de escuela' : ''}.`;
     case 'heal': return e.v ? `${heroName(e.id)} se cura ${e.v}.` : null;
     case 'shield': return `${heroName(e.id)} gana ${e.v} de escudo.`;
     case 'immune': return `${heroName(e.id)} es inmune a ${E.STATUS[e.k].n}.`;
@@ -56,7 +56,7 @@ function toast(msg: string) {
 
 // ---------- arte ----------
 // lo guardado que ya no está entre las opciones (p. ej. ropas sacadas al elfo oscuro) vuelve al de siempre
-const gearOf = (cls: string) => ({ ...M.heroes[cls].default, ...Object.fromEntries(Object.entries(gear[cls] ?? {}).filter(([s, n]) => n === null || M.heroes[cls].opciones?.[s as Slot]?.includes(n as number))) });
+const gearOf = (cls: string) => ({ ...M.heroes[cls].default, ...Object.fromEntries(Object.entries(gear[cls] ?? {}).filter(([s, n]) => n === null ? !(s === 'escudo' && E.CLASSES[cls as E.ClassId]?.block) : M.heroes[cls].opciones?.[s as Slot]?.includes(n as number))) });
 const heroGear = (h: E.Hero) => h.state !== 'alive' ? M.heroes.fantasma.default : h.side === ME ? gearOf(h.cls) : M.heroes[h.cls].default;
 const viewOf = (h: E.Hero): View => h.side === ME ? 'you' : 'foe';
 const heroSprite = (h: E.Hero) => figure(heroGear(h), viewOf(h), Number(h.id.slice(1)) + (h.side === ME ? 0 : 3), K);
@@ -97,17 +97,22 @@ async function lunge(from: string, to: string, hit: string | undefined, missed: 
   if (!el || !fig || !tg || reduced) { if (!missed) playSound(hit); return; }
   const a = fig.getBoundingClientRect(), b = tg.getBoundingClientRect();
   const dx = (b.left - a.left) * .72, dy = (b.top - a.top) * .72;
-  el.style.zIndex = '5';
-  const walk: Slot[] = ['cuerpo', 'arma', 'escudo'];
-  await Promise.all([animFig(from, walk, 66), fig.animate([{ transform: 'none' }, { transform: `translate(${dx * -.06}px,${dy * -.06}px)`, offset: .35 }, { transform: `translate(${dx}px,${dy}px)` }],
-    { duration: 330, easing: 'ease-in', fill: 'forwards' }).finished]);
+  // en tierra camina; desde el agua la barca se acerca un tercio (así no se sube a la costa) y el héroe salta el resto
+  const boat = el.classList.contains('onboat'), hulls = boat ? [...el.querySelectorAll<HTMLElement>('.barca')] : [];
+  const sail = (k: number, o: KeyframeAnimationOptions) => hulls.map((p) => p.animate(k ? [{ transform: 'none' }, { transform: `translate(${dx * k}px,${dy * k}px)` }] : [{ transform: `translate(${dx * .45}px,${dy * .45}px)` }, { transform: 'none' }], o).finished);
+  const walk: Slot[] = boat ? [] : ['cuerpo', 'arma', 'escudo'], hop = boat ? -14 * K : 0;
+  el.classList.add('lunging');
+  await Promise.all([animFig(from, walk, 66), ...sail(.45, { duration: 330, easing: 'ease-in', fill: 'forwards' }),
+    fig.animate([{ transform: 'none' }, { transform: `translate(${dx * -.06}px,${dy * -.06 + hop}px)`, offset: .35 }, { transform: `translate(${dx}px,${dy}px)` }],
+      { duration: 330, easing: 'ease-in', fill: 'forwards' }).finished]);
   // el golpe: el arma y el escudo hacen su movimiento de AO y el impacto cae a la mitad
   const swing = animFig(from, ['arma', 'escudo'], 55);
   await sleep(140);
   if (!missed) { playSound(hit); slash(to); }
   await swing;
-  await Promise.all([animFig(from, walk, 56), fig.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 280, easing: 'ease-out', fill: 'forwards' }).finished]);
-  el.style.zIndex = '';
+  await Promise.all([animFig(from, walk, 56), ...sail(0, { duration: 280, easing: 'ease-out', fill: 'forwards' }),
+    fig.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: `translate(${dx * .5}px,${dy * .5 + hop}px)`, offset: .5 }, { transform: 'none' }], { duration: 280, easing: 'ease-out', fill: 'forwards' }).finished]);
+  el.classList.remove('lunging');
 }
 // lanzar una carta que no es cuerpo a cuerpo: el héroe se alza un poco y mueve el arma (el báculo, la vara, el martillo)
 async function castPose(id: string) {
@@ -163,7 +168,7 @@ async function animate(ev: E.GameEvent[]) {
   if (cast && !cast.fizzle) {
     heroEl(cast.hero)?.classList.add('acting');
     const a = M.cards[cast.card] ?? { art: {} };
-    if (a.melee && cast.target) await lunge(cast.hero, cast.target, M.sounds[a.hit ?? 'impacto'], ev.some((e) => e.t === 'miss'));
+    if (a.melee && cast.target) await lunge(cast.hero, cast.target, M.sounds[ev.some((e) => e.t === 'hit' && e.block) ? 'escudo' : a.hit ?? 'impacto'], ev.some((e) => e.t === 'miss'));
     else await castPose(cast.hero);
     playSound(a.sound);
     if (a.fx) {
@@ -176,7 +181,7 @@ async function animate(ev: E.GameEvent[]) {
   let k = 0;
   for (const e of ev) {
     const d = (k++) * 90;
-    if (e.t === 'hit') float(e.id, `-${e.v}`, e.poison ? 'poison' : 'dmg', d), e.abs && float(e.id, `🛡 -${e.abs}`, 'abs', d + 60), e.v && hurt(e.id, d);
+    if (e.t === 'hit') float(e.id, `-${e.v}`, e.poison ? 'poison' : 'dmg', d), e.abs && float(e.id, `🛡 -${e.abs}`, 'abs', d + 60), e.block && float(e.id, '¡Bloquea!', 'info', d + 120), e.v && hurt(e.id, d);
     else if (e.t === 'heal' && e.v) float(e.id, `+${e.v}`, 'heal', d);
     else if (e.t === 'shield') float(e.id, `🛡 +${e.v}`, 'abs', d);
     else if (e.t === 'miss') float(e.id, '¡Falla!', 'info', d);
@@ -272,7 +277,7 @@ function editorHTML(cls: string) {
 }
 function cycle(cls: string, s: Slot, d: number) {
   const opts: (number | undefined)[] = [...M.heroes[cls].opciones![s]];
-  if (s === 'casco' || s === 'escudo') opts.push(undefined);
+  if (s === 'casco' || (s === 'escudo' && !E.CLASSES[cls as E.ClassId]?.block)) opts.push(undefined); // el que bloquea no se saca el escudo
   const g = gearOf(cls), i = opts.indexOf(g[s] ?? undefined);
   gear[cls] = { ...gear[cls], [s]: opts[(i + d + opts.length) % opts.length] ?? null };
   localStorage.setItem('te-equipo', JSON.stringify(gear));

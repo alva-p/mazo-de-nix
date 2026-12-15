@@ -35,15 +35,16 @@ export const RACES: Record<RaceId, { n: string; hp: number; spd: number; trait: 
   gnomo: { n: 'Gnomo', hp: 300, spd: 40, trait: 'Su primera carta de Arcana cuesta 1 menos' },
   orco: { n: 'Orco', hp: 420, spd: 32, trait: '+10 % de daño de Acero' },
 };
-/** crit: chance de crítico (×critMult al daño y la curación de la carta); force: daño base con crits (el precio de critear más); souls: vidas de Fantasma.
+/** block: chance de bloquear con el escudo un golpe cuerpo a cuerpo (le saca blockCut del daño); solo las clases que llevan escudo.
+ *  crit: chance de crítico (×critMult al daño y la curación de la carta); force: daño base con crits (el precio de critear más); souls: vidas de Fantasma.
  *  Pegadores: más crítico, menos daño base y menos vidas. */
-export const CLASSES: Record<ClassId, { n: string; race: RaceId; school: SchoolId; cards: string[]; crit: number; force: number; souls: number }> = {
-  mago: { n: 'Mago', race: 'gnomo', school: 'arcana', cards: ['dardo', 'descarga', 'paralizar', 'apocalipsis'], crit: .06, force: 1, souls: 3 },
-  clerigo: { n: 'Clérigo', race: 'humano', school: 'fe', cards: ['curarHeridas', 'bendicion', 'luz', 'resucitar'], crit: .06, force: 1, souls: 3 },
-  guerrero: { n: 'Guerrero', race: 'orco', school: 'acero', cards: ['tajo', 'embestida', 'martillo', 'grito'], crit: .12, force: 0.95, souls: 2 },
-  asesino: { n: 'Asesino', race: 'elfoOscuro', school: 'sombra', cards: ['flecha', 'apunalar', 'invisibilidad', 'emboscada'], crit: .2, force: 0.9, souls: 2 },
-  druida: { n: 'Druida', race: 'elfo', school: 'sombra', cards: ['enredadera', 'nube', 'curarVeneno', 'tormenta'], crit: .06, force: 1, souls: 3 },
-  paladin: { n: 'Paladín', race: 'enano', school: 'acero', cards: ['juramento', 'golpeSagrado', 'curarHeridas', 'removerParalisis'], crit: .08, force: 1, souls: 2 },
+export const CLASSES: Record<ClassId, { n: string; race: RaceId; school: SchoolId; cards: string[]; crit: number; force: number; souls: number; block: number }> = {
+  mago: { n: 'Mago', race: 'gnomo', school: 'arcana', cards: ['dardo', 'descarga', 'paralizar', 'apocalipsis'], crit: .06, force: 1, souls: 3, block: 0 },
+  clerigo: { n: 'Clérigo', race: 'humano', school: 'fe', cards: ['curarHeridas', 'bendicion', 'luz', 'resucitar'], crit: .06, force: 1, souls: 3, block: 0 },
+  guerrero: { n: 'Guerrero', race: 'orco', school: 'acero', cards: ['tajo', 'embestida', 'martillo', 'grito'], crit: .12, force: 0.95, souls: 2, block: .2 },
+  asesino: { n: 'Asesino', race: 'elfoOscuro', school: 'sombra', cards: ['flecha', 'apunalar', 'invisibilidad', 'emboscada'], crit: .2, force: 0.9, souls: 2, block: 0 },
+  druida: { n: 'Druida', race: 'elfo', school: 'sombra', cards: ['enredadera', 'nube', 'curarVeneno', 'tormenta'], crit: .06, force: 1, souls: 3, block: 0 },
+  paladin: { n: 'Paladín', race: 'enano', school: 'acero', cards: ['juramento', 'golpeSagrado', 'curarHeridas', 'removerParalisis'], crit: .08, force: 1, souls: 2, block: .2 },
 };
 export const CLASS_IDS = Object.keys(CLASSES) as ClassId[];
 
@@ -111,6 +112,8 @@ export interface Rules {
   lastStand: boolean; lastStandCut: number;
   /** críticos con la chance de cada clase */
   crits: boolean; critMult: number;
+  /** bloqueo con escudo (CLASSES.block) */
+  blocks: boolean; blockCut: number;
   /** cambia la raza de una clase */
   races: Partial<Record<ClassId, RaceId>>;
   /** retoques de cartas para balance: { apunalar: { fx: { bonusActed: .3 } } } */
@@ -120,7 +123,7 @@ export interface Rules {
 export const PROTO_RULES: Rules = {
   startMana: 3, manaPerTurn: 3, maxMana: 10, firstDraw: 5, draw: 4, maxHand: 10, ghostTurns: 2, maxRounds: 20, poisonPerStack: 6,
   firstMana: 3, firstHand: 5, bleedFrom: 0, bleedBase: 20, bleedStep: 10, extraCards: false, prepCards: false, maxPrepared: 2, races: {}, cardMods: {},
-  lastStand: false, lastStandCut: .2, crits: false, critMult: 1.5,
+  lastStand: false, lastStandCut: .2, crits: false, critMult: 1.5, blocks: false, blockCut: .5,
 };
 /** Reglas actuales del juego. */
 export const RULES: Rules = {
@@ -129,7 +132,7 @@ export const RULES: Rules = {
   startMana: 4, firstMana: 3, firstHand: 4,
   bleedFrom: 15,
   extraCards: true, prepCards: true,
-  lastStand: true, crits: true,
+  lastStand: true, crits: true, blocks: true,
   races: { guerrero: 'enano', paladin: 'humano' },
   cardMods: {
     apunalar: { fx: { bonusActed: .3 }, text: '+30 % de daño si el objetivo jugó una carta en su último turno.' },

@@ -66,17 +66,20 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .facedown { display: inline-block; width: 12px; height: 16px; border-radius: 2px; background: repeating-linear-gradient(45deg, var(--gold2), var(--gold2) 3px, #3a2a14 3px, #3a2a14 6px); border: 1px solid var(--gold); vertical-align: middle; margin-right: 2px; }
 
 /* campo en escala de AO: fitField pone --k (píxeles por píxel de AO) y --ox/--oy (dónde cae la baldosa 0,0) */
-.field { position: relative; min-height: 0; --t: calc(32px * var(--k, 2)); }
+.field { position: relative; isolation: isolate; min-height: 0; --t: calc(32px * var(--k, 2)); }
 .team { display: contents; }
-.hero { position: absolute; z-index: var(--ty); left: calc(var(--ox) + (var(--tx) + .5) * var(--t)); top: calc(var(--oy) + (var(--ty) + 1) * var(--t));
-  transform: translate(-50%, -100%); background: none; border: 0; padding: 0; border-radius: 8px; }
+.hero { position: absolute; left: calc(var(--ox) + (var(--tx) + .5) * var(--t) - 20px * var(--k)); top: calc(var(--oy) + (var(--ty) + 1) * var(--t) - 54px * var(--k));
+  width: calc(40px * var(--k)); height: calc(54px * var(--k)); background: none; border: 0; padding: 0; border-radius: 8px; }
+/* sin transform ni z-index en .hero (no arma capa propia): las figuras se ordenan por fila y los carteles quedan arriba de todo; 40×54 = M.equipo.crop */
+.hero > .fig, .barca { z-index: var(--ty); }
+.hero.lunging > .fig, .hero.lunging > .barca { z-index: 90; }
 /* en el agua: parado en la Barca hacia la popa, y el borde del casco por delante de los pies */
 .barca { position: absolute; left: 50%; bottom: 0; width: calc(112px * var(--k)); height: calc(66px * var(--k)); translate: -50% 0; background: 0 0 / 100% 100% no-repeat; pointer-events: none; }
 .barca.proa { clip-path: inset(calc(100% - 13px * var(--k)) 0 0 0); }
 .hero.onboat > .fig { left: calc(-18px * var(--k)); top: calc(-10px * var(--k)); }
 .team.foe .hero.onboat > .fig { left: calc(18px * var(--k)); }
 .hero.target { background: radial-gradient(#d9b45a33, transparent 70%); outline: 2px dashed var(--gold); animation: pulse 1s infinite; }
-.hero.acting { filter: drop-shadow(0 0 10px #fff8); }
+.hero.acting > .fig { filter: drop-shadow(0 0 10px #fff8) drop-shadow(0 3px 0 #0007); }
 /* figuras quietas: solo respiran (cada una a destiempo) */
 .fig { position: relative; display: block; transform-origin: 50% 100%; animation: breathe 2.5s ease-in-out infinite;
   filter: drop-shadow(0 3px 0 #0007) drop-shadow(0 0 1px #000); }
@@ -85,10 +88,10 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @keyframes breathe { 50% { transform: scale(1.012, 1.03); } }
 .hero.ghost > .fig { opacity: .75; animation: hover 2.2s ease-in-out infinite; filter: drop-shadow(0 0 8px #bfe3ffaa); }
 @keyframes hover { 50% { transform: translateY(-8px); } }
-.hero.out { opacity: .25; }
+.hero.out > * { opacity: .25; }
 .hero.out > .fig { animation: none; }
 .hero.invis > .fig { opacity: .35; }
-.plate { position: absolute; z-index: 1; top: calc(100% + 2px); left: 50%; translate: -50% 0; display: grid; gap: 1px; width: 92px; text-align: center; background: #0d0a07bb; border: 1px solid var(--line); border-radius: 6px; padding: 2px 5px; }
+.plate { position: absolute; z-index: 100; top: calc(100% + 2px); left: 50%; translate: -50% 0; display: grid; gap: 1px; width: 92px; text-align: center; background: #0d0a07bb; border: 1px solid var(--line); border-radius: 6px; padding: 2px 5px; }
 .plate b { font-size: 11px; }
 .bar { height: 5px; background: #3b0f0f; border-radius: 4px; overflow: hidden; }
 .bar i { display: block; height: 100%; background: linear-gradient(#e6574a, #9c2a22); transition: width .4s; }

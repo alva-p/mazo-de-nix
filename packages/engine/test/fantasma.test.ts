@@ -1,4 +1,4 @@
-// Etapa 5: Fantasma a lo Axie (vidas que se gastan jugando y recibiendo ataques) y críticos por clase.
+// Etapa 5: Fantasma a lo Axie (vidas que se gastan jugando y recibiendo ataques), críticos por clase y bloqueo con escudo.
 import { describe, expect, it } from 'vitest';
 import { endTurn, random, RULES, targetsFor } from '../src';
 import { h, jugar, mesa } from './helpers';
@@ -76,6 +76,22 @@ describe('críticos', () => {
   it('apagados no tiran el azar', () => {
     const S = sinCrit(), r = S.rng;
     jugar(S, 'p2', 'tajo', 'e0');
+    expect(S.rng).toBe(r);
+  });
+});
+
+describe('bloqueo con escudo', () => {
+  it('el Paladín a veces frena la mitad de un golpe cuerpo a cuerpo', () => {
+    const S = sinCrit(); S.rng = seedFor(.2, true);
+    const ev = jugar(S, 'p2', 'tajo', 'e2');
+    expect(ev.find((e) => e.t === 'hit')).toMatchObject({ block: 1, v: 35 });
+    const T = sinCrit(); T.rng = seedFor(.2, false);
+    jugar(T, 'p2', 'tajo', 'e2');
+    expect(h(T, 'e2').hp).toBe(h(T, 'e2').max - 70);
+  });
+  it('no frena hechizos ni tira el azar contra clases sin escudo', () => {
+    const S = sinCrit(), r = S.rng;
+    jugar(S, 'p0', 'dardo', 'e2'); jugar(S, 'p2', 'tajo', 'e0');
     expect(S.rng).toBe(r);
   });
 });
