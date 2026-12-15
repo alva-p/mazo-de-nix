@@ -1,0 +1,5 @@
+{
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build -w @te/client",
+  "outputDirectory": "packages/client/dist"
+}
