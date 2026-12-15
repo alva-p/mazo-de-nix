@@ -14,7 +14,8 @@ export interface SideState {
   prepared: CardInst[];
   mana: number; turns: number; exhausted: boolean; reviveUsed: boolean;
 }
-export interface GameOver { winner: Side; reason: 'wipe' | 'rounds'; totals?: [number, number] }
+/** abandono: lo pone el servidor del 1 contra 1 cuando un jugador se desconecta y no vuelve */
+export interface GameOver { winner: Side; reason: 'wipe' | 'rounds' | 'abandono'; totals?: [number, number] }
 export interface State {
   round: number; turn: Side | null; over: GameOver | null; uid: number;
   rng: number; first: Side; rules: Rules; sides: Record<Side, SideState>;

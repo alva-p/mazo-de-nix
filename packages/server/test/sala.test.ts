@@ -1,17 +1,22 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as E from '@te/engine';
-import { accion, conectar, crearSala, salas, unirse, vista, type Mensaje } from '../src/sala';
+import { accion, AUSENCIA, conectar, crearSala, GRACIA, salas, TURNO_SEGS, unirse, vista, type Mensaje } from '../src/sala';
 
 afterEach(() => { salas.clear(); vi.useRealTimers(); });
 
+type Estado = Extract<Mensaje, { t: 'estado' }>;
 function partida() {
   vi.useFakeTimers();
   const a = crearSala(['mago', 'clerigo', 'guerrero'], 'nix');
   const msgs: Record<E.Side, Mensaje[]> = { p: [], e: [] };
-  conectar(a.code, a.token, (m) => msgs.p.push(m));
+  const salir = { p: conectar(a.code, a.token, (m) => msgs.p.push(m)), e: () => {} };
   const b = unirse(a.code.toLowerCase(), ['asesino', 'druida', 'paladin']);
-  conectar(a.code, b.token, (m) => msgs.e.push(m));
-  return { a, b, msgs, last: (l: E.Side) => msgs[l].at(-1)! };
+  salir.e = conectar(a.code, b.token, (m) => msgs.e.push(m));
+  const jugando = () => { // p gana la mano y empieza
+    accion(a.code, { token: a.token, a: 'mano', mano: 'piedra' }); accion(a.code, { token: b.token, a: 'mano', mano: 'tijera' });
+    accion(a.code, { token: a.token, a: 'orden', primero: true });
+  };
+  return { a, b, msgs, salir, jugando, last: (l: E.Side) => msgs[l].at(-1)! };
 }
 
 describe('salas del 1 contra 1', () => {
@@ -64,5 +69,41 @@ describe('salas del 1 contra 1', () => {
     expect(() => unirse(a.code, ['mago', 'clerigo', 'guerrero'])).toThrow('llena');
     expect(() => accion(a.code, { token: 'otro', a: 'fin' })).toThrow('No sos de esta sala');
     expect(() => accion('ZZZZZ', { token: a.token, a: 'fin' })).toThrow('No existe esa sala');
+  });
+
+  it('al vencer el tiempo, el servidor termina el turno solo', () => {
+    const { last, jugando } = partida();
+    jugando();
+    expect(last('p')).toMatchObject({ t: 'estado', segs: TURNO_SEGS });
+    vi.advanceTimersByTime(TURNO_SEGS * 1000 - 1);
+    expect((last('p') as Estado).S.turn).toBe('p');
+    vi.advanceTimersByTime(1);
+    expect((last('p') as Estado).S.turn).toBe('e');
+    expect((last('e') as Estado).segs).toBe(TURNO_SEGS);
+  });
+
+  it('desconexión: aviso al rival después de la gracia, vuelve sin perder, y si no vuelve pierde por abandono', () => {
+    const { a, b, msgs, salir, last, jugando } = partida();
+    jugando();
+    salir.e();
+    vi.advanceTimersByTime(GRACIA);
+    expect(last('p')).toMatchObject({ t: 'aviso', msg: expect.stringContaining('se desconectó') });
+    salir.e = conectar(a.code, b.token, (m) => msgs.e.push(m));
+    expect(last('p')).toEqual({ t: 'aviso', msg: 'Tu rival volvió.' });
+    salir.e();
+    vi.advanceTimersByTime(GRACIA + AUSENCIA);
+    const fin = last('p') as Estado;
+    expect(fin.S.over).toEqual({ winner: 'p', reason: 'abandono' });
+    expect(fin.segs).toBeNull();
+  });
+
+  it('un corte corto (menos que la gracia) no avisa nada', () => {
+    const { a, b, msgs, salir, last, jugando } = partida();
+    jugando();
+    salir.e(); vi.advanceTimersByTime(GRACIA - 1);
+    salir.e = conectar(a.code, b.token, (m) => msgs.e.push(m));
+    vi.advanceTimersByTime(AUSENCIA * 2);
+    expect(msgs.p.some((m) => m.t === 'aviso')).toBe(false);
+    expect((last('p') as Estado).S.over).toBeNull();
   });
 });

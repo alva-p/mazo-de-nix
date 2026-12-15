@@ -272,3 +272,7 @@ body.muestra { overflow: auto; }
 
 .unirme { display: flex; gap: 6px; }
 .unirme input { width: 7em; text-transform: uppercase; letter-spacing: .15em; font: inherit; padding: 6px 8px; background: #0d0a07; color: inherit; border: 1px solid var(--line); border-radius: 6px; }
+.reloj { margin-left: 6px; font-variant-numeric: tabular-nums; color: var(--gold); }
+.reloj.poco { color: #ff6a55; animation: pulso 1s ease-in-out infinite; }
+@keyframes pulso { 50% { opacity: .45; } }
+.turn.mine .reloj { color: #3a2408; } .turn.mine .reloj.poco { color: #9a1a0a; }

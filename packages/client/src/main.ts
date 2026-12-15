@@ -49,9 +49,9 @@ function fmt(e: E.GameEvent): string | null {
     default: return null;
   }
 }
-function toast(msg: string) {
+function toast(msg: string, ms = 1800) {
   toastEl.textContent = msg; toastEl.classList.add('show');
-  clearTimeout((toast as any).t); (toast as any).t = setTimeout(() => toastEl.classList.remove('show'), 1800);
+  clearTimeout((toast as any).t); (toast as any).t = setTimeout(() => toastEl.classList.remove('show'), ms);
 }
 
 // ---------- arte ----------
@@ -283,6 +283,9 @@ async function endMyTurn() {
 // ---------- 1 contra 1: el servidor manda lo que cada uno puede ver y las jugadas van por POST ----------
 const SERVIDOR: string = import.meta.env.VITE_SERVIDOR ?? (import.meta.env.DEV ? 'http://localhost:8787' : 'https://nix.alvaropineda.xyz');
 let online: { code: string; token: string; es: EventSource } | null = null, rpsBox: HTMLElement | null = null;
+let vence = 0; // fin del turno en el reloj local (el servidor manda los segundos que quedan)
+const relojTxt = () => { const s = Math.max(0, Math.ceil((vence - Date.now()) / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+setInterval(() => { const r = app.querySelector<HTMLElement>('.reloj'); if (!r) return; r.textContent = relojTxt(); r.classList.toggle('poco', vence - Date.now() < 10_500); }, 250);
 async function api(path: string, body: object) {
   const r = await fetch(SERVIDOR + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({ error: 'El servidor no responde' }));
@@ -306,11 +309,12 @@ async function recibir(m: { t: string; [k: string]: any }) {
   if (m.t === 'estado') {
     rpsBox?.remove(); rpsBox = null;
     if (!S) { field = M.maps.find((x) => x.id === m.mapa) ?? M.maps[0]; log.length = 0; }
-    busy = true; S = m.S as E.State;
+    busy = true; S = m.S as E.State; vence = m.segs == null ? 0 : Date.now() + m.segs * 1000;
     await animate(m.ev);
     busy = false; render();
     return;
   }
+  if (m.t === 'aviso') { log.push(m.msg); toast(m.msg, 5000); if (S) render(); return; }
   if (!rpsBox) { rpsBox = document.createElement('div'); rpsBox.className = 'endscreen rps'; document.body.append(rpsBox); }
   const box = rpsBox;
   if (m.t === 'rps') {
@@ -340,7 +344,7 @@ async function recibir(m: { t: string; [k: string]: any }) {
 
 // ---------- pantallas ----------
 function selectScreen() {
-  S = null; online?.es.close(); online = null; rpsBox?.remove(); rpsBox = null; ME = 'p'; BOT = 'e';
+  S = null; vence = 0; online?.es.close(); online = null; rpsBox?.remove(); rpsBox = null; ME = 'p'; BOT = 'e';
   app.innerHTML = `<section class="select">
     <h1>Mazo de Nix</h1><p>Elegí tres héroes para tu compañía.</p>
     <div class="picks">${E.CLASS_IDS.map((id) => {
@@ -408,7 +412,7 @@ function render() {
   app.innerHTML = `<div class="board" style="--bg:url(/${field.background})">
     <header class="top">
       <span class="round">Ronda <b>${S.round}</b>${S.rules.bleedFrom && S.round >= S.rules.bleedFrom ? ' <em>Sangrado</em>' : ''}</span>
-      <span class="turn ${mine ? 'mine' : ''}">${S.over ? 'Fin' : S.turn === ME ? 'Tu turno' : 'Turno del rival'}</span>
+      <span class="turn ${mine ? 'mine' : ''}">${S.over ? 'Fin' : S.turn === ME ? 'Tu turno' : 'Turno del rival'}${vence && !S.over ? ` <b class="reloj" title="Si se termina el tiempo, el turno pasa solo">${relojTxt()}</b>` : ''}</span>
       <span class="foeinfo">Rival: ${F.hand.length} en mano · ${F.deck.length} en mazo${F.prepared.length ? ` · ${'<span class="facedown"></span>'.repeat(F.prepared.length)} preparadas` : ''}</span>
       <button id="mute" aria-pressed="${muted}">${muted ? 'Sonido apagado' : 'Sonido'}</button>
       <button id="quit">Salir</button>
@@ -426,7 +430,7 @@ function render() {
     </footer>
     ${sel ? `<p class="hint">Elegí el objetivo de ${cardName(sel.card)} · Esc para cancelar</p>` : ''}
   </div>
-  ${S.over ? `<div class="endscreen"><div><h2>${S.over.winner === ME ? '¡Victoria!' : 'Derrota'}</h2><p>Ronda ${S.round}</p><button class="primary" data-again>Jugar de nuevo</button></div></div>` : ''}`;
+  ${S.over ? `<div class="endscreen"><div><h2>${S.over.winner === ME ? '¡Victoria!' : 'Derrota'}</h2><p>${S.over.reason === 'abandono' ? (S.over.winner === ME ? 'Tu rival abandonó la partida.' : 'Perdiste por abandono.') : `Ronda ${S.round}`}</p><button class="primary" data-again>Jugar de nuevo</button></div></div>` : ''}`;
   // el cartel de fin es parte de la mesa: si se dibujara aparte, el próximo render lo borraría
   if (S.over) app.querySelector<HTMLElement>('[data-again]')!.focus();
   const lg = app.querySelector('.log'); if (lg) lg.scrollTop = lg.scrollHeight;
