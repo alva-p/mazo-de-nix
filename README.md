@@ -71,7 +71,7 @@ Qué está hecho y qué falta: [`docs/avance.md`](docs/avance.md).
 
 ## Publicarlo
 
-- **El juego** (página estática) está en Vercel: https://mazo-de-nix.vercel.app. Se vuelve a publicar con cada push a `main` (`vercel.json`). La variable `VITE_SERVIDOR` de Vercel dice dónde está el servidor del 1 contra 1; sin ella, el botón "Jugar con un amigo" no aparece.
+- **El juego** (página estática) está en Vercel: https://mazo-de-nix.vercel.app. Se vuelve a publicar con cada push a `main` (`vercel.json`). El juego usa el servidor de https://nix.alvaropineda.xyz; la variable `VITE_SERVIDOR` de Vercel lo cambia por otro.
 - **El servidor del 1 contra 1** está en https://nix.alvaropineda.xyz (homelab, Docker detrás de un túnel de Cloudflare, sin abrir puertos). Cómo levantarlo y actualizarlo: `packages/server/compose.yml`. `ORIGENES` dice desde qué páginas se lo puede usar.
 
 ## Créditos y licencia

@@ -281,7 +281,7 @@ async function endMyTurn() {
 }
 
 // ---------- 1 contra 1: el servidor manda lo que cada uno puede ver y las jugadas van por POST ----------
-const SERVIDOR: string = import.meta.env.VITE_SERVIDOR ?? (import.meta.env.DEV ? 'http://localhost:8787' : '');
+const SERVIDOR: string = import.meta.env.VITE_SERVIDOR ?? (import.meta.env.DEV ? 'http://localhost:8787' : 'https://nix.alvaropineda.xyz');
 let online: { code: string; token: string; es: EventSource } | null = null, rpsBox: HTMLElement | null = null;
 async function api(path: string, body: object) {
   const r = await fetch(SERVIDOR + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
