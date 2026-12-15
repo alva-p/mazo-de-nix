@@ -34,7 +34,8 @@ http://localhost:5173/muestra.html muestra todo el arte y el sonido del juego: c
 - **Cartas preparadas**: se juegan boca abajo y se activan solas. Son Contrahechizo, Trampa de espinas y Último aliento.
 - **Sangrado** desde la ronda 15, en lugar del desempate por vida en la ronda 20.
 - Ajustes de 7 cartas.
-- **Maná**: el que empieza arranca con 3 de maná y 4 cartas; el segundo con 4 de maná y 5 cartas. Se gana 3 por turno, con tope de 10. Nunca se arranca con 10.
+- **Maná**: los dos arrancan con 3 de maná y 5 cartas (antes el primero 3 y 4, el segundo 4 y 5). Se gana 3 por turno, con tope de 10. Nunca se arranca con 10.
+  Empezar da ventaja (54 % en `docs/sim/09-inicio-parejo.md`); se probaron compensaciones para el segundo y se descartaron: quién empieza lo decide piedra, papel o tijera.
 - Balance medido en 20.000 partidas (`docs/sim/05-mana-3.md`):
   - El que empieza gana el **50,0 %**; en el prototipo ganaba el 59,4 %.
   - Las 6 clases quedan entre 46 y 53 %.

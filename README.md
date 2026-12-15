@@ -12,7 +12,8 @@ Elegís tres clases, te sentás frente al rival en Nix, Ullathorpe o el muelle d
 ## Cómo jugar
 
 - **Tu equipo:** elegís 3 de las 6 clases. Con el lápiz ✎ de cada una le cambiás ropa, cara, casco, arma y escudo, entre lo que esa clase puede usar en AO. Es solo aspecto.
-- **Maná:** el que empieza arranca con 3 de maná y 4 cartas; el segundo con 4 de maná y 5 cartas. Se ganan 3 por turno, hasta 10.
+- **Quién empieza:** piedra, papel o tijera. El que gana elige si va primero o segundo.
+- **Maná:** los dos arrancan con 3 de maná y 5 cartas. Se ganan 3 por turno, hasta 10.
 - **Tu turno:** jugás las cartas que te alcancen con el maná y terminás el turno.
 - **Escuelas:** Arcana le gana a Acero, Acero a Sombra y Sombra a Arcana: +15 % de daño a favor y −15 % en contra. Fe no le gana ni le pierde a nadie.
 - **Estados:** Paralizado, Inmovilizado (no usa cartas cuerpo a cuerpo), Veneno, Vulnerable, Invisible, Herido, Bendito, Agotado.

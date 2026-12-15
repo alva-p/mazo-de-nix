@@ -128,8 +128,7 @@ export const PROTO_RULES: Rules = {
 /** Reglas actuales del juego. */
 export const RULES: Rules = {
   ...PROTO_RULES,
-  // el que empieza: 3 de maná y 4 cartas; el segundo: 4 y 5 (docs/sim/05-mana-3.md)
-  startMana: 4, firstMana: 3, firstHand: 4,
+  // los dos arrancan con 3 de maná y 5 cartas, como el prototipo; quién empieza sale de piedra, papel o tijera (docs/sim/09)
   bleedFrom: 15,
   extraCards: true, prepCards: true,
   lastStand: true, crits: true, blocks: true,
