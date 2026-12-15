@@ -391,9 +391,9 @@ function heroHTML(h: E.Hero, targets: string[]) {
   const barca = boat ? `<span class="barca" style="background-image:url(equipo/barca-${viewOf(h)}.png)"></span>` : '';
   return `<button class="hero ${h.state}${isTarget ? ' target' : ''}${h.st.invis ? ' invis' : ''}${boat ? ' onboat' : ''}${h.shield ? ' shielded' : ''}" style="--tx:${tx};--ty:${ty}" data-id="${h.id}" ${isTarget ? '' : 'tabindex="-1"'} aria-label="${name}${h.side === ME ? '' : ' rival'}: ${h.hp} de ${h.max}">
     ${barca}${heroSprite(h)}${barca.replace('barca"', 'barca proa"')}${h.shield ? `<span class="shieldbadge" title="Escudo: frena ${h.shield} de daño hasta tu próximo turno">${h.shield}</span>` : ''}
-    <span class="plate"><b>${name}</b><span class="bar"><i style="width:${h.hp / h.max * 100}%"></i></span>
+    <span class="plate"><b>${name}</b><span class="bar"><i style="width:${h.hp / h.max * 100}%"></i>
+    <span class="hp">${h.state === 'ghost' ? `Fantasma · ${souls(h.ghost)}` : h.state === 'out' ? 'Fuera' : `${h.hp} / ${h.max}`}</span></span>
     ${h.shield ? `<span class="shieldbar"><i style="width:${Math.min(100, h.shield / h.max * 100)}%"></i></span>` : ''}
-    <span class="hp">${h.state === 'ghost' ? `Fantasma · ${souls(h.ghost)}` : h.state === 'out' ? 'Fuera' : `${h.hp}/${h.max}`}</span>
     <span class="chips">${chips}</span></span></button>`;
 }
 function cardHTML(c: E.CardInst) {
