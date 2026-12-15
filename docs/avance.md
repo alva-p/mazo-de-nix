@@ -11,7 +11,7 @@ npm test           # 66 pruebas del motor
 npm run sim -- --n 50 --compare   # simulación de balance (partidas bot contra bot)
 ```
 
-http://localhost:5173/muestra.html muestra todo el arte y el sonido del juego: clases, todo el equipo que puede usar cada una, cartas con su efecto y sonido, sonidos y mapas. Sale del manifiesto, así que lo nuevo aparece solo.
+http://localhost:5173/wiki.html tiene todo junto: reglas, clases y cartas, estados, razas, y abajo el arte y el sonido del juego (figuras, equipo, efectos, sonidos y mapas). Sale de las reglas y del manifiesto, así que lo nuevo aparece solo. `/muestra.html` redirige ahí.
 
 ## Lo que se hizo hoy
 
@@ -145,10 +145,16 @@ http://localhost:5173/muestra.html muestra todo el arte y el sonido del juego: c
 - **Falta en el 1 contra 1**: revancha.
 
 ### Ideas de mecánica (de Axie Origins y Kojin Arena, sin copiar)
-- **Mantener los turnos alternados.** Son más claros y ya están balanceados.
+- **15/12: se pasa al modo a la vez** (los dos eligen y actúa el más rápido, como Axie y Kojin). Motor y simulador listos (`docs/sim/16-a-la-vez.md`); faltan la pantalla y el servidor.
+- **Cazador y Bardo** (`docs/sim/17-cazador-bardo.md`): figuras con equipo de AO (Armadura, Capucha y Arco de Cazador; Armadura de Bardo y Laureles), retratos de AO Libre, íconos de flechas, arcos, laúdes y flautas. El laúd no se ve en la mano: AO no lo dibuja.
+- **Pantalla del modo a la vez (contra la máquina)**: sin piedra, papel o tijera. Cada ronda elegís cartas (agrupadas por héroe, más grandes; tocar una elegida la saca), el maná baja a medida que elegís, y con **Listo** se dan vuelta las cartas de los dos en el orden en que se juegan. Arriba al centro, medallones de los 6 héroes en el orden de la ronda (anillo azul tuyos, rojo del rival, número de turno) con sus cartas en miniatura debajo; el que actúa brilla. Mientras se juega, la mano baja y abajo quedan tus cartas a la izquierda y las del rival a la derecha (sus preparadas, boca abajo). El 1 contra 1 sigue por turnos hasta adaptar el servidor.
+- **Menos aguante** (`docs/sim/18-aguante.md`): vida × 0,85, sangrado desde la ronda 8, curas más chicas y más daño para Luz sagrada y Golpe sagrado. Las partidas bajan de 10,7 a 8,6 rondas; con 4 sanadores en la mesa, de 13,3 a 10,5.
+- **Fantasma y curas** (`docs/sim/19-fantasma-curas.md`): en el modo a la vez cada carta de la ronda le saca 1 vida a cada Fantasma; un Fantasma ya no se resucita solo. Curar heridas graves solo para el Clérigo; Paladín, Druida y Bardo curan con Curar heridas leves (el Himno sanador se fue). **Wiki** en `/wiki.html`, armada con las reglas del juego.
+- **Pedido de la wiki** (`docs/sim/20-pedido-wiki.md`, `docs/animaciones-y-pendientes.md`): Veneno como Kojin (por carta, acumulable), sangrado desde la 12, Contrahechizo contra cualquier carta, Dardo 80, la Descarga deja Torpeza, elementales del Druida, Juicio del Paladín, dibujos sin repetir. Pendiente: una carta dorada por clase.
+- **Animaciones** (`docs/prompts-animaciones.md`): efectos de AO que no usábamos (crítico con tajo rojo y otro sonido, elementales, nube, invisibilidad, último aliento) y la primera tanda hecha con ChatGPT (tajo, lluvia de flechas, notas del Bardo de colores, carga de Arcana, cúpula del Juramento). El tajo y la lluvia se espejan según el lado. La tanda 2 también está: crítico, bloqueo, escudo que frena, veneno, sangrado, Fantasma, salida, Parálisis, Contrahechizo, Celeridad, Torpeza y la flecha que viaja del arquero al objetivo.
+- Antes: mantener los turnos alternados.
   - Para sumar decisión, probar un **bono de +10 %** si jugás dos cartas de la misma escuela en el turno.
   - Una **barra de vida del equipo** arriba.
-- El modo simultáneo de Kojin (todos eligen a la vez y actúa el más rápido) puede ser un experimento aparte detrás de `RULES`, no el modo principal.
 - El sangrado desde la ronda 10 cumple el papel de la "luna de sangre" de Axie.
 
 ### Más personajes

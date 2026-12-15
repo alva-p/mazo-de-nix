@@ -1,40 +1,55 @@
 # Mazo de Nix
 
-*Cartas de Ullathorpe.* Un juego de batalla con cartas, por turnos y con equipos de tres héroes, hecho con los gráficos, los hechizos, los sonidos y los mapas de **Argentum Online**.
+*Cartas de Ullathorpe.* Un juego de batalla con cartas y equipos de tres héroes, hecho con los gráficos, los hechizos, los sonidos y los mapas de **Argentum Online**.
 
-Elegís tres clases, te sentás frente al rival en Nix, Ullathorpe o el muelle de Banderbill, y peleás jugando cartas: Apocalipsis, Descarga eléctrica, Paralizar, Curar heridas, Resucitar… Cada carta tiene el efecto y el sonido de su hechizo de AO. Cuando un héroe cae, queda como fantasma.
+Elegís tres clases, te sentás frente al rival en Nix, Ullathorpe o el muelle de Banderbill, y peleás jugando cartas: Apocalipsis, Descarga eléctrica, Paralizar, Lluvia de flechas, Resucitar… Cada carta tiene el efecto y el sonido de su hechizo de AO. Cuando un héroe cae, queda como fantasma.
+
+**Jugalo:** https://mazo-de-nix.vercel.app
+
+![Una ronda: se eligen las cartas y se resuelven por velocidad](docs/media/partida.gif)
+
+| Apocalipsis | Descarga eléctrica | Flecha y crítico |
+|---|---|---|
+| ![Apocalipsis](docs/media/apocalipsis.gif) | ![Descarga eléctrica](docs/media/descarga.gif) | ![Flecha certera con crítico](docs/media/critico.gif) |
+
+![Lluvia de flechas; un héroe cae, queda Fantasma y sale de la partida](docs/media/fantasma.gif)
 
 ![Pantalla de elección](docs/capturas/select.jpg)
-![Partida en Ullathorpe](docs/capturas/board.jpg)
 
-> Proyecto en desarrollo. Hoy se juega contra la máquina en el navegador; el 1 contra 1 en línea viene después.
+> Proyecto en desarrollo. Contra la máquina se juega por rondas a la vez; el 1 contra 1 en línea todavía va por turnos.
 
 ## Cómo jugar
 
-- **Tu equipo:** elegís 3 de las 6 clases. Con el lápiz ✎ de cada una le cambiás ropa, cara, casco, arma y escudo, entre lo que esa clase puede usar en AO. Es solo aspecto.
-- **Quién empieza:** piedra, papel o tijera. El que gana elige si va primero o segundo.
-- **Maná:** los dos arrancan con 3 de maná y 5 cartas. Se ganan 3 por turno, hasta 10.
-- **Tu turno:** jugás las cartas que te alcancen con el maná y terminás el turno.
+Todas las reglas, clase por clase y carta por carta, están en la wiki del juego (`/wiki.html`). En corto:
+
+- **Tu equipo:** elegís 3 de las 8 clases. Con el lápiz ✎ de cada una le cambiás ropa, cara, casco, arma y escudo, entre lo que esa clase puede usar en AO. Es solo aspecto.
+- **Rondas a la vez:** los dos eligen sus cartas al mismo tiempo, se dan vuelta y se juegan en orden de velocidad de los héroes. El orden se ve arriba, en las medallas.
+- **Maná:** se arranca con 3 y 5 cartas; se ganan 3 por ronda, hasta 10.
 - **Escuelas:** Arcana le gana a Acero, Acero a Sombra y Sombra a Arcana: +15 % de daño a favor y −15 % en contra. Fe no le gana ni le pierde a nadie.
-- **Estados:** Paralizado, Inmovilizado (no usa cartas cuerpo a cuerpo), Veneno, Vulnerable, Invisible, Herido, Bendito, Agotado.
-- **Fantasma:** el héroe que llega a 0 queda como fantasma con 2 o 3 vidas según la clase. Sigue jugando sus cartas, pero cada carta le cuesta 1 vida, cada ataque que recibe le saca 2 y si pasa el turno sin jugar pierde 1. Si murió por veneno o sangrado, o el golpe lo pasó por mucho, sale directo. Se lo puede resucitar una vez por partida.
-- **Críticos:** cada carta puede salir crítica y hace 1,5 veces el daño o la curación. Los que pegan cuerpo a cuerpo critean más pero pegan un poco menos y tienen menos vidas de fantasma: Asesino 20 %, Guerrero 12 %, Paladín 8 %, Mago, Druida y Clérigo 6 %. Un crítico cuerpo a cuerpo además deja **Herido**: el objetivo cura la mitad hasta el final de su próximo turno.
-- **Escudo:** el Guerrero y el Paladín tienen 20 % de chance de frenar la mitad de un golpe cuerpo a cuerpo. Contra los hechizos no sirve.
-- **Sangrado:** desde la ronda 10 todos pierden vida al empezar su turno: 20, y 20 más cada ronda. Así ninguna partida se estira.
+- **Estados:** Paralizado (pierde su próxima carta de la ronda), Inmovilizado, Veneno (por cada carta que se juega, de cualquiera, saca 1,5 por pila), Celeridad, Torpeza, Herido, Bendito, Agotado y más.
+- **Fantasma:** el héroe que llega a 0 queda como fantasma con 2 o 3 vidas según la clase. Sigue jugando, pero pierde 1 vida por cada carta que se juega en la ronda y 2 por cada ataque que recibe. Se lo puede resucitar una vez (no a sí mismo).
+- **Críticos:** cada carta puede salir crítica y hace 1,5 veces el daño o la curación. Los de cuerpo a cuerpo critean más.
+- **Bloqueo:** el Guerrero y el Paladín pueden frenar la mitad de un golpe cuerpo a cuerpo.
+- **Cartas preparadas:** algunas (como Contrahechizo) quedan boca abajo y se activan solas cuando pasa algo.
+- **Sangrado:** desde la ronda 12 todos pierden vida al empezar la ronda, cada vez más. Así ninguna partida se estira.
 - **Ganás** cuando el rival se queda sin héroes en pie.
 
-| Clase | Raza | Escuela | Juego |
-|---|---|---|---|
-| Mago | Gnomo | Arcana | Daño grande: Dardo mágico, Descarga eléctrica, Paralizar, Apocalipsis |
-| Clérigo | Humano | Fe | Curación: Curar heridas, Bendición, Luz sagrada, Resucitar |
-| Guerrero | Enano | Acero | Golpes y escudo: Tajo, Embestida, Golpe de martillo, Grito de guerra |
-| Asesino | Elfo oscuro | Sombra | Veneno y emboscadas: Flecha envenenada, Apuñalar, Invisibilidad, Emboscada |
-| Druida | Elfo | Sombra | Control: Enredadera, Nube tóxica, Curar veneno, Tormenta de fuego |
-| Paladín | Humano | Acero | Defensa: Juramento de escudo, Golpe sagrado, Curar heridas, Remover parálisis |
+| Clase | Escuela | Cartas |
+|---|---|---|
+| Mago | Arcana | Dardo mágico, Descarga eléctrica, Paralizar, Apocalipsis |
+| Clérigo | Fe | Curar heridas graves, Bendición, Luz sagrada, Resucitar |
+| Guerrero | Acero | Tajo, Embestida, Golpe de martillo, Grito de guerra |
+| Asesino | Sombra | Flecha envenenada, Apuñalar, Invisibilidad, Emboscada |
+| Druida | Sombra | Enredadera, Nube tóxica, Elemental de agua, Elemental de fuego |
+| Paladín | Acero | Juramento de escudo, Golpe sagrado, Juicio, Remover parálisis |
+| Cazador | Acero | Flecha certera, Flecha élfica, Flecha eléctrica, Lluvia de flechas |
+| Bardo | Arcana | Canción de Celeridad, Balada de Torpeza, Acorde estridente, Curar heridas leves |
 
-Cada raza cambia la vida, la velocidad y suma un rasgo: por ejemplo, el Enano es inmune a Inmovilizado y el Gnomo paga 1 menos su primera carta de Arcana.
+Cada raza cambia la vida, la velocidad y suma un rasgo.
 
-El balance se mide con simulaciones de 20.000 partidas máquina contra máquina: el que empieza gana el 50,0 % y las seis clases quedan entre 47 y 54 % (`docs/sim/`).
+El balance se mide con simulaciones de miles de partidas máquina contra máquina: las ocho clases quedan entre 47 y 54 % de victorias (`docs/sim/`).
+
+Las animaciones propias (golpes, lluvia de flechas, notas del Bardo, crítico, bloqueo, fantasma…) están en `assets/fx/`; cómo se pidieron, en `docs/prompts-animaciones.md`.
 
 ## Correrlo
 
@@ -49,7 +64,7 @@ npm run sim -- --n 50 --compare   # simulación de balance
 
 Para el 1 contra 1 en la compu: `npm run start -w @te/server` (puerto 8787). El juego en desarrollo lo busca ahí solo y muestra "Jugar con un amigo".
 
-En `/muestra.html` está todo el arte y el sonido que usa el juego: clases, todo el equipo de cada una, las cartas con su efecto y sonido, los sonidos y los mapas.
+En `/wiki.html` está todo junto: cómo se juega, cada clase con sus cartas, estados y razas, y abajo todo el arte y el sonido que usa el juego (figuras, equipo, efectos de las cartas, sonidos y mapas). `/muestra.html` redirige ahí.
 
 ## Cómo está hecho
 

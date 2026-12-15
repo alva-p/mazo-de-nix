@@ -1,3 +1,8 @@
 node_modules/
 dist/
 __pycache__/
+
+# entrada de arte generado: lo que sirve se copia a assets/fx
+arte-nuevo/
+# videos para redes (se arman con tools/video/grabar.cjs)
+compartir/
