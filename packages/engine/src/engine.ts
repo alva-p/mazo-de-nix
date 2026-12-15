@@ -151,9 +151,9 @@ export function whyNot(S: State, side: Side, c: CardInst): string | null {
   if (S.turn !== side) return 'No es tu turno';
   if (h.state === 'out') return 'El héroe cayó';
   if (h.state === 'ghost' && card.cost > 0 && !S.rules.lastStand) return 'Un Fantasma solo juega cartas de costo 0';
+  if (card.id === 'resucitar' && P.reviveUsed) return 'Resucitar ya se usó en esta partida';
   if (effCost(S, c, h) > P.mana) return 'Falta maná';
   if (card.melee && h.st.root) return 'Inmovilizado: no puede usar cuerpo a cuerpo';
-  if (card.id === 'resucitar' && P.reviveUsed) return 'Resucitar ya se usó en esta partida';
   if (card.prep && P.prepared.some((x) => x.card === card.id)) return 'Ya tenés esa carta preparada';
   if (card.prep && P.prepared.length >= S.rules.maxPrepared) return `Máximo ${S.rules.maxPrepared} cartas preparadas`;
   if (needsTarget(card) && !targetsFor(S, side, c).length) return card.target === 'allyGhost' ? 'No hay aliados Fantasma' : 'No hay objetivo válido';
