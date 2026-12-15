@@ -16,8 +16,8 @@ let selected: number | null = null;
 let busy = false;
 // modo a la vez (contra la máquina): lo que elegiste esta ronda, y al resolver, las cartas de los dos en el orden en que se juegan
 let planned: E.Plan[] = [];
-let reveal: { side: E.Side; card: string; owner: string; done?: boolean; now?: boolean }[] | null = null, acting: string | null = null;
-let entra: 'hand' | 'jugadas' | null = null; // lo que sube desde abajo en el próximo render (una vez, para que los demás no lo repitan)
+let reveal: { side: E.Side; uid?: number; card: string; owner: string; done?: boolean; now?: boolean }[] | null = null, acting: string | null = null;
+let entra: 'hand' | null = null; // lo que sube desde abajo en el próximo render (una vez, para que los demás no lo repitan)
 const simul = () => !!S?.rules.simultaneous && !online;
 let vol = Number(localStorage.getItem('te-volumen') ?? .4);
 let mapPick = 'azar', field: MapInfo, K = 2; // K: píxeles de pantalla por píxel de AO
@@ -261,11 +261,11 @@ async function endRound() {
   const plans = { [ME]: planned, [BOT]: E.botRound(S, BOT, botRand) } as Record<E.Side, E.Plan[]>;
   const at = (side: E.Side, pl: E.Plan, i: number) => {
     const c = S!.sides[side].hand.find((x) => x.uid === pl.uid)!;
-    return { side, card: c.card, owner: c.owner, k: S!.order.indexOf(c.owner) * 100 + i };
+    return { side, uid: c.uid, card: c.card, owner: c.owner, k: S!.order.indexOf(c.owner) * 100 + i };
   };
   reveal = (['p', 'e'] as const).flatMap((side) => plans[side].map((pl, i) => at(side, pl, i))).sort((a, b) => a.k - b.k);
   log.push(reveal.length ? 'Se dan vuelta las cartas.' : 'Nadie juega cartas esta ronda.');
-  entra = 'jugadas'; render(); await sleep(reveal.length ? 1500 : 600);
+  await revelar(); await sleep(reveal.length ? 1500 : 600);
   const fin = structuredClone(S), steps: [E.State, E.GameEvent[]][] = [];
   E.resolveRound(fin, plans, (ev) => steps.push([structuredClone(fin), ev]));
   for (const [st, ev] of steps) {
@@ -277,7 +277,23 @@ async function endRound() {
     await animate(ev);
   }
   S = fin; busy = false;
-  if (!S.over) await newRound(); else render();
+  if (!S.over) { await bajar('.jugadas'); await newRound(); } else render();
+}
+const bajar = (sel: string) => reduced ? Promise.resolve() : Promise.all([...app.querySelectorAll<HTMLElement>(sel)].map((el) =>
+  el.animate([{ transform: 'translateY(120%)', opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).finished));
+// Listo: las cartas que no elegiste bajan, las elegidas viajan de la mano a tu fila y las del rival se dan vuelta de a una
+async function revelar() {
+  const from = new Map(planned.map((p) => [p.uid, app.querySelector(`.hand [data-uid="${p.uid}"]`)?.getBoundingClientRect()]));
+  await bajar('.hand .card:not(.jugada), .hand .quien, .hand .sin');
+  render();
+  if (reduced) return;
+  for (const el of app.querySelectorAll<HTMLElement>('.jugadas .you [data-desde]')) {
+    const a = from.get(Number(el.dataset.desde)), b = el.getBoundingClientRect();
+    if (a) el.animate([{ transformOrigin: '0 0', transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.2, .8, .3, 1)' });
+  }
+  app.querySelectorAll<HTMLElement>('.jugadas .foe .card').forEach((el, i) =>
+    el.animate([{ transform: 'translateY(30px) rotateY(90deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, delay: 150 + i * 130, easing: 'ease-out', fill: 'backwards' }));
+  app.querySelectorAll<HTMLElement>('.jugadas .quien, .jugadas .sin').forEach((el) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 }));
 }
 // manos de piedra, papel o tijera (1 contra 1: quién empieza)
 const HAND: Record<E.Hand, [string, string]> = { piedra: ['✊', 'Piedra'], papel: ['✋', 'Papel'], tijera: ['✌️', 'Tijera'] };
@@ -443,12 +459,12 @@ function ordenHTML() {
   }).join('')}</ol>`;
 }
 // mientras se juega la ronda, abajo: tus cartas a la izquierda y las del rival a la derecha, en el orden en que se juegan
-const jugadasHTML = () => `<div class="jugadas${entra === 'jugadas' ? ' entra' : ''}" aria-live="polite">${[ME, BOT].map((side) => {
+const jugadasHTML = () => `<div class="jugadas" aria-live="polite">${[ME, BOT].map((side) => {
   const rs = reveal!.filter((r) => r.side === side);
   return `<div class="lado ${side === ME ? 'you' : 'foe'}"><span class="quien">${side === ME ? 'Tus cartas' : 'Cartas del rival'}</span><div class="cartas">${rs.map((r) => {
     const card = E.cardOf(S!, r.card), h = E.hero(S!, r.owner);
     if (oculta(r)) return `<div class="card dorso${r.done && !r.now ? ' done' : ''}${r.now ? ' now' : ''}" title="Preparada boca abajo"></div>`;
-    return `<div class="card s-${card.school} r-${card.rar}${r.done && !r.now ? ' done' : ''}${r.now ? ' now' : ''}">${cardFace(card, card.cost, figure(heroGear(h), 'front', 0, .6), E.SCHOOLS[card.school].n)}</div>`;
+    return `<div class="card s-${card.school} r-${card.rar}${r.done && !r.now ? ' done' : ''}${r.now ? ' now' : ''}"${r.uid && side === ME ? ` data-desde="${r.uid}"` : ''}>${cardFace(card, card.cost, figure(heroGear(h), 'front', 0, .6), E.SCHOOLS[card.school].n)}</div>`;
   }).join('') || '<span class="sin">No jugó cartas</span>'}</div></div>`;
 }).join('')}</div>`;
 function render() {
@@ -458,6 +474,7 @@ function render() {
   const targets = sel ? E.targetsFor(S, ME, sel) : [];
   const mine = (simul() || S.turn === ME) && !busy && !S.over;
   const mana = P.mana - (simul() ? E.planCost(S, ME, planned) : 0);
+  const antes = new Map([...app.querySelectorAll<HTMLElement>('.hand [data-uid]')].map((el) => [el.dataset.uid, getComputedStyle(el).transform]));
   app.innerHTML = `<div class="board" style="--bg:url(/${field.background})">
     <header class="top">
       <div class="izq"><span class="round">Ronda <b>${S.round}</b>${S.rules.bleedFrom && S.round >= S.rules.bleedFrom ? ' <em>Sangrado</em>' : ''}</span>
@@ -482,6 +499,11 @@ function render() {
   </div>
   ${S.over ? `<div class="endscreen"><div><h2>${S.over.winner === ME ? '¡Victoria!' : 'Derrota'}</h2><p>${S.over.reason === 'abandono' ? (S.over.winner === ME ? 'Tu rival abandonó la partida.' : 'Perdiste por abandono.') : `Ronda ${S.round}`}</p><button class="primary" data-again>Jugar de nuevo</button></div></div>` : ''}`;
   entra = null;
+  // la carta que se elige, se apunta o se saca se desliza en vez de saltar: el HTML se rehace entero en cada render
+  if (!reduced) for (const el of app.querySelectorAll<HTMLElement>('.hand [data-uid]')) {
+    const a = antes.get(el.dataset.uid), b = getComputedStyle(el).transform;
+    if (a && a !== b) el.animate([{ transform: a }, { transform: b }], { duration: 200, easing: 'ease-out' });
+  }
   // el cartel de fin es parte de la mesa: si se dibujara aparte, el próximo render lo borraría
   if (S.over) app.querySelector<HTMLElement>('[data-again]')!.focus();
   const lg = app.querySelector('.log'); if (lg) lg.scrollTop = lg.scrollHeight;

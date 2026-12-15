@@ -38,6 +38,7 @@ const PLAN = plan.split(';').map((r) => r.split(','));
       const t = p.locator('.hero.target'); if (await t.count()) { const tt = t.nth(Math.min(1, (await t.count()) - 1)); await tt.hover(); await p.waitForTimeout(600); await tt.click(); await p.waitForTimeout(500); }
     }
     await p.locator('#end').hover(); await p.waitForTimeout(500); await p.click('#end');
+    await p.waitForFunction(() => !document.querySelector('.turn')?.textContent?.includes('Elegí'), null, { timeout: 10000 });
     await p.waitForFunction(() => document.querySelector('.turn')?.textContent?.includes('Elegí') || document.querySelector('.endscreen'), null, { timeout: 120000 });
   }
   await p.waitForTimeout(1200);
