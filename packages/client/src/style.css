@@ -79,6 +79,7 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .hero.onboat > .fig { left: calc(-18px * var(--k)); top: calc(-10px * var(--k)); }
 .team.foe .hero.onboat > .fig { left: calc(18px * var(--k)); }
 .hero.target { background: radial-gradient(#d9b45a33, transparent 70%); outline: 2px dashed var(--gold); animation: pulse 1s infinite; }
+.hero.shielded > .fig { filter: drop-shadow(0 0 3px #a8dcff) drop-shadow(0 0 9px #4aa8ffcc) drop-shadow(0 3px 0 #0007); }
 .hero.acting > .fig { filter: drop-shadow(0 0 10px #fff8) drop-shadow(0 3px 0 #0007); }
 /* figuras quietas: solo respiran (cada una a destiempo) */
 .fig { position: relative; display: block; transform-origin: 50% 100%; animation: breathe 2.5s ease-in-out infinite;
@@ -97,7 +98,13 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .bar i { display: block; height: 100%; background: linear-gradient(#e6574a, #9c2a22); transition: width .4s; }
 .team.you .bar i { background: linear-gradient(#5ad08a, #23804c); }
 .hp { font-size: 10px; color: var(--dim); }
-.hp em { color: #9fd0ff; font-style: normal; }
+.hp em { color: #9fd0ff; font-style: normal; font-weight: bold; }
+/* escudo: barra azul debajo de la vida (largo = escudo / vida máxima) e insignia con el número al costado del cartel */
+.shieldbar { height: 5px; background: #0f2236; border-radius: 3px; overflow: hidden; }
+.shieldbar i { display: block; height: 100%; background: linear-gradient(#bfe6ff, #3d8fe0); box-shadow: 0 0 4px #7cc4ff; transition: width .4s; }
+.shieldbadge { position: absolute; left: -13px; top: 50%; translate: 0 -50%; min-width: 24px; height: 26px; padding: 0 3px; display: grid; place-items: center;
+  font: bold 11px/1 system-ui, sans-serif; color: #fff; text-shadow: 0 1px 1px #000;
+  background: linear-gradient(#7cc4ff, #2a6fc0); border: 1px solid #d6efff; border-radius: 50% 50% 45% 45% / 35% 35% 65% 65%; box-shadow: 0 0 6px #4aa8ff; }
 .chips { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; }
 .chip { font-size: 11px; padding: 0 5px; border-radius: 4px; background: #ffffff1c; }
 .st-poison { background: #2f6b2a; } .st-para, .st-root { background: #5a4a8a; } .st-vuln, .st-wound { background: #8a3a2a; }

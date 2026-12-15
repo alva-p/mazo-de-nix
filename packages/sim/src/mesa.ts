@@ -61,7 +61,7 @@ function heroLine(S: State, h: Hero) {
 }
 function cardLine(S: State, side: Side, c: CardInst, i: number) {
   const d = cardOf(S, c.card), h = hero(S, c.owner), cost = effCost(S, c, h), why = S.turn === side ? whyNot(S, side, c) : null;
-  const nums = [d.dmg && `daño ${d.dmg}`, d.heal && `cura ${d.heal}`, d.shield && `escudo ${d.shield}`].filter(Boolean).join(', ');
+  const nums = [d.dmg && `daño ${d.dmg}`, d.heal && `cura ${d.heal}`, d.shield && `escudo ${h.race === 'humano' ? `${Math.round(d.shield * 1.1)} para ${h.id} (humano +10 %)` : `${d.shield} para ${h.id}`}`].filter(Boolean).join(', ');
   const tg = ['enemy', 'ally', 'allyGhost'].includes(d.target) && !why ? ` → objetivos: ${targetsFor(S, side, c).join(', ')}` : '';
   const kind = d.prep ? 'preparada' : d.melee ? 'cuerpo a cuerpo' : SCHOOLS[d.school].n;
   return `  ${String(i + 1).padStart(2)}. ${d.n} · costo ${cost}${cost !== d.cost ? ` (base ${d.cost})` : ''} · ${CLASSES[h.cls].n} ${h.id} · ${kind}${nums ? ' · ' + nums : ''}\n      ${d.text}${why ? `  ✗ ${why}` : tg}`;
