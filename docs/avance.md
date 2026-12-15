@@ -166,5 +166,5 @@ http://localhost:5173/muestra.html muestra todo el arte y el sonido del juego: c
 
 ## Licencias
 - Gráficos y sonidos de **Argentum Online Libre** y **aoweb**. Damián Catanzaro confirmó que los gráficos son libres, y AO Libre se publica bajo AGPL-3.0. Ver `assets/Creditos-AO.txt` y `LICENSE`.
-- **Sonido de Apocalipsis**: recortado de un video de YouTube de FuriusAO. No es de AO Libre y no sabemos su licencia: antes de publicar el juego, confirmarla o volver al WAV 27.
+- **Sonido de Apocalipsis**: recortado de un video de YouTube de FuriusAO. Tenemos su permiso para usarlo (15/12/2026).
 - **No se usan** los recursos de Noland Studios (`ao-org/Recursos`, CC BY-NC-ND).

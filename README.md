@@ -69,7 +69,7 @@ Qué está hecho y qué falta: [`docs/avance.md`](docs/avance.md).
 ## Créditos y licencia
 
 - Gráficos, sonidos y mapas de **[Argentum Online Libre](https://github.com/ao-libre)** (AGPL-3.0) y de **[aoweb](https://github.com/dcatanzaro/aoweb)**, con permiso de Damián Catanzaro. Créditos completos en [`assets/Creditos-AO.txt`](assets/Creditos-AO.txt).
-- El sonido de Apocalipsis está recortado de un video de FuriusAO.
+- El sonido de Apocalipsis está recortado de un video de FuriusAO, con su permiso (15/12/2026).
 - Argentum Online fue creado por Pablo Márquez (Gulfas Morgolock).
 - Las mecánicas toman ideas de juegos de cartas por equipos como Axie Origins y Kojin Arena, sin usar sus nombres ni su arte.
 

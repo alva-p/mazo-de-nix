@@ -758,3 +758,5 @@ Serbice
 Wake
 Nightw (Hosting)
 Rayden (Hosting)
+
+Sonido de Apocalipsis (assets/sonidos/apocalipsis.wav): recortado de un video de FuriusAO, usado con su permiso.
