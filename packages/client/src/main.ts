@@ -2,7 +2,7 @@
 // Contra la máquina el motor corre en el navegador y el rival es botPlan; en el 1 contra 1 la partida la lleva el servidor (packages/server). Todo el arte sale de /manifest.json.
 import * as E from '@te/engine';
 import './style.css';
-import { type MapInfo, animLayers, cardFace, figure, M, setManifest, type CardArt, type Gear, type Manifest, type Slot, type View } from './figuras';
+import { type MapInfo, animLayers, cardArt, cardFace, figure, M, setManifest, type CardArt, type Gear, type Manifest, type Slot, type View } from './figuras';
 
 let ME: E.Side = 'p', BOT: E.Side = 'e'; // en el 1 contra 1, el que se une a la sala juega del lado e
 const app = document.getElementById('app')!, fxLayer = document.getElementById('fx')!, toastEl = document.getElementById('toast')!;
@@ -14,7 +14,12 @@ let botRand: () => number;
 let picked: E.ClassId[] = ['mago', 'clerigo', 'guerrero'];
 let selected: number | null = null;
 let busy = false;
-let muted = false;
+// modo a la vez (contra la máquina): lo que elegiste esta ronda, y al resolver, las cartas de los dos en el orden en que se juegan
+let planned: E.Plan[] = [];
+let reveal: { side: E.Side; card: string; owner: string; done?: boolean; now?: boolean }[] | null = null, acting: string | null = null;
+let entra: 'hand' | 'jugadas' | null = null; // lo que sube desde abajo en el próximo render (una vez, para que los demás no lo repitan)
+const simul = () => !!S?.rules.simultaneous && !online;
+let vol = Number(localStorage.getItem('te-volumen') ?? .4);
 let mapPick = 'azar', field: MapInfo, K = 2; // K: píxeles de pantalla por píxel de AO
 // equipo elegido por clase para tus héroes (solo aspecto); el rival usa el de arranque
 const gear: Record<string, Gear> = JSON.parse(localStorage.getItem('te-equipo') ?? '{}');
@@ -28,7 +33,7 @@ const cardName = (id: string) => E.cardOf(S!, id).n;
 const souls = (n: number) => `${n} vida${n === 1 ? '' : 's'}`;
 function fmt(e: E.GameEvent): string | null {
   switch (e.t) {
-    case 'turn': return `Ronda ${e.round}: ${e.side === ME ? 'tu turno' : 'turno del rival'}`;
+    case 'turn': return S!.rules.simultaneous ? (e.side === ME ? `Ronda ${e.round}` : null) : `Ronda ${e.round}: ${e.side === ME ? 'tu turno' : 'turno del rival'}`;
     case 'cast': return `${heroName(e.hero)} juega ${cardName(e.card)}${e.target && e.target !== e.hero ? ' sobre ' + heroName(e.target) : ''}${e.fizzle ? ' y se pierde' : ''}.${e.crit ? ' ¡Crítico!' : ''}`;
     case 'hit': return e.poison ? `${heroName(e.id)} pierde ${e.v} por Veneno.` : e.bleed ? `${heroName(e.id)} sangra ${e.v}.`
       : `${heroName(e.id)} recibe ${e.v}${e.abs ? ` (${e.abs} al escudo)` : ''}${e.block ? ', frenado a medias con el escudo' : ''}${e.adv > 0 ? ', con ventaja de escuela' : e.adv < 0 ? ', con desventaja de escuela' : ''}.`;
@@ -66,11 +71,11 @@ async function animFig(id: string, slots: Slot[], ms = 65) {
   if (el && !reduced) await animLayers(el, heroGear(h), viewOf(h), slots, ms);
 }
 function playSound(src?: string) {
-  if (!src || muted) return;
-  const a = new Audio(src); a.volume = .7; a.play().catch(() => {});
+  if (!src || !vol) return;
+  const a = new Audio(src); a.volume = vol; a.play().catch(() => {});
 }
 // efecto de AO sobre un héroe, en el mismo lugar que lo dibuja el juego: esquina = baldosa del personaje + offset del efecto
-async function playFx(key: string, id: string) {
+async function playFx(key: string, id: string, by?: string, tint?: string) {
   const f = M.fx[key], fig = heroEl(id)?.querySelector('.fig');
   if (!f || !fig) return;
   const a = M.equipo, r = fig.getBoundingClientRect(), z = r.width / a.crop[2];
@@ -82,11 +87,27 @@ async function playFx(key: string, id: string) {
   Object.assign(d.style, {
     width: W + 'px', height: H + 'px', left: x + 'px', top: y + 'px',
     backgroundImage: `url(${f.sheet})`, backgroundSize: `${W * f.frames}px ${H}px`,
+    // tus héroes están a la izquierda
+    transform: f.desde && by && (by[0] === ME) !== (f.desde === 'left') ? 'scaleX(-1)' : '',
+    filter: tint ? `drop-shadow(0 0 2px ${tint}) drop-shadow(0 0 5px ${tint})` : '',
   });
   fxLayer.append(d);
   if (reduced) { d.style.backgroundPosition = `-${W * Math.floor(f.frames / 2)}px 0`; await new Promise((r) => setTimeout(r, 400)); d.remove(); return; }
   await d.animate([{ backgroundPosition: '0 0' }, { backgroundPosition: `-${W * f.frames}px 0` }],
     { duration: f.frames / f.fps * 1000, easing: `steps(${f.frames})`, fill: 'forwards' }).finished;
+  d.remove();
+}
+// la flecha viaja del que tira al objetivo
+async function shoot(from: string, to: string) {
+  const f = M.fx.flecha, a = heroEl(from)?.querySelector('.fig')?.getBoundingClientRect(), b = heroEl(to)?.querySelector('.fig')?.getBoundingClientRect();
+  if (!f || !a || !b || reduced) return;
+  const z = a.width / M.equipo.crop[2] * 2, W = f.frame[0] * z, H = f.frame[1] * z;
+  const x0 = a.left + a.width / 2, y0 = a.top + a.height * .45, dx = b.left + b.width / 2 - x0, dy = b.top + b.height * .45 - y0;
+  const rot = `rotate(${Math.atan2(dy, dx)}rad)`, d = document.createElement('div');
+  d.className = 'sheet';
+  Object.assign(d.style, { width: W + 'px', height: H + 'px', left: x0 - W / 2 + 'px', top: y0 - H / 2 + 'px', backgroundImage: `url(${f.sheet})`, backgroundSize: '100% 100%' });
+  fxLayer.append(d);
+  await d.animate([{ transform: `translate(0,0) ${rot}` }, { transform: `translate(${dx}px,${dy}px) ${rot}` }], { duration: Math.min(450, Math.max(220, Math.hypot(dx, dy) / 1.6)), easing: 'ease-in' }).finished;
   d.remove();
 }
 const heroEl = (id: string) => app.querySelector<HTMLElement>(`[data-id="${id}"]`);
@@ -164,19 +185,34 @@ async function animate(ev: E.GameEvent[]) {
     toast(`¡${cardName(trig.card)}!`);
     const a = M.cards[trig.card];
     playSound(a?.sound);
-    await (a?.fx ? playFx(a.fx, trig.on) : sleep(500));
+    await (a?.fx ? playFx(a.fx, trig.on, trig.on) : sleep(500));
   }
   if (cast && !cast.fizzle) {
     heroEl(cast.hero)?.classList.add('acting');
     const a = M.cards[cast.card] ?? { art: {} };
     if (a.melee && cast.target) await lunge(cast.hero, cast.target, M.sounds[ev.some((e) => e.t === 'hit' && e.block) ? 'escudo' : a.hit ?? 'impacto'], ev.some((e) => e.t === 'miss'));
     else await castPose(cast.hero);
+    if (a.proyectil && cast.target) await shoot(cast.hero, cast.target);
+    if (!a.melee && E.cardOf(S!, cast.card).school === 'arcana' && M.fx.carga) await playFx('carga', cast.hero);
     playSound(a.sound);
     if (a.fx) {
       if (a.shake && !reduced) app.querySelector('.board')?.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(-6px,3px)' }, { transform: 'translate(5px,-4px)' }, { transform: 'translate(-3px,2px)' }, { transform: 'translate(0,0)' }], { duration: 500, delay: 450, iterations: 2 });
-      await Promise.all(fxTargets(a.on, cast, ev).map((id) => playFx(a.fx!, id)));
+      await Promise.all(fxTargets(a.on, cast, ev).map((id) => playFx(a.fx!, id, cast.hero, a.tint)));
     } else if (!a.melee) await sleep(350);
+    // crítico que pega: la línea roja y otro sonido encima del golpe
+    if (cast.crit && cast.target && ev.some((e) => e.t === 'hit' && e.id === cast.target)) { playSound(M.sounds.sacarArma); await playFx('critico', cast.target, cast.hero); }
   }
+  // lo que les pasa a los héroes: bloqueo, escudo, veneno, sangrado, Fantasma, Parálisis, Celeridad y Torpeza
+  const marks = new Map<string, [string, string | undefined]>();
+  for (const e of ev) {
+    if (e.t === 'hit') { const k = e.block ? 'bloqueo' : e.poison ? 'veneno' : e.bleed ? 'sangrado' : e.abs ? 'frena' : null; if (k) marks.set(k + e.id, [k, e.id]); }
+    else if (e.t === 'ghost') marks.set('fantasma' + e.id, ['fantasma', e.id]);
+    else if (e.t === 'out') marks.set('sale' + e.id, ['sale', e.id]);
+    // la ponen (al sacarla también hay evento, pero ya no la tiene)
+    else if (e.t === 'status' && (e.k === 'haste' || e.k === 'slow') && E.hero(S!, e.id).st[e.k]) marks.set(e.k + e.id, [e.k === 'haste' ? 'celeridad' : 'torpeza', e.id]);
+  }
+  if (cast?.fizzle && ev.some((e) => e.t === 'status' && e.k === 'para' && e.id === cast.hero)) marks.set('paralizado', ['paralizado', cast.hero]);
+  await Promise.all([...marks.values()].map(([k, id]) => playFx(k, id!, cast?.hero)));
   if (ev.some((e) => e.t === 'ghost' || e.t === 'out')) playSound(M.sounds.muerte);
   render();
   let k = 0;
@@ -198,86 +234,67 @@ async function animate(ev: E.GameEvent[]) {
 }
 
 // ---------- flujo ----------
+// contra la máquina se juega a la vez: los dos eligen en secreto y la ronda se resuelve por velocidad
 async function start(team: E.ClassId[], demo = false) {
-  const first = demo ? ME : await whoStarts();
   const seed = (Math.random() * 2 ** 32) >>> 0; // shortcut: semilla local; en online la elige el servidor
   const r = E.rngFrom(seed), foe = [...E.CLASS_IDS].sort(() => r() - .5).slice(0, 3);
-  S = E.newGame(team, foe, seed, { first });
+  S = E.newGame(team, foe, seed, { rules: { simultaneous: true } });
   field = M.maps.find((m) => m.id === mapPick) ?? M.maps[Math.floor(Math.random() * M.maps.length)];
   botRand = E.rngFrom(seed ^ 0x9e3779b9);
   log.length = 0; selected = null; busy = false;
   render();
-  if (S.first === BOT) botTurn(); else myTurn(demo);
+  await newRound(demo);
 }
-// quién empieza: piedra, papel o tijera contra el bot; el cartel va aparte de #app para que nada lo redibuje
-const HAND: Record<E.Hand, [string, string]> = { piedra: ['✊', 'Piedra'], papel: ['✋', 'Papel'], tijera: ['✌️', 'Tijera'] };
-function whoStarts(): Promise<E.Side> {
-  return new Promise((done) => {
-    const box = document.createElement('div'), rand = E.rngFrom((Math.random() * 2 ** 32) >>> 0);
-    box.className = 'endscreen rps'; document.body.append(box);
-    const finish = (s: E.Side) => { box.remove(); done(s); };
-    const round = (msg: string) => {
-      let left = E.RPS_SECONDS;
-      box.innerHTML = `<div role="dialog" aria-label="Piedra, papel o tijera"><h2>¿Quién empieza?</h2>
-        <p>${msg}Elegí en <b class="secs">${left}</b> segundos. Si no elegís, se sortea.</p>
-        <div class="hands">${E.HANDS.map((h) => `<button data-hand="${h}"><span aria-hidden="true">${HAND[h][0]}</span>${HAND[h][1]}</button>`).join('')}</div></div>`;
-      box.querySelector<HTMLElement>('[data-hand]')!.focus();
-      const timer = setInterval(() => { box.querySelector('.secs')!.textContent = String(--left); if (!left) play(null); }, 1000);
-      const play = (mine: E.Hand | null) => {
-        clearInterval(timer);
-        const r = E.rpsRound(mine, E.botHand(rand), rand), won = r.winner === ME;
-        box.innerHTML = `<div role="dialog" aria-live="polite"><h2>${HAND[r.p][0]} contra ${HAND[r.e][0]}</h2>
-          <p>${mine ? '' : `No elegiste: te tocó ${HAND[r.p][1].toLowerCase()}. `}Vos ${HAND[r.p][1].toLowerCase()}, el rival ${HAND[r.e][1].toLowerCase()}.
-          ${r.winner === null ? 'Empate.' : won ? '¡Ganaste! Elegí:' : 'Gana el rival y elige empezar.'}</p>
-          ${won ? '<div class="row"><button class="primary" data-go="first">Empiezo yo</button><button data-go="second">Que empiece el rival</button></div>' : ''}</div>`;
-        if (r.winner === null) setTimeout(() => round('Empate, otra vez. '), 1500);
-        else if (!won) setTimeout(() => finish(E.botGoesFirst ? BOT : ME), 2000);
-        else box.querySelector<HTMLElement>('[data-go]')!.focus();
-      };
-      box.onclick = (ev) => {
-        const t = ev.target as HTMLElement, h = t.closest<HTMLElement>('[data-hand]'), g = t.closest<HTMLElement>('[data-go]');
-        if (h) play(h.dataset.hand as E.Hand);
-        if (g) finish(g.dataset.go === 'first' ? ME : BOT);
-      };
-    };
-    round('');
-  });
-}
-async function myTurn(demo = false) {
-  const ev = E.startTurn(S!, ME);
+async function newRound(demo = false) {
+  planned = []; reveal = null; acting = null; entra = 'hand';
+  const ev = E.startRound(S!);
   if (demo) { // prueba de Apocalipsis: la carta en mano con el maná normal (el Gnomo la paga 3)
     const mago = S!.sides[ME].heroes.find((h) => h.cls === 'mago')!;
     if (!S!.sides[ME].hand.some((c) => c.card === 'apocalipsis')) S!.sides[ME].hand.unshift({ uid: ++S!.uid, card: 'apocalipsis', owner: mago.id });
   }
   await animate(ev);
 }
-async function botTurn() {
-  busy = true; render();
-  await sleep(500);
-  await animate(E.startTurn(S!, BOT));
-  for (let n = 0; n < 30 && !S!.over; n++) {
-    await sleep(550);
-    const pl = E.botPlan(S!, BOT, botRand);
-    if (!pl) break;
-    await animate(E.playCard(S!, BOT, pl.uid, pl.target));
+// Listo: el bot elige sin ver tu jugada, se dan vuelta las cartas de los dos y se juegan de a una en el orden de la ronda
+async function endRound() {
+  if (busy || !S || S.over) return;
+  busy = true; selected = null;
+  const plans = { [ME]: planned, [BOT]: E.botRound(S, BOT, botRand) } as Record<E.Side, E.Plan[]>;
+  const at = (side: E.Side, pl: E.Plan, i: number) => {
+    const c = S!.sides[side].hand.find((x) => x.uid === pl.uid)!;
+    return { side, card: c.card, owner: c.owner, k: S!.order.indexOf(c.owner) * 100 + i };
+  };
+  reveal = (['p', 'e'] as const).flatMap((side) => plans[side].map((pl, i) => at(side, pl, i))).sort((a, b) => a.k - b.k);
+  log.push(reveal.length ? 'Se dan vuelta las cartas.' : 'Nadie juega cartas esta ronda.');
+  entra = 'jugadas'; render(); await sleep(reveal.length ? 1500 : 600);
+  const fin = structuredClone(S), steps: [E.State, E.GameEvent[]][] = [];
+  E.resolveRound(fin, plans, (ev) => steps.push([structuredClone(fin), ev]));
+  for (const [st, ev] of steps) {
+    const cast = ev.find((e) => e.t === 'cast') as Extract<E.GameEvent, { t: 'cast' }> | undefined;
+    for (const r of reveal) r.now = false;
+    const r = cast && reveal.find((x) => !x.done && x.owner === cast.hero && x.card === cast.card);
+    if (r) { r.done = r.now = true; acting = cast!.hero; render(); }
+    S = st;
+    await animate(ev);
   }
-  if (!S!.over) await animate(E.endTurn(S!, BOT));
-  busy = false;
-  if (!S!.over) await myTurn();
+  S = fin; busy = false;
+  if (!S.over) await newRound(); else render();
 }
+// manos de piedra, papel o tijera (1 contra 1: quién empieza)
+const HAND: Record<E.Hand, [string, string]> = { piedra: ['✊', 'Piedra'], papel: ['✋', 'Papel'], tijera: ['✌️', 'Tijera'] };
 async function play(uid: number, target: string | null) {
-  if (online) { selected = null; render(); return mandar({ a: 'jugar', uid, objetivo: target }); }
-  selected = null; busy = true; render();
-  try { await animate(E.playCard(S!, ME, uid, target)); }
-  catch (err) { toast((err as Error).message); render(); }
-  busy = false; render();
+  selected = null;
+  if (simul()) { const why = E.planError(S!, ME, [...planned, { uid, target }]); if (why) toast(why); else planned.push({ uid, target }); return render(); }
+  render(); return mandar({ a: 'jugar', uid, objetivo: target });
 }
 async function endMyTurn() {
-  if (busy || S!.turn !== ME || S!.over) return;
-  if (online) { selected = null; return mandar({ a: 'fin' }); }
-  selected = null; busy = true;
-  await animate(E.endTurn(S!, ME));
-  if (!S!.over) await botTurn();
+  if (simul()) return void endRound();
+  if (busy || S!.turn !== ME || S!.over || !online) return;
+  selected = null; mandar({ a: 'fin' });
+}
+/** por qué no se puede sumar esta carta a la jugada de la ronda (modo a la vez) */
+function planWhy(c: E.CardInst): string | null {
+  const card = E.cardOf(S!, c.card), t = E.needsTarget(card) ? E.targetsFor(S!, ME, c)[0] ?? null : null;
+  return E.planError(S!, ME, [...planned, { uid: c.uid, target: t }]);
 }
 
 // ---------- 1 contra 1: el servidor manda lo que cada uno puede ver y las jugadas van por POST ----------
@@ -349,7 +366,7 @@ function selectScreen() {
     <h1>Mazo de Nix</h1><p>Elegí tres héroes para tu compañía.</p>
     <div class="picks">${E.CLASS_IDS.map((id) => {
       const c = E.CLASSES[id], race = E.RULES.races[id] ?? c.race;
-      return `<div class="pickwrap"><button class="pick" data-pick="${id}" aria-pressed="${picked.includes(id)}"><span class="stage">${figure(gearOf(id), 'front', E.CLASS_IDS.indexOf(id))}</span><b>${c.n}</b><small>${E.RACES[race].n} · ${E.SCHOOLS[c.school].n} · ${E.RACES[race].hp} de vida</small></button>`
+      return `<div class="pickwrap"><button class="pick" data-pick="${id}" aria-pressed="${picked.includes(id)}"><span class="stage">${figure(gearOf(id), 'front', E.CLASS_IDS.indexOf(id))}</span><b>${c.n}</b><small>${E.RACES[race].n} · ${E.SCHOOLS[c.school].n} · ${E.raceHp(E.RULES, race)} de vida</small></button>`
         + `<button class="edit" data-edit="${id}" aria-label="Cambiar el equipo del ${c.n}" title="Cambiar ropa y equipo">✎</button></div>`;
     }).join('')}</div>
     <h2>Campo de batalla</h2>
@@ -359,7 +376,7 @@ function selectScreen() {
     <button id="demo">Probar Apocalipsis</button></div>
     ${SERVIDOR ? `<h2>Jugar con un amigo</h2><div class="row"><button id="crear" ${picked.length === 3 ? '' : 'disabled'}>Crear sala</button>
       <form class="unirme"><input name="code" maxlength="5" placeholder="Código" aria-label="Código de la sala" autocomplete="off"><button ${picked.length === 3 ? '' : 'disabled'}>Unirme</button></form></div>` : ''}
-    <p class="credits">Gráficos y sonidos de <a href="https://github.com/ao-libre" target="_blank" rel="noopener">Argentum Online Libre</a> (AGPL-3.0). <a href="/muestra.html">Todo el arte y los sonidos</a>.</p>
+    <p class="credits">Gráficos y sonidos de <a href="https://github.com/ao-libre" target="_blank" rel="noopener">Argentum Online Libre</a> (AGPL-3.0). <a href="/wiki.html">Wiki: reglas, cartas, arte y sonidos</a>.</p>
   </section>${editing ? editorHTML(editing) : ''}`;
   if (editing) app.querySelector<HTMLElement>('.editor [data-slot]')?.focus();
 }
@@ -398,24 +415,57 @@ function heroHTML(h: E.Hero, targets: string[]) {
 }
 function cardHTML(c: E.CardInst) {
   const card = E.cardOf(S!, c.card), h = E.hero(S!, c.owner), cost = E.effCost(S!, c, h);
-  const why = busy ? 'Esperá tu turno' : E.whyNot(S!, ME, c);
+  const n = planned.findIndex((p) => p.uid === c.uid) + 1;
+  const why = busy ? 'Esperá tu turno' : simul() ? (n ? null : planWhy(c)) : E.whyNot(S!, ME, c);
   const owner = figure(h.side === ME ? gearOf(h.cls) : M.heroes[h.cls].default, 'front', 0, .8);
-  return `<button class="card s-${card.school} r-${card.rar}${selected === c.uid ? ' sel' : ''}${why ? ' off' : ''}" data-uid="${c.uid}" aria-disabled="${!!why}" title="${why ?? E.CLASSES[h.cls].n}">
-    ${cardFace(card, cost, owner, E.SCHOOLS[card.school].n)}</button>`;
+  return `<button class="card s-${card.school} r-${card.rar}${selected === c.uid ? ' sel' : ''}${n ? ' jugada' : ''}${why ? ' off' : ''}" data-uid="${c.uid}" aria-disabled="${!!why}" aria-pressed="${!!n}" title="${n ? 'Elegida: tocala para sacarla' : why ?? E.CLASSES[h.cls].n}">
+    ${cardFace(card, cost, owner, E.SCHOOLS[card.school].n)}${n ? `<span class="nro">${n}</span>` : ''}</button>`;
 }
+// la mano agrupada por héroe, en el orden del equipo
+const handHTML = (P: E.SideState) => P.heroes.map((h) => {
+  const cs = P.hand.filter((c) => c.owner === h.id);
+  // cada héroe en su lugar aunque no tenga cartas, para que no se corran
+  return `<div class="grupo${cs.length ? '' : ' vacio'}"><span class="quien">${E.CLASSES[h.cls].n}</span><div class="cartas">${cs.length ? cs.map(cardHTML).join('') : `<span class="sin">${h.state === 'out' ? 'Fuera' : 'Sin cartas'}</span>`}</div></div>`;
+}).join('');
+// las preparadas del rival se juegan boca abajo
+const oculta = (r: { owner: string; card: string }) => r.owner[0] !== ME && !!E.cardOf(S!, r.card).prep;
+// arriba al centro, los 6 héroes en el orden en que actúan; debajo de cada uno, sus cartas de la ronda
+// (al elegir, solo las tuyas; al jugarse, las de los dos, y se apagan a medida que pasan)
+function ordenHTML() {
+  const mias = reveal ?? planned.flatMap((p) => S!.sides[ME].hand.filter((c) => c.uid === p.uid)).map((c) => ({ card: c.card, owner: c.owner, done: false, now: false }));
+  return `<ol class="orden" aria-label="Orden de la ronda">${S!.order.map((id, i) => {
+    const h = E.hero(S!, id), minis = mias.filter((r) => r.owner === id).map((r) => {
+      const c = E.cardOf(S!, r.card), st = `${r.done && !r.now ? ' done' : ''}${r.now ? ' now' : ''}`;
+      return oculta(r) ? `<span class="mini dorso${st}" title="Preparada boca abajo"></span>` : `<span class="mini s-${c.school}${st}" title="${c.n}">${cardArt(r.card)}</span>`;
+    }).join('');
+    return `<li class="${h.side === ME ? 'you' : 'foe'} ${h.state}${acting === id ? ' now' : ''}" title="${i + 1}º ${heroName(id)} · velocidad ${Math.round(E.speedOf(h))}">
+      <span class="medalla">${figure(heroGear(h), 'front', 0, 1.5)}</span><b>${i + 1}</b>${minis ? `<span class="minis">${minis}</span>` : ''}</li>`;
+  }).join('')}</ol>`;
+}
+// mientras se juega la ronda, abajo: tus cartas a la izquierda y las del rival a la derecha, en el orden en que se juegan
+const jugadasHTML = () => `<div class="jugadas${entra === 'jugadas' ? ' entra' : ''}" aria-live="polite">${[ME, BOT].map((side) => {
+  const rs = reveal!.filter((r) => r.side === side);
+  return `<div class="lado ${side === ME ? 'you' : 'foe'}"><span class="quien">${side === ME ? 'Tus cartas' : 'Cartas del rival'}</span><div class="cartas">${rs.map((r) => {
+    const card = E.cardOf(S!, r.card), h = E.hero(S!, r.owner);
+    if (oculta(r)) return `<div class="card dorso${r.done && !r.now ? ' done' : ''}${r.now ? ' now' : ''}" title="Preparada boca abajo"></div>`;
+    return `<div class="card s-${card.school} r-${card.rar}${r.done && !r.now ? ' done' : ''}${r.now ? ' now' : ''}">${cardFace(card, card.cost, figure(heroGear(h), 'front', 0, .6), E.SCHOOLS[card.school].n)}</div>`;
+  }).join('') || '<span class="sin">No jugó cartas</span>'}</div></div>`;
+}).join('')}</div>`;
 function render() {
   if (!S) return;
   const P = S.sides[ME], F = S.sides[BOT];
   const sel = selected != null ? P.hand.find((c) => c.uid === selected) : undefined;
   const targets = sel ? E.targetsFor(S, ME, sel) : [];
-  const mine = S.turn === ME && !busy && !S.over;
+  const mine = (simul() || S.turn === ME) && !busy && !S.over;
+  const mana = P.mana - (simul() ? E.planCost(S, ME, planned) : 0);
   app.innerHTML = `<div class="board" style="--bg:url(/${field.background})">
     <header class="top">
-      <span class="round">Ronda <b>${S.round}</b>${S.rules.bleedFrom && S.round >= S.rules.bleedFrom ? ' <em>Sangrado</em>' : ''}</span>
-      <span class="turn ${mine ? 'mine' : ''}">${S.over ? 'Fin' : S.turn === ME ? 'Tu turno' : 'Turno del rival'}${vence && !S.over ? ` <b class="reloj" title="Si se termina el tiempo, el turno pasa solo">${relojTxt()}</b>` : ''}</span>
-      <span class="foeinfo">Rival: ${F.hand.length} en mano · ${F.deck.length} en mazo${F.prepared.length ? ` · ${'<span class="facedown"></span>'.repeat(F.prepared.length)} preparadas` : ''}</span>
-      <button id="mute" aria-pressed="${muted}">${muted ? 'Sonido apagado' : 'Sonido'}</button>
-      <button id="quit">Salir</button>
+      <div class="izq"><span class="round">Ronda <b>${S.round}</b>${S.rules.bleedFrom && S.round >= S.rules.bleedFrom ? ' <em>Sangrado</em>' : ''}</span>
+      <span class="turn ${mine ? 'mine' : ''}">${S.over ? 'Fin' : simul() ? (busy ? 'Se juega la ronda' : 'Elegí tus cartas') : S.turn === ME ? 'Tu turno' : 'Turno del rival'}${vence && !S.over ? ` <b class="reloj" title="Si se termina el tiempo, el turno pasa solo">${relojTxt()}</b>` : ''}</span></div>
+      ${simul() && S.order.length ? ordenHTML() : '<span></span>'}
+      <div class="der"><span class="foeinfo">Rival: ${F.hand.length} en mano · ${F.deck.length} en mazo${F.prepared.length ? ` · ${'<span class="facedown"></span>'.repeat(F.prepared.length)} preparadas` : ''}</span>
+      <label class="vol">Sonido <input id="vol" type="range" min="0" max="1" step="0.05" value="${vol}"></label>
+      <button id="quit">Salir</button></div>
     </header>
     <div class="field">
       <div class="team you">${P.heroes.map((h) => heroHTML(h, targets)).join('')}</div>
@@ -423,14 +473,15 @@ function render() {
     </div>
     <aside class="log" aria-live="polite" aria-label="Registro">${log.slice(-40).map((l) => `<p>${l}</p>`).join('')}</aside>
     <footer class="bottom">
-      <div class="orb" aria-label="Maná ${P.mana} de ${S.rules.maxMana}"><b>${P.mana}</b><small>/${S.rules.maxMana}</small></div>
+      <div class="orb" aria-label="Maná ${mana} de ${S.rules.maxMana}"><b>${mana}</b><small>/${S.rules.maxMana}</small></div>
       <div class="pile">Mazo ${P.deck.length}<br>Descarte ${P.discard.length}${P.prepared.length ? `<br>Preparadas: ${P.prepared.map((c) => cardName(c.card)).join(', ')}` : ''}</div>
-      <div class="hand" style="--n:${P.hand.length}">${P.hand.map(cardHTML).join('')}</div>
-      <button id="end" class="endturn" ${mine ? '' : 'disabled'}>Terminar turno</button>
+      ${reveal ? jugadasHTML() : `<div class="hand${simul() ? ' grupos' : ''}${entra === 'hand' ? ' entra' : ''}" style="--n:${P.hand.length}">${simul() ? handHTML(P) : P.hand.map(cardHTML).join('')}</div>
+      <button id="end" class="endturn" ${mine ? '' : 'disabled'}>${simul() ? 'Listo' : 'Terminar turno'}</button>`}
     </footer>
     ${sel ? `<p class="hint">Elegí el objetivo de ${cardName(sel.card)} · Esc para cancelar</p>` : ''}
   </div>
   ${S.over ? `<div class="endscreen"><div><h2>${S.over.winner === ME ? '¡Victoria!' : 'Derrota'}</h2><p>${S.over.reason === 'abandono' ? (S.over.winner === ME ? 'Tu rival abandonó la partida.' : 'Perdiste por abandono.') : `Ronda ${S.round}`}</p><button class="primary" data-again>Jugar de nuevo</button></div></div>` : ''}`;
+  entra = null;
   // el cartel de fin es parte de la mesa: si se dibujara aparte, el próximo render lo borraría
   if (S.over) app.querySelector<HTMLElement>('[data-again]')!.focus();
   const lg = app.querySelector('.log'); if (lg) lg.scrollTop = lg.scrollHeight;
@@ -476,10 +527,21 @@ app.addEventListener('click', (ev) => {
   if (t.closest('#demo')) return void start(['mago', 'clerigo', 'guerrero'], true);
   if (t.closest('#crear')) return void entrar();
   if (t.closest('[data-again]') || t.closest('#quit')) return selectScreen();
-  if (t.closest('#mute')) { muted = !muted; return render(); }
   if (!S) return;
   if (t.closest('#end')) return void endMyTurn();
   const cardEl = t.closest<HTMLElement>('[data-uid]');
+  if (cardEl && simul()) {
+    if (busy) return toast('Esperá que termine la ronda');
+    const uid = Number(cardEl.dataset.uid), i = planned.findIndex((p) => p.uid === uid);
+    if (i >= 0) { planned.splice(i, 1); selected = null; return render(); } // sacarla de la jugada
+    const c = S.sides[ME].hand.find((x) => x.uid === uid)!, why = planWhy(c);
+    if (why) return toast(why);
+    if (selected === uid) { selected = null; return render(); }
+    if (!E.needsTarget(E.cardOf(S, c.card))) return void play(uid, null);
+    selected = uid; render();
+    app.querySelector<HTMLElement>('.hero.target')?.focus();
+    return;
+  }
   if (cardEl) {
     if (busy || S.turn !== ME) return toast('Esperá tu turno');
     const uid = Number(cardEl.dataset.uid), c = S.sides[ME].hand.find((x) => x.uid === uid)!;
@@ -493,6 +555,10 @@ app.addEventListener('click', (ev) => {
   }
   const heroBtn = t.closest<HTMLElement>('.hero.target');
   if (heroBtn && selected != null) return void play(selected, heroBtn.dataset.id!);
+});
+app.addEventListener('change', (ev) => {
+  const t = ev.target as HTMLInputElement;
+  if (t.id === 'vol') { vol = Number(t.value); localStorage.setItem('te-volumen', t.value); playSound(M.sounds.swing); }
 });
 app.addEventListener('submit', (ev) => {
   ev.preventDefault();

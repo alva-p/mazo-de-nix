@@ -1,9 +1,9 @@
-// Muestra de todo el arte y el sonido que usa el juego. Sale del manifiesto: lo que se agrega ahí aparece solo.
+// Arte y sonido que usa el juego, en la parte de abajo de la wiki (#arte). Sale del manifiesto: lo que se agrega ahí aparece solo.
 import * as E from '@te/engine';
 import './style.css';
 import { animLayers, cardFace, figure, M, setManifest, type Gear, type Manifest, type Slot, type View } from './figuras';
 
-const app = document.getElementById('app')!;
+const app = document.getElementById('arte')!;
 const SLOTS: [Slot, string][] = [['cuerpo', 'Ropa'], ['cabeza', 'Caras'], ['casco', 'Cascos'], ['arma', 'Armas'], ['escudo', 'Escudos']];
 const classes = () => Object.keys(M.heroes).filter((c) => c !== 'fantasma');
 const className = (c: string) => E.CLASSES[c as E.ClassId]?.n ?? 'Fantasma';
@@ -28,12 +28,10 @@ async function main() {
   const P = M.equipo.piezas;
   const total = Object.values(P).reduce((n, p) => n + Object.keys(p).length, 0);
 
-  app.innerHTML = `<section class="sample">
-  <h1>Muestra de Mazo de Nix</h1>
-  <p>Todo el arte y el sonido que usa el juego, leído de <code>manifest.json</code>: lo que se suma ahí aparece acá solo. Tocá una figura para verla caminar y pegar, y una carta para ver su efecto con su sonido. Gráficos y sonidos de Argentum Online Libre y aoweb (AGPL-3.0).</p>
-  <nav>${['Clases', 'Equipo', 'Cartas', 'Sonidos', 'Mapas'].map((s) => `<a href="#${s.toLowerCase()}">${s}</a>`).join('')}<a href="/catalogo/index.html">Archivo completo de AO</a><a href="/">Volver al juego</a></nav>
+  app.innerHTML = `<h1 class="parte">Arte y sonido</h1>
+  <p>Todo lo que usa el juego, leído de <code>manifest.json</code>: lo que se suma ahí aparece acá solo. Tocá una figura para verla caminar y pegar, y una carta para ver su efecto con su sonido. Gráficos y sonidos de Argentum Online Libre y aoweb (AGPL-3.0). Lo que no usamos está en el <a href="/catalogo/index.html">archivo completo de AO</a>.</p>
 
-  <h2 id="clases">Clases <small>${classes().length} y el fantasma, con su equipo de arranque</small></h2>
+  <h2 id="figuras">Figuras <small>${classes().length} y el fantasma, con su equipo de arranque</small></h2>
   <div class="mrow">${[...classes(), 'fantasma'].map((c) => `<div class="mclass"><div class="views">${(['foe', 'front', 'you'] as View[]).map((v) => fig(M.heroes[c].default, v, 2.4, ['Rival', 'De frente', 'Tuyo'][['foe', 'front', 'you'].indexOf(v)])).join('')}</div><b>${className(c)}</b><small>${raceName(c)}</small></div>`).join('')}</div>
 
   <h2 id="equipo">Equipo <small>${total} piezas de AO; cada clase usa lo que AO le permite y lo elige con el lápiz</small></h2>
@@ -41,7 +39,7 @@ async function main() {
     `<h3>${label} <small>${M.heroes[c].opciones![s].length}</small></h3><div class="mrow">${M.heroes[c].opciones![s].map((n, i) =>
       fig({ ...M.heroes[c].default, [s]: n }, 'front', 1.6, s === 'cabeza' ? `Cara ${i + 1}` : P[s][n].n)).join('')}</div>`).join('')}</details>`).join('')}
 
-  <h2 id="cartas">Cartas <small>${Object.keys(M.cards).length}, con su dibujo, su efecto y su sonido de AO</small></h2>
+  <h2 id="efectos">Efectos de las cartas <small>${Object.keys(M.cards).length}, con su dibujo, su efecto y su sonido de AO</small></h2>
   <div class="mrow">${Object.entries(M.cards).map(([id, c]) => { const d = E.cardOf({ rules: E.RULES } as E.State, id), cls = E.CLASS_IDS.find((k) => E.classCards(E.RULES, k).includes(id))!;
     return `<div class="mcard" data-card="${id}"><button class="card s-${d.school} r-${d.rar}" title="${E.CLASSES[cls].n}">${cardFace(d, d.cost, figure(M.heroes[cls].default, 'front', 0, .8), E.SCHOOLS[d.school].n)}</button>
     <span class="fxbox">${c.fx ? fxStrip(c.fx, 110) : c.melee ? '<em>⚔ cuerpo a cuerpo</em>' : ''}</span><small>${[E.CLASSES[cls].n, c.fx && `efecto ${c.fx}`, c.sound && 'con sonido', c.melee && 'golpe'].filter(Boolean).join(' · ')}</small></div>`; }).join('')}</div>
@@ -51,7 +49,7 @@ async function main() {
 
   <h2 id="mapas">Mapas <small>${M.maps.length} campos de batalla</small></h2>
   <div class="mmaps">${M.maps.map((m) => `<figure><img src="${m.background}" alt="" loading="lazy"><figcaption>${m.name} · mapa ${m.map}</figcaption></figure>`).join('')}</div>
-  </section>`;
+  `;
 }
 
 app.addEventListener('click', async (ev) => {

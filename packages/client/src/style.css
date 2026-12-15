@@ -3,7 +3,7 @@
   --ink: #f1e6cc; --dim: #b5a888; --gold: #d9b45a; --gold2: #8a6a2a; --panel: #1c1712e8; --line: #d9b45a55;
   --arcana: #8a63ff; --acero: #d0623f; --sombra: #2fa572; --fe: #e3aa22;
   font: 15px/1.35 Georgia, 'Times New Roman', serif;
-  --cw: 128px; --ch: 186px; /* tamaño de carta */
+  --cw: 150px; --ch: 218px; /* tamaño de carta */
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: #14110d; color: var(--ink); min-height: 100dvh; overflow: hidden; }
@@ -56,13 +56,17 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   position: relative; height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: 1fr 260px;
   background: linear-gradient(#0b0906bb, #0b090600 18%, #0b090600 62%, #0b0906dd) no-repeat, var(--bg) center / cover no-repeat #0b0906; image-rendering: pixelated;
 }
-.top { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 8px 14px; background: #0d0a07cc; border-bottom: 1px solid var(--line); }
+.top { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; padding: 8px 14px; background: #0d0a07cc; border-bottom: 1px solid var(--line); position: relative; z-index: 4; }
+.top .izq, .top .der { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.top .der { justify-content: flex-end; }
 .top .round b { color: var(--gold); font-size: 20px; }
 .top em { color: #e0533c; font-style: normal; border: 1px solid #e0533c; border-radius: 4px; padding: 0 5px; margin-left: 6px; }
 .turn { padding: 3px 12px; border-radius: 99px; background: #ffffff14; }
 .turn.mine { background: var(--gold); color: #1a1208; font-weight: bold; }
-.foeinfo { margin-left: auto; color: var(--dim); }
+.foeinfo { color: var(--dim); }
 .top button { padding: 4px 10px; font-size: 13px; }
+.vol { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--dim); }
+.vol input { width: 80px; accent-color: var(--gold); }
 .facedown { display: inline-block; width: 12px; height: 16px; border-radius: 2px; background: repeating-linear-gradient(45deg, var(--gold2), var(--gold2) 3px, #3a2a14 3px, #3a2a14 6px); border: 1px solid var(--gold); vertical-align: middle; margin-right: 2px; }
 
 /* campo en escala de AO: fitField pone --k (píxeles por píxel de AO) y --ox/--oy (dónde cae la baldosa 0,0) */
@@ -124,6 +128,55 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 /* si no entran, las cartas se superponen (--n = cartas en mano) en vez de esconderse detrás de Terminar turno */
 .hand { flex: 1; min-width: 0; display: flex; padding: 14px 8px 4px; }
 .card + .card { margin-left: min(8px, (100% - var(--n) * var(--cw)) / (var(--n) - 1)); }
+/* modo a la vez: la mano en grupos por héroe; dentro del grupo se enciman un poco */
+.hand.grupos { justify-content: center; gap: 22px; }
+.grupo { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.grupo .quien { font-size: 12px; color: var(--dim); letter-spacing: .05em; text-transform: uppercase; margin-bottom: 4px; }
+.grupo .cartas { display: flex; }
+.grupo.vacio .cartas { width: calc(var(--cw) * .7); height: var(--ch); border: 2px dashed var(--line); border-radius: 8px; display: grid; place-content: center; }
+.grupo .sin { font-size: 12px; color: var(--dim); }
+.grupo .card + .card { margin-left: calc(var(--cw) * -.22); }
+.card.jugada { transform: translateY(-22px); z-index: 2; box-shadow: 0 0 0 3px #7fe07f, 0 0 20px #7fe07f99; }
+.card .nro { position: absolute; z-index: 3; top: 38%; left: 50%; translate: -50% -50%; width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-content: center; font: bold 19px Georgia, serif; color: #fff; background: #1d5a22; border: 2px solid #7fe07f; box-shadow: 0 2px 8px #000a; }
+/* orden de la ronda, arriba al centro: medallones con anillo azul (tuyos) o rojo (rival), número de turno y las cartas de cada uno debajo */
+.orden { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; position: relative; z-index: 6; }
+.orden li { position: relative; display: grid; justify-items: center; transition: transform .25s; --ring: #3d8fe6; --ring2: #123a6e; }
+.orden li.foe { --ring: #e0533c; --ring2: #5e150c; }
+.medalla { position: relative; width: 62px; height: 62px; border-radius: 50%; overflow: hidden; display: block;
+  background: radial-gradient(circle at 50% 35%, #4a3a26, #15100a 70%); border: 3px solid var(--ring);
+  box-shadow: 0 0 0 2px var(--ring2), 0 0 0 4px #d9b45a66, 0 4px 10px #000c, inset 0 0 12px #000c; }
+.medalla .fig { position: absolute; left: 50%; top: 1px; translate: -50% 0; animation: none; filter: drop-shadow(0 2px 0 #000a); }
+.orden li > b { position: absolute; top: -5px; left: -5px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-content: center; z-index: 1;
+  font: bold 13px Georgia, serif; color: #1a1208; background: radial-gradient(circle at 35% 30%, #fff1c2, var(--gold) 55%, var(--gold2)); box-shadow: 0 1px 4px #000c; }
+.orden li.now { transform: scale(1.18); z-index: 2; }
+.orden li.now .medalla { box-shadow: 0 0 0 2px var(--ring2), 0 0 0 4px var(--gold), 0 0 22px var(--gold), inset 0 0 12px #000c; }
+.orden li:is(.ghost, .out) .medalla { filter: grayscale(1) brightness(.6); }
+.orden li.out { opacity: .5; }
+/* cartas de cada héroe en la ronda, chiquitas debajo del medallón (cuelgan sobre el campo) */
+.minis { position: absolute; top: calc(100% + 4px); display: grid; gap: 3px; justify-items: center; }
+.mini { width: 30px; height: 30px; border-radius: 6px; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--school) 45%, transparent), #120c08); border: 2px solid color-mix(in srgb, var(--school) 70%, #fff); box-shadow: 0 2px 6px #000c; }
+.mini img { width: 24px; image-rendering: pixelated; }
+.mini .fx { display: block; width: 100%; image-rendering: pixelated; background-repeat: no-repeat; background-size: calc(var(--n) * 100%) 100%; background-position-x: calc(var(--f) / (var(--n) - 1) * 100%); }
+.mini.done { opacity: .35; filter: grayscale(.7); }
+.mini.now { transform: scale(1.25); box-shadow: 0 0 0 2px #fff, 0 0 12px var(--gold); }
+/* abajo mientras se juega la ronda: tus cartas a la izquierda, las del rival a la derecha */
+.jugadas { flex: 1; min-width: 0; display: flex; justify-content: space-between; gap: 24px; padding: 6px 8px 2px; --cw: 112px; --ch: 163px; }
+.jugadas .lado { display: grid; gap: 18px; min-width: 0; align-content: end; }
+.dorso { background: repeating-linear-gradient(45deg, var(--gold2) 0 6px, #3a2a14 6px 12px); border: 2px solid var(--gold); }
+.jugadas .card.dorso { border-radius: 8px; }
+.jugadas .lado.foe { justify-items: end; }
+.jugadas .quien { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #8fc4ff; }
+.jugadas .foe .quien { color: #f08a7a; }
+.jugadas .cartas { display: flex; gap: 8px; min-height: var(--ch); align-items: end; }
+.jugadas .sin { align-self: center; font-size: 13px; color: var(--dim); }
+.jugadas .card { transition: transform .2s, opacity .2s, filter .2s; }
+.jugadas .card.done { opacity: .4; filter: grayscale(.6); }
+.jugadas .card.now { transform: translateY(-14px) scale(1.06); z-index: 2; box-shadow: 0 0 0 2px #fff, 0 0 24px var(--gold); }
+/* la mano baja mientras se juega y sube de nuevo al elegir */
+@keyframes subir { from { transform: translateY(110%); opacity: 0; } to { transform: none; opacity: 1; } }
+.entra { animation: subir .4s cubic-bezier(.2, .8, .3, 1); }
 /* ---------- cartas: marco de metal según rareza, cara teñida por escuela; todo en cqw para que escale con --cw ---------- */
 .card {
   position: relative; flex: none; width: var(--cw); height: var(--ch); padding: 0; border: 0; border-radius: 8px; text-align: center;
@@ -211,7 +264,13 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 }
 /* celular parado */
 @media (max-width: 700px) {
-  .top .foeinfo { order: 1; width: 100%; margin: 0; font-size: 12px; }
+  .top { display: flex; flex-wrap: wrap; }
+  .top .der { margin-left: auto; }
+  .orden { order: 2; width: 100%; justify-content: center; gap: 5px; }
+  .medalla { width: 44px; height: 44px; } .medalla .fig { zoom: .7; }
+  .mini { width: 24px; height: 24px; } .mini img { width: 18px; }
+  .jugadas { --cw: 84px; --ch: 122px; order: 1; flex-basis: 100%; }
+  .top .foeinfo { margin: 0; font-size: 12px; }
   .top button { margin-left: auto; } .top button + button { margin-left: 0; }
   .bottom { flex-wrap: wrap; gap: 6px 10px; padding: 4px 8px 8px; }
   .orb { width: 54px; height: 54px; } .orb b { font-size: 22px; }
@@ -244,6 +303,19 @@ body.muestra { overflow: auto; }
 .sample > p { color: var(--dim); }
 .sample nav { display: flex; flex-wrap: wrap; gap: 8px; }
 .sample nav a { color: var(--gold); border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; text-decoration: none; }
+.wiki nav.indice { position: sticky; top: 0; z-index: 2; background: #14110d; padding: 8px 0; }
+.sample h1.parte { margin-top: 50px; border-top: 2px solid var(--gold); padding-top: 20px; }
+#arte { max-width: 1200px; margin: 0 auto; padding: 0 20px 40px; }
+.wiki .pasos { line-height: 1.6; max-width: 900px; }
+.wiki .reglas { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; max-width: 900px; }
+.wiki .reglas dt { color: var(--gold); font-weight: bold; }
+.wiki .reglas dd { margin: 0; }
+.wclase { background: var(--panel); border: 1px solid #ffffff1a; border-radius: 10px; padding: 12px; margin: 12px 0; }
+.wquien { display: flex; gap: 14px; align-items: center; }
+.wquien h3 { color: var(--gold); font-size: 20px; margin: 0 0 4px; }
+.wquien ul { margin: 0; padding: 0; list-style: none; line-height: 1.5; }
+.wtabla { border-collapse: collapse; }
+.wtabla th, .wtabla td { border-bottom: 1px solid var(--line); padding: 4px 12px; text-align: left; }
 .sample details { background: var(--panel); border: 1px solid #ffffff1a; border-radius: 10px; padding: 8px 12px; margin: 8px 0; }
 .sample summary { cursor: pointer; font-size: 17px; color: var(--gold); }
 .mrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }

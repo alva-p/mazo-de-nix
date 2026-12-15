@@ -1,8 +1,9 @@
 // Figuras de AO por piezas y tipos del manifiesto: los usan el juego (main.ts) y la muestra (muestra.ts).
 export type XY = [number, number];
-export interface Fx { sheet: string; frame: XY; frames: number; fps: number; offset: XY }
+/** desde: lado del que viene el golpe en el dibujo; se espeja si lo juega el otro lado */
+export interface Fx { sheet: string; frame: XY; frames: number; fps: number; offset: XY; desde?: 'left' | 'right' }
 export interface CardArt {
-  fx?: string; on?: 'target' | 'self' | 'foes' | 'allies' | 'healed' | 'trigger'; melee?: boolean; hit?: string; shake?: boolean; sound?: string;
+  fx?: string; on?: 'target' | 'self' | 'foes' | 'allies' | 'healed' | 'trigger'; melee?: boolean; hit?: string; shake?: boolean; sound?: string; tint?: string; proyectil?: boolean;
   art: { icon?: string; fx?: string; frame?: number };
 }
 export type Slot = 'cuerpo' | 'cabeza' | 'casco' | 'arma' | 'escudo';
@@ -55,7 +56,7 @@ export async function animLayers(el: HTMLElement, g: Gear, view: View, slots: Sl
 
 // ---------- cartas ----------
 const SCHOOL_MAP: Record<string, string> = { arcana: 'inferno', acero: 'minas', sombra: 'catacumbas', fe: 'ullathorpe' };
-const KEYWORDS = /\b(Paraliz\w*|Parálisis|Inmoviliz\w*|Veneno|Vulnerables?|Invisible|Bendice|Agotado|Herid[ao]|Fantasma|Furia)\b/g;
+const KEYWORDS = /\b(Paraliz\w*|Parálisis|Inmoviliz\w*|Veneno|Vulnerables?|Invisible|Bendice|Agotado|Herid[ao]|Fantasma|Furia|Celeridad|Torpeza)\b/g;
 export function cardArt(id: string) {
   const a = M.cards[id]?.art;
   if (a?.fx) { const f = M.fx[a.fx]; return `<i class="fx" style="--n:${f.frames};--f:${a.frame ?? 0};aspect-ratio:${f.frame[0]}/${f.frame[1]};background-image:url(${f.sheet})"></i>`; }
