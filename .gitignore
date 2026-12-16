@@ -6,3 +6,4 @@ __pycache__/
 arte-nuevo/
 # videos para redes (se arman con tools/video/grabar.cjs)
 compartir/
+tools/video/
