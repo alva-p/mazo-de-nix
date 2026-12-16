@@ -25,6 +25,47 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .pickwrap { position: relative; display: grid; }
 .edit { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--gold); background: #0d0a07dd; font-size: 18px; line-height: 1; }
 .edit:hover { background: var(--gold); color: #1a1208; }
+/* "?" arriba a la izquierda: ver las cartas de la clase; "‹ Inicio" vuelve a la portada */
+.ver { position: absolute; top: 8px; left: 8px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--gold); background: #0d0a07dd; font-size: 18px; font-weight: bold; line-height: 1; color: var(--gold); }
+.ver:hover { background: var(--gold); color: #1a1208; }
+.select { position: relative; }
+.volver { position: absolute; top: 18px; left: 18px; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; color: var(--dim); }
+.volver:hover { color: var(--ink); border-color: var(--gold); }
+.vercartas > div { width: min(860px, 100%); text-align: center; }
+.vercartas h2 small { color: var(--dim); font-size: 15px; font-weight: normal; }
+.vermesa { position: relative; height: 200px; border-radius: 10px; margin: 6px 0; background: linear-gradient(#0006, #0009), var(--bg, #1a140d) center / 700px; }
+.vermesa [data-id] { position: absolute; }
+.vermesa [data-id="p0"] { left: 22%; bottom: 8px; } .vermesa [data-id="e0"] { right: 22%; top: 8px; }
+.vertip { margin: 4px 0 10px; color: var(--dim); font-size: 14px; }
+.vercards { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; --cw: 128px; --ch: 186px; }
+.vercards .card:hover, .vercards .card:focus-visible { transform: translateY(-6px); }
+/* ---------- portada: la mano en abanico ---------- */
+.portada { min-height: 100dvh; max-height: 100dvh; overflow: auto; display: grid; justify-items: center; align-content: center; gap: 16px; padding: 30px 20px; text-align: center;
+  background: radial-gradient(ellipse at 50% 55%, #14110d55, #14110d 70%), var(--bg) center / 1000px; image-rendering: pixelated; }
+.portada > * { image-rendering: auto; }
+.portada h1 { margin: 0; font-size: clamp(44px, 7vw, 92px); color: var(--gold); line-height: 1; text-shadow: 0 4px 0 #000, 0 0 50px #d9b45a66; }
+.portada .lema { margin: 0; font-size: 22px; }
+.portada .sub { color: var(--dim); margin: 0; }
+.portada a { color: var(--gold); }
+.portada .credits { color: var(--dim); font-size: 13px; margin: 0; }
+.portada .row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.portada .big { font-size: 20px; padding: 14px 28px; border-radius: 10px; border: 1px solid var(--line); background: #000a; }
+.portada .big.primary { border-color: var(--gold); background: linear-gradient(#5a3f18, #2c1f0c); box-shadow: 0 0 24px #d9b45a44; }
+.portada .big:hover { box-shadow: 0 0 34px #d9b45a88; border-color: var(--gold); }
+.abanico { display: flex; justify-content: center; align-items: end; height: 300px; margin: 10px 0 30px; --cw: 170px; --ch: 247px; }
+.abanico > span { margin: 0 -26px; transform: rotate(calc(var(--i) * 8deg)) translateY(calc(var(--i) * var(--i) * 9px)); transform-origin: 50% 120%; transition: transform .2s; }
+.abanico > span:hover { transform: rotate(calc(var(--i) * 8deg)) translateY(-30px) scale(1.06); z-index: 3; }
+.abanico .card .art .fx { animation: fxplay calc(var(--n) * 80ms) steps(var(--n), jump-none) infinite; }
+.portada .fila { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+@media (prefers-reduced-motion: reduce) { .abanico .card .art .fx { animation: none; } }
+@media (max-width: 700px) {
+  .abanico { --cw: 96px; --ch: 140px; height: 190px; margin-bottom: 34px; } .abanico > span { margin: 0 -28px; }
+  .portada .fila { gap: 0; } .portada .fila .fig { zoom: .55; }
+  .portada .big { font-size: 17px; padding: 12px 18px; }
+  .vercards { --cw: 96px; --ch: 140px; }
+  .vermesa { height: 170px; } .vermesa .fig { zoom: .8; }
+  .volver { position: static; margin-bottom: 8px; }
+}
 /* editor de equipo */
 .editor { position: fixed; inset: 0; z-index: 30; background: #000b; display: grid; place-items: center; padding: 12px; }
 .editor > div { background: var(--panel); border: 1px solid var(--gold); border-radius: 14px; padding: 16px 20px; width: min(460px, 100%); max-height: 100%; overflow: auto; }
@@ -228,7 +269,7 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .hint { position: absolute; left: 50%; top: 52px; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--gold); border-radius: 8px; padding: 6px 14px; margin: 0; }
 
 /* ---------- efectos ---------- */
-#fx { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+#fx { position: fixed; inset: 0; pointer-events: none; z-index: 35; } /* arriba del diálogo de cartas */
 .sheet { position: fixed; image-rendering: pixelated; background-repeat: no-repeat; }
 .slash { position: fixed; width: 150px; height: 6px; margin: -3px 0 0 -75px; border-radius: 50%; pointer-events: none;
   background: linear-gradient(90deg, transparent, #fff 45%, #ffe6a0 55%, transparent); box-shadow: 0 0 12px #fff;

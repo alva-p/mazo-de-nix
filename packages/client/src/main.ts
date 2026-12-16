@@ -24,6 +24,8 @@ let mapPick = 'azar', field: MapInfo, K = 2; // K: píxeles de pantalla por píx
 // equipo elegido por clase para tus héroes (solo aspecto); el rival usa el de arranque
 const gear: Record<string, Gear> = JSON.parse(localStorage.getItem('te-equipo') ?? '{}');
 let editing: string | null = null;
+let modo: 'bot' | 'amigo' = 'bot', viendo: E.ClassId | null = null, verBusy = false; // viendo: la clase cuyas cartas se muestran
+const verFig: Record<string, [Gear, View]> = {}; // figuras de esa vista previa (no hay partida de donde sacarlas)
 const SLOTS: [Slot, string][] = [['cuerpo', 'Ropa'], ['cabeza', 'Cara'], ['casco', 'Casco'], ['arma', 'Arma'], ['escudo', 'Escudo']];
 const log: string[] = [];
 
@@ -67,8 +69,8 @@ const viewOf = (h: E.Hero): View => h.side === ME ? 'you' : 'foe';
 const heroSprite = (h: E.Hero) => figure(heroGear(h), viewOf(h), Number(h.id.slice(1)) + (h.side === ME ? 0 : 3), K);
 // pasa por los cuadros de las piezas pedidas de un héroe y vuelve al cuadro quieto
 async function animFig(id: string, slots: Slot[], ms = 65) {
-  const el = heroEl(id)?.querySelector<HTMLElement>('.fig > i'), h = E.hero(S!, id);
-  if (el && !reduced) await animLayers(el, heroGear(h), viewOf(h), slots, ms);
+  const el = heroEl(id)?.querySelector<HTMLElement>('.fig > i'), h = S && E.hero(S, id), [g, v] = h ? [heroGear(h), viewOf(h)] : verFig[id];
+  if (el && !reduced) await animLayers(el, g, v, slots, ms);
 }
 function playSound(src?: string) {
   if (!src || !vol) return;
@@ -376,25 +378,65 @@ async function recibir(m: { t: string; [k: string]: any }) {
 }
 
 // ---------- pantallas ----------
+const sinPartida = { rules: E.RULES } as E.State; // para leer cartas fuera de una partida
+const MANO = ['descarga', 'tajo', 'apocalipsis', 'curarHeridas', 'flechaElfica'];
+const carta = (id: string, attrs = '', tag = 'div') => { const d = E.cardOf(sinPartida, id); return `<${tag} class="card s-${d.school} r-${d.rar}" ${attrs}>${cardFace(d, d.cost, '', E.SCHOOLS[d.school].n)}</${tag}>`; };
+const creditos = `<p class="credits">Gráficos y sonidos de <a href="https://github.com/ao-libre" target="_blank" rel="noopener">Argentum Online Libre</a> (AGPL-3.0). <a href="/wiki.html">Wiki: reglas, cartas, arte y sonidos</a>.</p>`;
+function portada() {
+  app.innerHTML = `<section class="portada" style="--bg:url(/${M.maps.find((m) => m.id === 'nix')?.background})">
+    <h1>Mazo de Nix</h1><p class="lema">Argentum Online, en cartas.</p>
+    <div class="abanico" aria-hidden="true">${MANO.map((id, i) => `<span style="--i:${i - (MANO.length - 1) / 2}">${carta(id)}</span>`).join('')}</div>
+    <div class="row"><button class="primary big" data-modo="bot">Jugar contra la máquina</button>${SERVIDOR ? '<button class="big" data-modo="amigo">Jugar con un amigo</button>' : ''}</div>
+    <p class="sub">Tres héroes · cada uno con sus cartas · todos juegan a la vez · <a href="/wiki.html">reglas</a></p>
+    <div class="fila" aria-hidden="true">${E.CLASS_IDS.map((id, i) => figure(gearOf(id), 'front', i, 1.8)).join('')}</div>
+    ${creditos}
+  </section>`;
+}
 function selectScreen() {
   S = null; vence = 0; online?.es.close(); online = null; rpsBox?.remove(); rpsBox = null; ME = 'p'; BOT = 'e';
   app.innerHTML = `<section class="select">
-    <h1>Mazo de Nix</h1><p>Elegí tres héroes para tu compañía.</p>
+    <button class="volver" data-inicio>‹ Inicio</button><h1>Mazo de Nix</h1><p>Elegí tres héroes para tu compañía. Tocá <b>?</b> para ver sus cartas.</p>
     <div class="picks">${E.CLASS_IDS.map((id) => {
       const c = E.CLASSES[id], race = E.RULES.races[id] ?? c.race;
       return `<div class="pickwrap"><button class="pick" data-pick="${id}" aria-pressed="${picked.includes(id)}"><span class="stage">${figure(gearOf(id), 'front', E.CLASS_IDS.indexOf(id))}</span><b>${c.n}</b><small>${E.RACES[race].n} · ${E.SCHOOLS[c.school].n} · ${E.raceHp(E.RULES, race)} de vida</small></button>`
-        + `<button class="edit" data-edit="${id}" aria-label="Cambiar el equipo del ${c.n}" title="Cambiar ropa y equipo">✎</button></div>`;
+        + `<button class="ver" data-ver="${id}" aria-label="Ver las cartas del ${c.n}" title="Ver sus cartas">?</button><button class="edit" data-edit="${id}" aria-label="Cambiar el equipo del ${c.n}" title="Cambiar ropa y equipo">✎</button></div>`;
     }).join('')}</div>
     <h2>Campo de batalla</h2>
     <div class="maps"><button class="map azar" data-map="azar" aria-pressed="${mapPick === 'azar'}"><span>?</span><b>Al azar</b></button>${M.maps.map((m) =>
       `<button class="map" data-map="${m.id}" aria-pressed="${mapPick === m.id}" style="--bg:url(/${m.background})"><span></span><b>${m.name}</b></button>`).join('')}</div>
-    <div class="row"><button id="play" class="primary" ${picked.length === 3 ? '' : 'disabled'}>Jugar contra la máquina</button>
-    <button id="demo">Probar Apocalipsis</button></div>
-    ${SERVIDOR ? `<h2>Jugar con un amigo</h2><div class="row"><button id="crear" ${picked.length === 3 ? '' : 'disabled'}>Crear sala</button>
+    ${modo === 'bot' ? `<div class="row"><button id="play" class="primary" ${picked.length === 3 ? '' : 'disabled'}>Jugar contra la máquina</button>
+    <button id="demo">Probar Apocalipsis</button></div>` : ''}
+    ${modo === 'amigo' && SERVIDOR ? `<h2>Jugar con un amigo</h2><div class="row"><button id="crear" ${picked.length === 3 ? '' : 'disabled'}>Crear sala</button>
       <form class="unirme"><input name="code" maxlength="5" placeholder="Código" aria-label="Código de la sala" autocomplete="off"><button ${picked.length === 3 ? '' : 'disabled'}>Unirme</button></form></div>` : ''}
-    <p class="credits">Gráficos y sonidos de <a href="https://github.com/ao-libre" target="_blank" rel="noopener">Argentum Online Libre</a> (AGPL-3.0). <a href="/wiki.html">Wiki: reglas, cartas, arte y sonidos</a>.</p>
-  </section>${editing ? editorHTML(editing) : ''}`;
+    ${creditos}
+  </section>${editing ? editorHTML(editing) : ''}${viendo ? cartasHTML(viendo) : ''}`;
   if (editing) app.querySelector<HTMLElement>('.editor [data-slot]')?.focus();
+  if (viendo) app.querySelector<HTMLElement>('.vercartas [data-carta]')?.focus();
+}
+// las cartas de una clase: al tocar una, el héroe la juega sobre un rival como en la mesa
+function cartasHTML(cls: E.ClassId) {
+  const c = E.CLASSES[cls], rival = cls === 'guerrero' ? 'asesino' : 'guerrero';
+  verFig.p0 = [gearOf(cls), 'you']; verFig.e0 = [M.heroes[rival].default, 'foe'];
+  return `<div class="editor vercartas" role="dialog" aria-modal="true" aria-label="Cartas del ${c.n}"><div>
+    <h2>${c.n} <small>${E.SCHOOLS[c.school].n}</small></h2>
+    <div class="vermesa" style="--bg:url(/${M.maps.find((m) => m.id === 'ullathorpe')?.background})"><span data-id="p0">${figure(...verFig.p0, 0, 3)}</span><span data-id="e0">${figure(...verFig.e0, 3, 3)}</span></div>
+    <p class="vertip">Tocá una carta para verla en acción.</p>
+    <div class="vercards">${E.classCards(E.RULES, cls).map((id) => carta(id, `data-carta="${id}"`, 'button')).join('')}</div>
+    <div class="row"><button class="primary" data-close>Listo</button></div>
+  </div></div>`;
+}
+// la misma secuencia que animate() en la mesa, sin partida: p0 es el héroe y e0 el rival
+async function verCarta(id: string) {
+  if (verBusy) return;
+  verBusy = true;
+  const a = M.cards[id] ?? { art: {} }, d = E.cardOf(sinPartida, id), to = d.target === 'enemy' || d.target === 'enemies' ? 'e0' : 'p0';
+  if (a.melee) await lunge('p0', 'e0', M.sounds[a.hit ?? 'impacto'], false);
+  else await castPose('p0');
+  if (a.proyectil) await shoot('p0', 'e0');
+  if (!a.melee && d.school === 'arcana' && M.fx.carga) await playFx('carga', 'p0');
+  playSound(a.sound);
+  if (a.fx) await playFx(a.fx, to, 'p0', a.tint);
+  verBusy = false;
 }
 // editor de equipo: cada pieza se cambia con ‹ ›; casco y escudo se pueden sacar. Solo cambia el aspecto.
 function editorHTML(cls: string) {
@@ -528,6 +570,16 @@ app.addEventListener('click', (ev) => {
   const t = ev.target as HTMLElement;
   const ed = t.closest<HTMLElement>('[data-edit]');
   if (ed) { editing = ed.dataset.edit!; return selectScreen(); }
+  const md = t.closest<HTMLElement>('[data-modo]');
+  if (md) { modo = md.dataset.modo as typeof modo; return selectScreen(); }
+  if (t.closest('[data-inicio]')) return portada();
+  const ver = t.closest<HTMLElement>('[data-ver]');
+  if (ver) { viendo = ver.dataset.ver as E.ClassId; return selectScreen(); }
+  const vc = t.closest<HTMLElement>('[data-carta]');
+  if (vc) return void verCarta(vc.dataset.carta!);
+  if ((t.closest('[data-close]') || t.classList.contains('editor')) && viendo) {
+    const id = viendo; viendo = null; selectScreen(); return app.querySelector<HTMLElement>(`[data-ver="${id}"]`)?.focus();
+  }
   const sl = t.closest<HTMLElement>('[data-slot]');
   if (sl && editing) {
     cycle(editing, sl.dataset.slot as Slot, Number(sl.dataset.d)); selectScreen();
@@ -589,10 +641,10 @@ app.addEventListener('submit', (ev) => {
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && selected != null) { selected = null; render(); }
-  if (e.key === 'Escape' && editing) app.querySelector<HTMLElement>('[data-close]')?.click();
+  if (e.key === 'Escape' && (editing || viendo)) app.querySelector<HTMLElement>('[data-close]')?.click();
 });
 
-fetch('/manifest.json').then((r) => r.json()).then((m: Manifest) => { setManifest(m); selectScreen(); });
+fetch('/manifest.json').then((r) => r.json()).then((m: Manifest) => { setManifest(m); portada(); });
 // solo en desarrollo: muestra en la mesa una partida guardada por `npm run mesa` (para capturas), sin dejar jugar
 if (import.meta.env.DEV) Object.assign(window, { verPartida(st: E.State, lines: string[] = [], map = 'nix') {
   S = st; field = M.maps.find((m) => m.id === map) ?? M.maps[0]; busy = true; selected = null;
