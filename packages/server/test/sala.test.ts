@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as E from '@te/engine';
-import { accion, AUSENCIA, conectar, crearSala, GRACIA, salas, TURNO_SEGS, unirse, vista, type Mensaje } from '../src/sala';
+import { accion, AUSENCIA, conectar, crearSala, ESPERA_SALA, GRACIA, limpiar, salas, TURNO_SEGS, unirse, vista, VIDA_SALA, type Mensaje } from '../src/sala';
 
 afterEach(() => { salas.clear(); vi.useRealTimers(); });
 
@@ -95,6 +95,19 @@ describe('salas del 1 contra 1', () => {
     const fin = last('p') as Estado;
     expect(fin.S.over).toEqual({ winner: 'p', reason: 'abandono' });
     expect(fin.segs).toBeNull();
+  });
+
+  it('una sala que nadie llegó a jugar se limpia a los 15 min; una con partida en curso sigue hasta las 2 h', () => {
+    vi.useFakeTimers();
+    const t0 = Date.now(); // las dos salas nacen con tocada = t0
+    const sola = crearSala(['mago', 'clerigo', 'guerrero'], 'nix'); // queda en 'espera'
+    const dos = crearSala(['mago', 'clerigo', 'guerrero'], 'nix');
+    unirse(dos.code, ['asesino', 'druida', 'paladin']); // dos deja la 'espera' (pasa a 'rps')
+    limpiar(t0 + ESPERA_SALA + 1);
+    expect(salas.has(sola.code)).toBe(false); // la que quedó sola se fue
+    expect(salas.has(dos.code)).toBe(true); // la que empezó sigue
+    limpiar(t0 + VIDA_SALA + 1);
+    expect(salas.has(dos.code)).toBe(false);
   });
 
   it('un corte corto (menos que la gracia) no avisa nada', () => {

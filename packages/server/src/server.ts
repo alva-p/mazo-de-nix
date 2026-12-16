@@ -9,10 +9,24 @@ import { accion, conectar, crearSala, ErrorSala, limpiar, unirse } from './sala'
 const PUERTO = Number(process.env.PUERTO ?? 8787);
 const ORIGENES = (process.env.ORIGENES ?? 'https://mazo-de-nix.vercel.app,http://localhost:5199').split(',');
 
+// Límite por IP para crear y unirse a salas: evita que uno solo llene las 200 salas o pruebe códigos a lo bruto.
+// Detrás del túnel de Cloudflare la IP real viene en cf-connecting-ip; en local cae al socket.
+const VENTANA = 60_000, TOPE_IP = 30;
+const golpes = new Map<string, { n: number; hasta: number }>();
+const ipDe = (req: IncomingMessage) =>
+  (req.headers['cf-connecting-ip'] as string) || (req.headers['x-forwarded-for'] as string)?.split(',')[0].trim() || req.socket.remoteAddress || '?';
+function limitado(req: IncomingMessage): boolean {
+  const ip = ipDe(req), now = Date.now();
+  let g = golpes.get(ip);
+  if (!g || now > g.hasta) { g = { n: 0, hasta: now + VENTANA }; golpes.set(ip, g); }
+  return ++g.n > TOPE_IP;
+}
+
 function leer(req: IncomingMessage): Promise<Record<string, unknown>> {
   return new Promise((ok, mal) => {
     let txt = '';
-    req.on('data', (d) => { txt += d; if (txt.length > 2048) { mal(new ErrorSala('Pedido muy grande')); req.destroy(); } });
+    // cortar sin matar el socket (req.pause): así el handler puede contestar un error limpio en vez de un reset
+    req.on('data', (d) => { txt += d; if (txt.length > 2048) { req.pause(); mal(new ErrorSala('Pedido muy grande')); } });
     req.on('end', () => { try { const j = JSON.parse(txt || '{}'); ok(j && typeof j === 'object' ? j : {}); } catch { mal(new ErrorSala('JSON inválido')); } });
   });
 }
@@ -26,8 +40,8 @@ createServer(async (req, res) => {
   try {
     if (req.method === 'GET' && url.pathname === '/salud') return json(res, 200, { ok: true });
     if (parts[0] !== 'salas') return json(res, 404, { error: 'No existe' });
-    if (req.method === 'POST' && parts.length === 1) { const b = await leer(req); return json(res, 200, crearSala(b.team, b.mapa)); }
-    if (req.method === 'POST' && parts.length === 3 && parts[2] === 'unirse') { const b = await leer(req); return json(res, 200, unirse(parts[1], b.team)); }
+    if (req.method === 'POST' && parts.length === 1) { if (limitado(req)) return json(res, 429, { error: 'Demasiados pedidos, probá en un minuto' }); const b = await leer(req); return json(res, 200, crearSala(b.team, b.mapa)); }
+    if (req.method === 'POST' && parts.length === 3 && parts[2] === 'unirse') { if (limitado(req)) return json(res, 429, { error: 'Demasiados pedidos, probá en un minuto' }); const b = await leer(req); return json(res, 200, unirse(parts[1], b.team)); }
     if (req.method === 'POST' && parts.length === 2) { accion(parts[1], await leer(req)); return json(res, 200, null); }
     if (req.method === 'GET' && parts.length === 3 && parts[2] === 'eventos') {
       // cabeceras antes de conectar: conectar ya puede mandar el primer mensaje; si falla, json() las reemplaza
@@ -44,4 +58,8 @@ createServer(async (req, res) => {
     console.error(err); return json(res, 500, { error: 'Error del servidor' });
   }
 }).listen(PUERTO, () => console.log(`Mazo de Nix: servidor en el puerto ${PUERTO}`));
-setInterval(() => limpiar(), 10 * 60 * 1000);
+setInterval(() => {
+  limpiar();
+  const now = Date.now();
+  for (const [ip, g] of golpes) if (now > g.hasta) golpes.delete(ip); // que el mapa de IPs no crezca para siempre
+}, 10 * 60 * 1000);

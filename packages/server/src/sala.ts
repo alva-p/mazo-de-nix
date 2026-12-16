@@ -15,6 +15,8 @@ interface Sala { code: string; mapa: string; jug: Partial<Record<E.Side, Jugador
 
 export const salas = new Map<string, Sala>();
 export const MAX_SALAS = 200, VIDA_SALA = 2 * 60 * 60 * 1000, ESPERA_ORDEN = 15_000;
+/** una sala que nadie llegó a jugar (sigue en 'espera') se tira a los 15 min, para que no la dejen colgada ocupando lugar */
+export const ESPERA_SALA = 15 * 60 * 1000;
 /** tiempo por turno; al vencer, el servidor termina el turno solo */
 export const TURNO_SEGS = 75;
 /** sin conexión: GRACIA para reconectar sin aviso (EventSource reintenta solo), después AUSENCIA hasta perder por abandono */
@@ -33,7 +35,7 @@ function equipo(team: unknown): E.ClassId[] {
 const nuevoJugador = (team: unknown): Jugador => ({ token: randomUUID(), team: equipo(team), mano: null, canales: new Set() });
 
 export function limpiar(ahora = Date.now()) {
-  for (const [code, s] of salas) if (ahora - s.tocada > VIDA_SALA) borrar(s);
+  for (const [, s] of salas) if (ahora - s.tocada > (s.fase === 'espera' ? ESPERA_SALA : VIDA_SALA)) borrar(s);
 }
 function borrar(s: Sala) {
   clearTimeout(s.timer); for (const l of SIDES) clearTimeout(s.jug[l]?.fuera);
