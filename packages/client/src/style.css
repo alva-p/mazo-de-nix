@@ -293,6 +293,8 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .board { grid-template-columns: 1fr; }
   .log { display: none; }
 }
+/* notebook (720–820 de alto): cartas más chicas para que el campo crezca y el mapa llegue a cubrir la mesa (escala 1.5 en vez de 1.25) */
+@media (max-height: 820px) { :root { --cw: 120px; --ch: 174px; } }
 /* celular: cartas chicas */
 @media (max-width: 700px), (max-height: 500px) {
   :root { --cw: 92px; --ch: 136px; }
