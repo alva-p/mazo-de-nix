@@ -131,6 +131,8 @@ export interface Rules {
   /** desde esta ronda cada héroe pierde bleedBase (+bleedStep por ronda) al empezar su turno; 0 = apagado y desempate por vida */
   bleedFrom: number; bleedBase: number; bleedStep: number;
   extraCards: boolean; prepCards: boolean; maxPrepared: number;
+  /** tope de cartas que juega cada héroe en una ronda a la vez */
+  maxPerHero: number;
   /** Fantasma a lo Axie: vidas por clase (souls), −1 por carta que juega, −2 por ataque que recibe, −1 si pasa el turno sin jugar
    *  (a la vez: −1 por cada carta de la ronda, de cualquiera, y nada por no jugar);
    *  juega cualquier carta y se lo puede atacar. No queda Fantasma si muere por veneno o sangrado, o si el golpe le sobra más de lastStandCut × vida máxima.
@@ -157,7 +159,7 @@ export const raceHp = (rules: Rules, race: RaceId) => Math.round(RACES[race].hp 
 /** Reglas del prototipo, sin ningún cambio de la etapa 4. */
 export const PROTO_RULES: Rules = {
   startMana: 3, manaPerTurn: 3, maxMana: 10, firstDraw: 5, draw: 4, maxHand: 10, ghostTurns: 2, maxRounds: 20, poisonPerStack: 6, poisonPerCard: 0,
-  firstMana: 3, firstHand: 5, bleedFrom: 0, bleedBase: 20, bleedStep: 10, extraCards: false, prepCards: false, maxPrepared: 2, races: {}, kits: {}, cardMods: {},
+  firstMana: 3, firstHand: 5, bleedFrom: 0, bleedBase: 20, bleedStep: 10, extraCards: false, prepCards: false, maxPrepared: 2, maxPerHero: 4, races: {}, kits: {}, cardMods: {},
   lastStand: false, lastStandCut: .2, simultaneous: false, hpScale: 1, crits: false, critMult: 1.5, critWound: false, blocks: false, blockCut: .5,
 };
 /** Reglas actuales del juego. */

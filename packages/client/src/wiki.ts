@@ -23,7 +23,7 @@ async function main() {
   <ol class="pasos">
     <li><b>Armás un equipo de 3 héroes.</b> Cada uno trae sus cartas, dos copias de cada una, a un mazo que es del equipo.</li>
     <li><b>Cada ronda</b> los dos reciben maná (${R.startMana} al empezar, +${R.manaPerTurn} por ronda; lo que no gastás se guarda, hasta ${R.maxMana}) y roban ${R.draw} cartas (${R.firstHand} en la primera). La mano llega a ${R.maxHand}: lo que sobra se descarta.</li>
-    <li><b>Elegís a escondidas</b> qué cartas jugar y sobre quién, con el maná que tengas. Cada carta la juega el héroe que la trae. No hay tope de cartas por héroe: el límite es el maná (y las de costo 0). Tocás <b>Listo</b>.</li>
+    <li><b>Elegís a escondidas</b> qué cartas jugar y sobre quién, con el maná que tengas. Cada carta la juega el héroe que la trae. Cada héroe juega hasta 4 cartas por ronda, y todas juntas no pueden pasar del maná que tengas. Tocás <b>Listo</b>.</li>
     <li><b>Se dan vuelta las cartas de los dos</b> y se juegan por orden de velocidad: actúa primero el héroe más rápido, sea tuyo o del rival. El orden se ve arriba desde que empieza la ronda; los empates se sortean.</li>
     <li><b>Los escudos van antes que todo:</b> el escudo de todas las cartas elegidas (y el Juramento) se pone antes de que nadie pegue. Dura hasta la ronda siguiente.</li>
     <li>Si el objetivo ya cayó, la carta va al primer enemigo que quede. Si el héroe ya no puede jugarla (cayó, quedó Paralizado, o está Inmovilizado y la carta es cuerpo a cuerpo), <b>se pierde con su maná</b>.</li>

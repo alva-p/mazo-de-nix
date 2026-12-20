@@ -25,6 +25,7 @@ let mapPick = 'azar', field: MapInfo, K = 2; // K: píxeles de pantalla por píx
 const gear: Record<string, Gear> = JSON.parse(localStorage.getItem('te-equipo') ?? '{}');
 let editing: string | null = null;
 let modo: 'bot' | 'amigo' = 'bot', viendo: E.ClassId | null = null, verBusy = false; // viendo: la clase cuyas cartas se muestran
+let mirando: string | null = null; // en la mesa: el héroe tocado, para ver las cartas que puede tener
 const verFig: Record<string, [Gear, View]> = {}; // figuras de esa vista previa (no hay partida de donde sacarlas)
 const SLOTS: [Slot, string][] = [['cuerpo', 'Ropa'], ['cabeza', 'Cara'], ['casco', 'Casco'], ['arma', 'Arma'], ['escudo', 'Escudo']];
 const log: string[] = [];
@@ -380,7 +381,7 @@ async function recibir(m: { t: string; [k: string]: any }) {
 // ---------- pantallas ----------
 const sinPartida = { rules: E.RULES } as E.State; // para leer cartas fuera de una partida
 const MANO = ['descarga', 'tajo', 'apocalipsis', 'curarHeridas', 'flechaElfica'];
-const carta = (id: string, attrs = '', tag = 'div') => { const d = E.cardOf(sinPartida, id); return `<${tag} class="card s-${d.school} r-${d.rar}" ${attrs}>${cardFace(d, d.cost, '', E.SCHOOLS[d.school].n)}</${tag}>`; };
+const carta = (id: string, attrs = '', tag = 'div', st = sinPartida) => { const d = E.cardOf(st, id); return `<${tag} class="card s-${d.school} r-${d.rar}" ${attrs}>${cardFace(d, d.cost, '', E.SCHOOLS[d.school].n)}</${tag}>`; };
 const creditos = `<p class="credits">Arte y sonido de Argentum Online, de Noland Studios, con licencia comunitaria no comercial. No es un juego oficial. <a href="/wiki.html#creditos">Créditos</a> · <a href="/wiki.html">Wiki: reglas, cartas, arte y sonidos</a>.</p>`;
 function portada() {
   app.innerHTML = `<section class="portada" style="--bg:url(/${M.maps.find((m) => m.id === 'nix')?.background})">
@@ -425,6 +426,16 @@ function cartasHTML(cls: E.ClassId) {
     <div class="row"><button class="primary" data-close>Listo</button></div>
   </div></div>`;
 }
+// en la mesa: las cartas que trae el mazo de ese héroe (no dice cuáles tiene en la mano), para prever qué puede jugar
+function cartasDe(h: E.Hero) {
+  const c = E.CLASSES[h.cls];
+  return `<div class="editor vercartas" role="dialog" aria-modal="true" aria-label="Cartas del ${c.n}"><div>
+    <h2>${c.n}${h.side === ME ? '' : ' rival'} <small>${E.SCHOOLS[c.school].n}</small></h2>
+    <p class="vertip">Las cartas que puede tener en el mazo, no las que tiene en la mano.</p>
+    <div class="vercards">${E.classCards(S!.rules, h.cls).map((id) => carta(id, '', 'div', S!)).join('')}</div>
+    <div class="row"><button class="primary" data-close>Listo</button></div>
+  </div></div>`;
+}
 // la misma secuencia que animate() en la mesa, sin partida: p0 es el héroe y e0 el rival
 async function verCarta(id: string) {
   if (verBusy) return;
@@ -464,7 +475,7 @@ function heroHTML(h: E.Hero, targets: string[]) {
   const chips = Object.entries(h.st).map(([k, v]) => `<span class="chip st-${k}" title="${E.STATUS[k as E.StatusId].d}">${E.STATUS[k as E.StatusId].n}${k === 'poison' ? ' ' + v : ''}</span>`).join('');
   const [tx, ty, boat] = field[h.side === ME ? 'you' : 'foe'][Number(h.id.slice(1))];
   const barca = boat ? `<span class="barca" style="background-image:url(equipo/barca-${viewOf(h)}.png)"></span>` : '';
-  return `<button class="hero ${h.state}${isTarget ? ' target' : ''}${h.st.invis ? ' invis' : ''}${boat ? ' onboat' : ''}${h.shield ? ' shielded' : ''}" style="--tx:${tx};--ty:${ty}" data-id="${h.id}" ${isTarget ? '' : 'tabindex="-1"'} aria-label="${name}${h.side === ME ? '' : ' rival'}: ${h.hp} de ${h.max}">
+  return `<button class="hero ${h.state}${isTarget ? ' target' : ''}${h.st.invis ? ' invis' : ''}${boat ? ' onboat' : ''}${h.shield ? ' shielded' : ''}" style="--tx:${tx};--ty:${ty}" data-id="${h.id}" ${isTarget ? '' : 'tabindex="-1"'} aria-label="${name}${h.side === ME ? '' : ' rival'}: ${h.hp} de ${h.max}" title="${isTarget ? '' : 'Tocalo para ver sus cartas'}">
     ${barca}${heroSprite(h)}${barca.replace('barca"', 'barca proa"')}${h.shield ? `<span class="shieldbadge" title="Escudo: frena ${h.shield} de daño hasta tu próximo turno">${h.shield}</span>` : ''}
     <span class="plate"><b>${name}</b><span class="bar"><i style="width:${h.hp / h.max * 100}%"></i></span>
     ${h.shield ? `<span class="shieldbar"><i style="width:${Math.min(100, h.shield / h.max * 100)}%"></i></span>` : ''}
@@ -539,7 +550,7 @@ function render() {
     </footer>
     ${sel ? `<p class="hint">Elegí el objetivo de ${cardName(sel.card)} · Esc para cancelar</p>` : ''}
   </div>
-  ${S.over ? `<div class="endscreen"><div><h2>${S.over.winner === ME ? '¡Victoria!' : 'Derrota'}</h2><p>${S.over.reason === 'abandono' ? (S.over.winner === ME ? 'Tu rival abandonó la partida.' : 'Perdiste por abandono.') : `Ronda ${S.round}`}</p><button class="primary" data-again>Jugar de nuevo</button></div></div>` : ''}`;
+  ${S.over ? `<div class="endscreen"><div><h2>${S.over.winner === ME ? '¡Victoria!' : 'Derrota'}</h2><p>${S.over.reason === 'abandono' ? (S.over.winner === ME ? 'Tu rival abandonó la partida.' : 'Perdiste por abandono.') : `Ronda ${S.round}`}</p><button class="primary" data-again>Jugar de nuevo</button></div></div>` : ''}${mirando ? cartasDe(E.hero(S, mirando)) : ''}`;
   entra = null;
   // la carta que se elige, se apunta o se saca se desliza en vez de saltar: el HTML se rehace entero en cada render
   if (!reduced) for (const el of app.querySelectorAll<HTMLElement>('.hand [data-uid]')) {
@@ -547,7 +558,8 @@ function render() {
     if (a && a !== b) el.animate([{ transform: a }, { transform: b }], { duration: 200, easing: 'ease-out' });
   }
   // el cartel de fin es parte de la mesa: si se dibujara aparte, el próximo render lo borraría
-  if (S.over) app.querySelector<HTMLElement>('[data-again]')!.focus();
+  if (mirando) app.querySelector<HTMLElement>('.vercartas [data-close]')!.focus();
+  else if (S.over) app.querySelector<HTMLElement>('[data-again]')!.focus();
   const lg = app.querySelector('.log'); if (lg) lg.scrollTop = lg.scrollHeight;
   fitField();
 }
@@ -600,8 +612,11 @@ app.addEventListener('click', (ev) => {
   if (t.closest('#play')) return void start(picked);
   if (t.closest('#demo')) return void start(['mago', 'clerigo', 'guerrero'], true);
   if (t.closest('#crear')) return void entrar();
-  if (t.closest('[data-again]') || t.closest('#quit')) return selectScreen();
+  if (t.closest('[data-again]') || t.closest('#quit')) { mirando = null; return selectScreen(); }
   if (!S) return;
+  if ((t.closest('[data-close]') || t.classList.contains('editor')) && mirando) {
+    const id = mirando; mirando = null; render(); return app.querySelector<HTMLElement>(`.hero[data-id="${id}"]`)?.focus();
+  }
   if (t.closest('#end')) return void endMyTurn();
   const cardEl = t.closest<HTMLElement>('[data-uid]');
   if (cardEl && simul()) {
@@ -629,6 +644,8 @@ app.addEventListener('click', (ev) => {
   }
   const heroBtn = t.closest<HTMLElement>('.hero.target');
   if (heroBtn && selected != null) return void play(selected, heroBtn.dataset.id!);
+  const hb = t.closest<HTMLElement>('.hero[data-id]');
+  if (hb && selected == null) { mirando = hb.dataset.id!; return render(); }
 });
 app.addEventListener('change', (ev) => {
   const t = ev.target as HTMLInputElement;
@@ -641,7 +658,7 @@ app.addEventListener('submit', (ev) => {
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && selected != null) { selected = null; render(); }
-  if (e.key === 'Escape' && (editing || viendo)) app.querySelector<HTMLElement>('[data-close]')?.click();
+  if (e.key === 'Escape' && (editing || viendo || mirando)) app.querySelector<HTMLElement>('[data-close]')?.click();
 });
 
 fetch('/manifest.json').then((r) => r.json()).then((m: Manifest) => { setManifest(m); portada(); });

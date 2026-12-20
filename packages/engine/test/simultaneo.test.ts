@@ -48,6 +48,13 @@ describe('modo a la vez', () => {
     expect(planError(S, 'p', [{ uid: a, target: 'p1' }])).toBe('objetivo inválido');
     expect(() => resolveRound(S, { p: [{ uid: a, target: 'e0' }, { uid: b, target: 'e0' }], e: [] })).toThrow('Falta maná');
   });
+  it('cada héroe juega hasta 4 cartas por ronda', () => {
+    const S = ronda(); S.sides.p.mana = 99;
+    const plan = [1, 2, 3, 4, 5].map(() => ({ uid: poner(S, 'p2', 'tajo'), target: 'e0' }));
+    expect(planError(S, 'p', plan.slice(0, 4))).toBeNull();
+    expect(planError(S, 'p', [...plan.slice(0, 4), { uid: poner(S, 'p1', 'tajo'), target: 'e0' }])).toBeNull(); // otro héroe sí
+    expect(planError(S, 'p', plan)).toBe('Máximo 4 cartas por héroe');
+  });
   it('el orden de los 6 se fija al empezar la ronda; los empates se sortean ahí', () => {
     const S = ronda();
     expect(S.order[0]).toBe('e1'); expect(S.order[1]).toBe('p0');

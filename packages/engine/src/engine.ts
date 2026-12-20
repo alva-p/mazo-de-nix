@@ -368,13 +368,14 @@ export function planCost(S: State, side: Side, plan: Plan[]): number {
 }
 /** null si el lado puede jugar esas cartas esta ronda, contra el estado del principio de la ronda; si no, el motivo. */
 export function planError(S: State, side: Side, plan: Plan[]): string | null {
-  const P = S.sides[side], seen = new Set<number>(), turn = S.turn;
+  const P = S.sides[side], seen = new Set<number>(), per: Record<string, number> = {}, turn = S.turn;
   S.turn = side;
   try {
     for (const pl of plan) {
       const c = P.hand.find((x) => x.uid === pl.uid);
       if (!c || seen.has(pl.uid)) return 'carta inexistente';
       seen.add(pl.uid);
+      if ((per[c.owner] = (per[c.owner] ?? 0) + 1) > S.rules.maxPerHero) return `Máximo ${S.rules.maxPerHero} cartas por héroe`;
       const card = cardOf(S, c.card), why = whyNot(S, side, c);
       if (why && why !== 'Falta maná') return why;
       if (needsTarget(card) && !targetsFor(S, side, c).includes(pl.target!)) return 'objetivo inválido';
