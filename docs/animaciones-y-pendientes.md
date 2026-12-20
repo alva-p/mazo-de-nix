@@ -45,8 +45,7 @@ Los nombres y números son un borrador para discutir; hay que simular cada uno. 
 
 ### 2. Tope de cartas por héroe
 
-Hoy no hay tope: el límite es el maná (3 por ronda, se guarda hasta 10) más las cartas de costo 0. En la práctica se juegan 2 a 5 cartas por ronda entre los tres héroes.
-Si se quiere un tope (por ejemplo 2 por héroe y ronda), es una línea en `planError` más una prueba.
+Decidido: hasta 4 cartas por héroe y ronda (`maxPerHero` en las reglas, chequeado en `planError`, con su prueba).
 
 ### 3. Raza Orco
 

@@ -2,7 +2,7 @@
 
 *Cartas de Ullathorpe.* Un juego de batalla con cartas y equipos de tres héroes, hecho con los gráficos, los hechizos, los sonidos y los mapas de **Argentum Online**.
 
-Elegís tres clases, te sentás frente al rival en Nix, Ullathorpe o el muelle de Banderbill, y peleás jugando cartas: Apocalipsis, Descarga eléctrica, Paralizar, Lluvia de flechas, Resucitar… Cada carta tiene el efecto y el sonido de su hechizo de AO. Cuando un héroe cae, queda como fantasma.
+Elegís tres clases, te sentás frente al rival en Nix, Ullathorpe o el muelle de Banderbill, y peleás jugando cartas: Apocalipsis, Descarga eléctrica, Paralizar, Lluvia de flechas, Resucitar… Cada carta tiene el efecto y el sonido de su hechizo de AO, y cada campo suena con su tema de AO. Cuando un héroe cae, queda como fantasma.
 
 **Jugalo:** https://mazo-de-nix.vercel.app
 
@@ -23,7 +23,7 @@ Elegís tres clases, te sentás frente al rival en Nix, Ullathorpe o el muelle d
 Todas las reglas, clase por clase y carta por carta, están en la wiki del juego (`/wiki.html`). En corto:
 
 - **Tu equipo:** elegís 3 de las 8 clases. Con el lápiz ✎ de cada una le cambiás ropa, cara, casco, arma y escudo, entre lo que esa clase puede usar en AO. Es solo aspecto.
-- **Rondas a la vez:** los dos eligen sus cartas al mismo tiempo, se dan vuelta y se juegan en orden de velocidad de los héroes. El orden se ve arriba, en las medallas.
+- **Rondas a la vez:** los dos eligen sus cartas al mismo tiempo (hasta 4 por héroe), se dan vuelta y se juegan en orden de velocidad de los héroes. El orden se ve arriba, en las medallas, y cada carta elegida muestra a quién va. El botón ×2 de la mesa acelera la animación.
 - **Maná:** se arranca con 3 y 5 cartas; se ganan 3 por ronda, hasta 10.
 - **Escuelas:** Arcana le gana a Acero, Acero a Sombra y Sombra a Arcana: +15 % de daño a favor y −15 % en contra. Fe no le gana ni le pierde a nadie.
 - **Estados:** Paralizado (pierde su próxima carta de la ronda), Inmovilizado, Veneno (por cada carta que se juega, de cualquiera, saca 1,5 por pila), Celeridad, Torpeza, Herido, Bendito, Agotado y más.
@@ -57,12 +57,13 @@ Hace falta Node 20 o más nuevo.
 
 ```sh
 npm install
+npm run musica  # copia la música del paquete de Noland (ao1-classic-curated-*.zip, que no está en git) a assets/musica
 npm run dev     # el juego, en la dirección que muestra Vite (por defecto http://localhost:5173)
 npm test        # pruebas del motor
 npm run sim -- --n 50 --compare   # simulación de balance
 ```
 
-Para el 1 contra 1 en la compu: `npm run start -w @te/server` (puerto 8787). El juego en desarrollo lo busca ahí solo y muestra "Jugar con un amigo".
+Sin el zip el juego anda igual, sin música. Para el 1 contra 1 en la compu: `npm run start -w @te/server` (puerto 8787). El juego en desarrollo lo busca ahí solo y muestra "Jugar con un amigo".
 
 En `/wiki.html` está todo junto: cómo se juega, cada clase con sus cartas, estados y razas, y abajo todo el arte y el sonido que usa el juego (figuras, equipo, efectos de las cartas, sonidos y mapas). `/muestra.html` redirige ahí.
 
@@ -88,6 +89,8 @@ Qué está hecho y qué falta: [`docs/avance.md`](docs/avance.md).
 
 - **El juego** (página estática) está en Vercel: https://mazo-de-nix.vercel.app. Se vuelve a publicar con cada push a `main` (`vercel.json`). El juego usa el servidor de https://nix.alvaropineda.xyz; la variable `VITE_SERVIDOR` de Vercel lo cambia por otro.
 - **El servidor del 1 contra 1** está en https://nix.alvaropineda.xyz (homelab, Docker detrás de un túnel de Cloudflare, sin abrir puertos). Cómo levantarlo y actualizarlo: `packages/server/compose.yml`. `ORIGENES` dice desde qué páginas se lo puede usar.
+- **La música** también la sirve ese servidor (`/musica/`), porque el paquete de Noland no puede ir a git y Vercel arma el juego desde git. En el homelab, `assets/musica` se copia a mano (`scp`) y compose la monta en solo lectura.
+- **Push:** GitHub rechaza commits con el email personal; se commitea con `105307315+alva-p@users.noreply.github.com`.
 
 ## Créditos y licencia
 

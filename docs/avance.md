@@ -1,11 +1,12 @@
 # Mazo de Nix · avance
 
-Última actualización: 14/12/2026.
+Última actualización: 20/12/2026.
 
 ## Cómo probarlo
 
 ```sh
 npm install
+npm run musica     # música del paquete de Noland a assets/musica (el zip no está en git; sin él, el juego anda callado)
 npm run dev        # juego en el puerto que muestra Vite (por defecto http://localhost:5173)
 npm test           # 66 pruebas del motor
 npm run sim -- --n 50 --compare   # simulación de balance (partidas bot contra bot)
@@ -143,6 +144,21 @@ http://localhost:5173/wiki.html tiene todo junto: reglas, clases y cartas, estad
 - **Tiempo por turno: 75 segundos**, con reloj arriba (titila en los últimos 10). Si se vence, el servidor termina el turno solo.
 - **Desconexión**: si un jugador pierde la conexión más de 10 segundos, al otro le llega "Tu rival se desconectó"; si no vuelve en 60 segundos más, pierde por abandono. Si vuelve antes, "Tu rival volvió". Un corte corto no avisa nada (el navegador reconecta solo).
 - **Falta en el 1 contra 1**: revancha.
+
+### Hecho el 18 al 20/12
+- **Licencia de Noland Studios** (registro AO-NC-000001, no comercial): créditos en el README, la wiki y la portada; aclara que no es un juego oficial. El zip, el PDF, `noland/` y `assets/musica/` quedan fuera de git y de las imágenes de Docker.
+- **Música de zona** del paquete: cada campo con su tema del `leame.txt` de los MIDI, portada con la Intro y elección con Creación de personajes. Los `ost_N` del paquete van con otra numeración: cada MIDI se emparejó con su OGG comparando croma (la tabla está en `TEMAS`, `main.ts`). Inferno (MIDI 1, zona de lava) y Cementerio (MIDI 14, Prisión / DD) no tienen tema propio y usan el más parecido; AO Libre le pone al cementerio una versión de Evanescence que el paquete no trae. Volumen propio, aparte del de los efectos.
+  - **Publicada:** la sirve el servidor del homelab en `https://nix.alvaropineda.xyz/musica/` (`packages/server/src/musica.ts`: solo `ost_*.ogg` y `licence.txt`, con Range; Cloudflare la cachea). Probado en el sitio real con Chromium.
+- **Mesa:** botón ×2 de velocidad (la ronda baja de ~14,4 s a ~6,2 s), el daño sale cuando pega y no al final de los efectos, y cada carta elegida muestra la cara y el nombre de su objetivo.
+- **Hasta 4 cartas por héroe y ronda** (`maxPerHero`), y en la mesa tocar un héroe muestra las cartas que trae su mazo.
+- **Bot y Grito de guerra:** se probó valorar la Furia según los golpes de cada aliado. Contra el bot de antes, 6000 partidas con Guerrero, mismas semillas y cambiando de lado: 50,7 % ± 1,3, igual que sin cambio; aun sin darle ningún valor a la Furia casi no cambia. Se descartó: el problema es la carta, no el bot. Va con el balance de Apocalipsis.
+
+### Plan acordado (con Codex, 19/12)
+1. 1 contra 1 en modo a la vez (reconexión, reloj por ronda, cartas ocultas hasta revelar) y revancha.
+2. Celular parado: los carteles miden 92 px aunque la figura se achique.
+3. Balance: Apocalipsis (con reglas actuales el equipo con Mago gana 47 %, sin agotarse 58 %: probar −1 y −2 de maná la ronda siguiente) y Grito de guerra.
+4. Una carta dorada por clase y 6 cartas por clase.
+5. Resumen final (daño por héroe, cartas más usadas); después aspectos nuevos que se desbloqueen ganando, sin quitar los que hoy están libres.
 
 ### Ideas de mecánica (de Axie Origins y Kojin Arena, sin copiar)
 - **15/12: se pasa al modo a la vez** (los dos eligen y actúa el más rápido, como Axie y Kojin). Motor y simulador listos (`docs/sim/16-a-la-vez.md`); faltan la pantalla y el servidor.
