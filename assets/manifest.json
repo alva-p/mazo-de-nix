@@ -325,6 +325,7 @@
     "cuerpo": 140,
     "cabeza": 201,
     "arma": 52,
+    "escudo": 3,
     "casco": 11
    },
    "opciones": {
@@ -745,6 +746,7 @@
     "cuerpo": 492,
     "cabeza": 3,
     "arma": 12,
+    "escudo": 3,
     "casco": 5
    },
    "opciones": {

@@ -38,11 +38,11 @@ DEFAULT = {
     'mago': dict(cuerpo=23, cabeza=401, arma=58, casco=7),               # Túnica de Mago Oscuro (E/G), Vara de Mago, Sombrero Mágico
     'clerigo': dict(cuerpo=92, cabeza=1, arma=32),                       # Manto de Sacerdote del Imperio, Mazo del Juicio
     'guerrero': dict(cuerpo=54, cabeza=301, arma=65, escudo=4, casco=1),  # Placas Completa (E/G), Espada Mata Dragones, Escudo de Hierro, Casco de Hierro
-    'asesino': dict(cuerpo=140, cabeza=201, arma=52, casco=11),          # Túnica Negra, Daga +4, Casco de Lobo
+    'asesino': dict(cuerpo=140, cabeza=201, arma=52, escudo=3, casco=11), # Túnica Negra, Daga +4, Escudo de Tortuga, Casco de Lobo
     'druida': dict(cuerpo=339, cabeza=101, arma=9),                      # Brial del Bosque, Bastón Nudoso
     'paladin': dict(cuerpo=195, cabeza=9, arma=28, escudo=1, casco=8),   # Placas Completa +2, Martillo de Guerra, Escudo Imperial, Casco de Plata
     'cazador': dict(cuerpo=58, cabeza=103, arma=47, casco=9),            # Armadura de Cazador, Arco de Cazador, Capucha de Cazador
-    'bardo': dict(cuerpo=492, cabeza=3, arma=12, casco=5),               # Armadura de Bardo, Daga, Laureles (AO no dibuja el laúd en la mano)
+    'bardo': dict(cuerpo=492, cabeza=3, arma=12, escudo=3, casco=5),     # Armadura de Bardo, Daga, Escudo de Tortuga, Laureles (AO no dibuja el laúd en la mano)
     'fantasma': dict(cuerpo=8, cabeza=500),                              # el fantasma de AO
 }
 # caras de AO de la raza de cada clase (hombres y mujeres)
