@@ -45,7 +45,18 @@ Todas las reglas, clase por clase y carta por carta, están en la wiki del juego
 | Cazador | Acero | Flecha certera, Flecha élfica, Flecha eléctrica, Lluvia de flechas |
 | Bardo | Arcana | Canción de Celeridad, Balada de Torpeza, Acorde estridente, Curar heridas leves |
 
-Cada raza cambia la vida, la velocidad y suma un rasgo.
+Cada raza cambia la vida y la velocidad, y suma un rasgo:
+
+| Raza | Rasgo |
+|---|---|
+| Humano | +10 % de escudo |
+| Elfo | +10 % de curación |
+| Elfo oscuro | +10 % de daño de Sombra |
+| Enano | Inmune a Inmovilizado |
+| Gnomo | Su primera carta de Arcana de cada ronda cuesta 1 menos |
+| Orco | +10 % de daño de Acero |
+
+Los números de vida y velocidad, en [`/wiki.html#razas`](https://mazo-de-nix.vercel.app/wiki.html#razas).
 
 El balance se mide con simulaciones de miles de partidas máquina contra máquina: las ocho clases quedan entre 47 y 54 % de victorias (`docs/sim/`).
 
@@ -66,6 +77,8 @@ npm run sim -- --n 50 --compare   # simulación de balance
 Sin el zip el juego anda igual, sin música. Para el 1 contra 1 en la compu: `npm run start -w @te/server` (puerto 8787). El juego en desarrollo lo busca ahí solo y muestra "Jugar con un amigo".
 
 En `/wiki.html` está todo junto: cómo se juega, cada clase con sus cartas, estados y razas, y abajo todo el arte y el sonido que usa el juego (figuras, equipo, efectos de las cartas, sonidos y mapas). `/muestra.html` redirige ahí.
+
+`/taller.html` (pruebas de luz) y `/prototipos.html` (diseños para elegir antes de pasarlos al juego) son páginas de trabajo: andan con `npm run dev` pero no entran en el build ni se publican.
 
 ## Cómo está hecho
 
@@ -96,9 +109,11 @@ Qué está hecho y qué falta: [`docs/avance.md`](docs/avance.md).
 
 - **Argentum Online** es de **Noland Studios**. Mazo de Nix usa recursos de Argentum Online con una licencia comunitaria no comercial de Noland Studios (registro AO-NC-000001).
 - Mazo de Nix no es un juego oficial de Argentum Online, y Noland Studios no lo respalda.
+- La música de cada campo sale del paquete de Argentum Online de Noland Studios (`ao1-classic-curated`), con la misma licencia. No está en git: ver "Correrlo" y "Publicarlo".
 - Parte de los gráficos, sonidos y mapas todavía sale de **[Argentum Online Libre](https://github.com/ao-libre)** y de **[aoweb](https://github.com/dcatanzaro/aoweb)** (con permiso de Damián Catanzaro). Créditos completos en [`assets/Creditos-AO.txt`](assets/Creditos-AO.txt).
 - El sonido de Apocalipsis está recortado de un video de FuriusAO, con su permiso (15/12/2026).
 - Argentum Online fue creado por Pablo Márquez (Gulfas Morgolock).
+- El ícono del juego (`assets/favicon.svg`) es un dibujo propio, sin arte de Argentum Online.
 - Las mecánicas toman ideas de juegos de cartas por equipos como Axie Origins y Kojin Arena, sin usar sus nombres ni su arte.
 
 El código se publica bajo [AGPL-3.0](LICENSE). El arte y el sonido de Argentum Online no: no están bajo AGPL y no se pueden usar fuera de este juego.

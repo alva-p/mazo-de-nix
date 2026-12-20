@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <title>La N de la fragua</title>
+  <path fill="#14110d" d="M0 4h24v4h4v8h4v4h4V4h28v16h-4v36h-4v4H40v-4h-4v-8h-4v-4h-4v16H0V44h4V20H0Z"/>
+  <path fill="#8a6a2a" d="M4 8h16v4h4v8h4v4h4v4h4v4h4V8h20v8h-4v36h-4v4h-8v-4h-4v-8h-4v-4h-4v-4h-4v-4h-4v-4h-4v20h4v8H4v-8h4V16H4Z"/>
+  <path fill="#d9b45a" d="M4 8h16v4h4v8h4v4h4v4h4v4h4v4h4V16h-4V8h20v4h-8v40h-8v-4h-4v-8h-4v-4h-4v-4h-4v-4h-4v-4h-4v-4h-4v28h8v4H4v-4h4V12H4Z"/>
+  <path fill="#f1e6cc" d="M4 8h16v4H4Zm4 8h4v28H8Zm12 0h4v4h-4v-4Zm4 4h4v4h-4Zm4 4h4v4h-4Zm4 4h4v4h-4Zm4 4h4v4h-4Zm4-24h20v4H40Zm4 8h4v20h-4ZM4 48h8v4H4Z"/>
+</svg>
