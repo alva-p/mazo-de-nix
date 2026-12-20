@@ -79,7 +79,8 @@ async function animFig(id: string, slots: Slot[], ms = 65) {
   if (el && !reduced) await animLayers(el, g, v, slots, ms / vel);
 }
 // música de zona: sale del paquete de Noland (licencia AO-NC-000001), que no va a git; `npm run musica` la copia a assets/musica.
-// Sin esos archivos (la versión que arma Vercel desde git) el juego sigue callado.
+// En desarrollo la sirve Vite; publicado, el servidor del 1 contra 1 (packages/server/src/musica.ts). Sin esos archivos el juego sigue callado.
+const MUSICA = import.meta.env.DEV ? '/musica' : (import.meta.env.VITE_SERVIDOR ?? 'https://nix.alvaropineda.xyz') + '/musica';
 // El tema sale del leame.txt de los MIDI del paquete (n.º de MIDI en el comentario). Los ost_N del paquete van con otra numeración:
 // cada MIDI se emparejó con su OGG comparando croma. Inferno y cementerio no tienen tema propio en la lista y usan el más parecido.
 const TEMAS: Record<string, string> = {
@@ -98,7 +99,7 @@ let volMus = Number(localStorage.getItem('te-musica') ?? .3);
 const musica = new Audio(); musica.loop = true; musica.onerror = () => musica.removeAttribute('src');
 function tema(id: string) {
   temaAhora = id;
-  const src = `/musica/${TEMAS[id] ?? TEMAS.portada}.ogg`;
+  const src = `${MUSICA}/${TEMAS[id] ?? TEMAS.portada}.ogg`;
   if (!musica.src.endsWith(src)) musica.src = src;
   musica.volume = volMus;
   if (!volMus) musica.pause(); else if (musica.paused) musica.play().catch(() => {});

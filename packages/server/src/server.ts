@@ -3,10 +3,12 @@
 //   POST /salas/CODE/unirse {team}      → {code, token, lado}
 //   GET  /salas/CODE/eventos?token=…    → mensajes de la partida (sala.ts: Mensaje)
 //   POST /salas/CODE {token, a, …}      → jugada: mano, orden, jugar, fin
+//   GET  /musica/ost_N.ogg              → música de zona (musica.ts)
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { servirMusica } from './musica';
 import { accion, conectar, crearSala, ErrorSala, limpiar, unirse } from './sala';
 
-const PUERTO = Number(process.env.PUERTO ?? 8787);
+const PUERTO = Number(process.env.PUERTO ?? 8787), MUSICA = process.env.MUSICA ?? '/app/musica';
 const ORIGENES = (process.env.ORIGENES ?? 'https://mazo-de-nix.vercel.app,http://localhost:5199').split(',');
 
 // Límite por IP para crear y unirse a salas: evita que uno solo llene las 200 salas o pruebe códigos a lo bruto.
@@ -39,6 +41,7 @@ createServer(async (req, res) => {
   const url = new URL(req.url ?? '/', 'http://x'), parts = url.pathname.split('/').filter(Boolean);
   try {
     if (req.method === 'GET' && url.pathname === '/salud') return json(res, 200, { ok: true });
+    if ((req.method === 'GET' || req.method === 'HEAD') && parts[0] === 'musica' && parts.length === 2) return servirMusica(MUSICA, req, res, parts[1]);
     if (parts[0] !== 'salas') return json(res, 404, { error: 'No existe' });
     if (req.method === 'POST' && parts.length === 1) { if (limitado(req)) return json(res, 429, { error: 'Demasiados pedidos, probá en un minuto' }); const b = await leer(req); return json(res, 200, crearSala(b.team, b.mapa)); }
     if (req.method === 'POST' && parts.length === 3 && parts[2] === 'unirse') { if (limitado(req)) return json(res, 429, { error: 'Demasiados pedidos, probá en un minuto' }); const b = await leer(req); return json(res, 200, unirse(parts[1], b.team)); }
