@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototipos · Mazo de Nix</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  .proto h2 { color: var(--gold); margin-top: 48px; } .proto h3 { margin: 28px 0 6px; } .proto .nota { color: var(--dim); max-width: 780px; }
+  .proto .mano { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; padding: 14px; border-radius: 10px; background: #0007; --cw: 132px; --ch: 192px; }
+  .proto .mano .orb { margin-right: 12px; align-self: center; }
+  /* A1: costo real; si está rebajada, el impreso tachado al lado; si no alcanza, gema roja y carta apagada */
+  .a1 .card .was { position: absolute; top: 4cqw; left: 25cqw; z-index: 2; font-size: 19px; padding: 0 6px; border-radius: 4cqw; background: #000c; font-weight: bold; color: #ffd9d9; text-decoration: line-through 2px #e44; text-shadow: 0 1px 2px #000; }
+  .a1 .card.caro .cost, .a3 .card.caro .cost { background: radial-gradient(circle at 35% 30%, #ffd0d0, #b83030 45%, #4a0e0e); }
+  .a1 .card.caro, .a3 .card.caro { filter: saturate(.35) brightness(.75); }
+  /* A2: gema con forma de cristal y la palabra maná; el orbe con un cristal por punto, los que se van a gastar titilan */
+  .a2 .card .cost { border-radius: 4px; transform: rotate(45deg) scale(.82); }
+  .a2 .card .cost span { display: inline-block; transform: rotate(-45deg); }
+  .pips { display: flex; gap: 4px; align-self: center; margin-right: 14px; padding: 8px 10px; border-radius: 10px; background: #0009; border: 1px solid var(--line); align-items: center; }
+  .pips i { width: 16px; height: 22px; clip-path: polygon(50% 0, 100% 35%, 50% 100%, 0 35%); background: linear-gradient(#c6ecff, #2f7fd0 50%, #0d2c5a); }
+  .pips i.va { animation: titila 1s ease-in-out infinite alternate; } .pips i.no { background: #ffffff22; }
+  .pips b { margin-left: 8px; font-size: 20px; } .pips small { color: var(--dim); margin-left: 4px; }
+  @keyframes titila { to { opacity: .35; } }
+  /* A3: una cinta "−1 gnomo" solo en la carta que se lleva la rebaja */
+  .a3 .card .cinta { position: absolute; top: 5cqw; left: 23cqw; z-index: 2; font-size: 12px; padding: 1px 6px; border-radius: 0 6px 6px 0; background: #35a447; color: #fff; text-shadow: 0 1px 1px #000; white-space: nowrap; }
+  .a3 .card .cost::before { content: '◆'; position: absolute; top: -1cqw; left: 50%; translate: -50% -50%; font-size: 8cqw; color: #9fd4ff; text-shadow: 0 0 4px #2f7fd0; }
+
+  /* B: portadas dentro de un marco con alto de pantalla chica */
+  .marco { position: relative; height: 760px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .marco .portada { min-height: 100%; max-height: 100%; }
+  .marco .abanico { height: 220px; margin: 0 0 70px; --cw: 126px; --ch: 183px; }
+  .portada .que { margin: 0; font-size: 18px; line-height: 1.5; text-shadow: 0 1px 3px #000; }
+  .bienvenida { position: absolute; inset: 0; display: grid; place-items: center; background: #000b; z-index: 5; }
+  .bienvenida > div { width: min(520px, 92%); background: var(--panel); border: 1px solid var(--gold); border-radius: 14px; padding: 22px 26px; text-align: left; box-shadow: 0 0 40px #000; }
+  .bienvenida h3 { margin: 0 0 6px; color: var(--gold); font-size: 24px; }
+  .bienvenida ul { padding-left: 18px; margin: 10px 0 18px; } .bienvenida li { margin: 4px 0; }
+  .bienvenida .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  /* B3: tutorial con marcas sobre una mesa de juguete */
+  .tuto { display: grid; grid-template-rows: auto 1fr auto; gap: 10px; height: 100%; padding: 16px; background: linear-gradient(#0008, #000c), var(--bg) center / 900px; }
+  .tuto .arriba { display: flex; gap: 10px; align-items: center; justify-content: center; }
+  .tuto .campo { display: flex; justify-content: space-around; align-items: end; }
+  .tuto .abajo { display: flex; gap: 10px; align-items: end; justify-content: center; --cw: 118px; --ch: 172px; }
+  .tuto .marca { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 10px; box-shadow: 0 0 0 9999px #000a, 0 0 30px var(--gold); position: relative; z-index: 3; }
+  .globo { position: absolute; left: 50%; top: 40%; translate: -50% -50%; z-index: 6; width: min(440px, 90%); background: #f1e6cc; color: #1a1208; border-radius: 12px; padding: 14px 18px; box-shadow: 0 8px 30px #000; }
+  .globo b { display: block; font-size: 18px; margin-bottom: 4px; } .globo .row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  .globo button { background: #1a1208; color: var(--gold); border: 0; border-radius: 8px; padding: 6px 14px; } .globo small { color: #6b5a3a; }
+  .globo a { color: #7a4f10; }
+</style>
+</head>
+<body class="muestra">
+<main id="app"><p class="loading">Cargando…</p></main>
+<div id="fx" aria-hidden="true"></div>
+<script type="module" src="/src/prototipos.ts"></script>
+</body>
+</html>
