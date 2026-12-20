@@ -29,7 +29,7 @@ async function main() {
   const total = Object.values(P).reduce((n, p) => n + Object.keys(p).length, 0);
 
   app.innerHTML = `<h1 class="parte">Arte y sonido</h1>
-  <p>Todo lo que usa el juego, leído de <code>manifest.json</code>: lo que se suma ahí aparece acá solo. Tocá una figura para verla caminar y pegar, y una carta para ver su efecto con su sonido. Gráficos y sonidos de Argentum Online Libre y aoweb (AGPL-3.0). Lo que no usamos está en el <a href="/catalogo/index.html">archivo completo de AO</a>.</p>
+  <p>Todo lo que usa el juego, leído de <code>manifest.json</code>: lo que se suma ahí aparece acá solo. Tocá una figura para verla caminar y pegar, y una carta para ver su efecto con su sonido. Arte y sonido de Argentum Online, de Noland Studios (ver <a href="#creditos">créditos</a>). Lo que no usamos está en el <a href="/catalogo/index.html">archivo completo de AO</a>.</p>
 
   <h2 id="figuras">Figuras <small>${classes().length} y el fantasma, con su equipo de arranque</small></h2>
   <div class="mrow">${[...classes(), 'fantasma'].map((c) => `<div class="mclass"><div class="views">${(['foe', 'front', 'you'] as View[]).map((v) => fig(M.heroes[c].default, v, 2.4, ['Rival', 'De frente', 'Tuyo'][['foe', 'front', 'you'].indexOf(v)])).join('')}</div><b>${className(c)}</b><small>${raceName(c)}</small></div>`).join('')}</div>

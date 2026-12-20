@@ -91,9 +91,11 @@ Qué está hecho y qué falta: [`docs/avance.md`](docs/avance.md).
 
 ## Créditos y licencia
 
-- Gráficos, sonidos y mapas de **[Argentum Online Libre](https://github.com/ao-libre)** (AGPL-3.0) y de **[aoweb](https://github.com/dcatanzaro/aoweb)**, con permiso de Damián Catanzaro. Créditos completos en [`assets/Creditos-AO.txt`](assets/Creditos-AO.txt).
+- **Argentum Online** es de **Noland Studios**. Mazo de Nix usa recursos de Argentum Online con una licencia comunitaria no comercial de Noland Studios (registro AO-NC-000001).
+- Mazo de Nix no es un juego oficial de Argentum Online, y Noland Studios no lo respalda.
+- Parte de los gráficos, sonidos y mapas todavía sale de **[Argentum Online Libre](https://github.com/ao-libre)** y de **[aoweb](https://github.com/dcatanzaro/aoweb)** (con permiso de Damián Catanzaro). Créditos completos en [`assets/Creditos-AO.txt`](assets/Creditos-AO.txt).
 - El sonido de Apocalipsis está recortado de un video de FuriusAO, con su permiso (15/12/2026).
 - Argentum Online fue creado por Pablo Márquez (Gulfas Morgolock).
 - Las mecánicas toman ideas de juegos de cartas por equipos como Axie Origins y Kojin Arena, sin usar sus nombres ni su arte.
 
-El código se publica bajo [AGPL-3.0](LICENSE).
+El código se publica bajo [AGPL-3.0](LICENSE). El arte y el sonido de Argentum Online no: no están bajo AGPL y no se pueden usar fuera de este juego.

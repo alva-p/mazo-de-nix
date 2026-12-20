@@ -17,7 +17,7 @@ async function main() {
   app.innerHTML = `<section class="sample wiki">
   <h1>Wiki de Mazo de Nix</h1>
   <p>Todo en un lugar: cómo se juega, qué hace cada clase y cada carta, y abajo todo el arte y los sonidos. Sale de las reglas y del manifiesto del juego: siempre está al día.</p>
-  <nav class="indice">${[['jugar', 'Cómo se juega'], ['clases', 'Clases y cartas'], ['estados', 'Estados'], ['razas', 'Razas'], ['figuras', 'Figuras'], ['equipo', 'Equipo'], ['efectos', 'Efectos'], ['sonidos', 'Sonidos'], ['mapas', 'Mapas']].map(([id, s]) => `<a href="#${id}">${s}</a>`).join('')}<a href="/catalogo/index.html">Archivo de AO</a><a href="/">Volver al juego</a></nav>
+  <nav class="indice">${[['jugar', 'Cómo se juega'], ['clases', 'Clases y cartas'], ['estados', 'Estados'], ['razas', 'Razas'], ['figuras', 'Figuras'], ['equipo', 'Equipo'], ['efectos', 'Efectos'], ['sonidos', 'Sonidos'], ['mapas', 'Mapas'], ['creditos', 'Créditos']].map(([id, s]) => `<a href="#${id}">${s}</a>`).join('')}<a href="/catalogo/index.html">Archivo de AO</a><a href="/">Volver al juego</a></nav>
 
   <h2 id="jugar">Cómo se juega</h2>
   <ol class="pasos">
@@ -58,6 +58,16 @@ async function main() {
   <table class="wtabla"><tr><th>Raza</th><th>Vida</th><th>Velocidad</th><th>Rasgo</th></tr>
   ${(Object.keys(E.RACES) as E.RaceId[]).map((r) => `<tr><td>${E.RACES[r].n}${E.CLASS_IDS.some((k) => raceOf(k) === r) ? '' : ' <small>(próximamente)</small>'}</td><td>${E.raceHp(R, r)}</td><td>${E.RACES[r].spd}</td><td>${E.RACES[r].trait}</td></tr>`).join('')}</table>
   <p><small>Velocidad de clase: ${E.CLASS_IDS.filter((x) => E.CLASSES[x].speed).map((x) => `${E.CLASSES[x].n} ${E.CLASSES[x].speed! > 0 ? '+' : ''}${E.CLASSES[x].speed}`).join(', ')}.</small></p>
+
+  <h2 id="creditos">Créditos</h2>
+  <ul>
+    <li><b>Argentum Online</b> es de <b>Noland Studios</b>. Mazo de Nix usa recursos de Argentum Online con una licencia comunitaria no comercial de Noland Studios (registro AO-NC-000001).</li>
+    <li>Mazo de Nix no es un juego oficial de Argentum Online, y Noland Studios no lo respalda.</li>
+    <li>Parte de los gráficos, sonidos y mapas todavía sale de <a href="https://github.com/ao-libre" target="_blank" rel="noopener">Argentum Online Libre</a> y de <a href="https://github.com/dcatanzaro/aoweb" target="_blank" rel="noopener">aoweb</a> (con permiso de Damián Catanzaro). <a href="/Creditos-AO.txt">Créditos de AO Libre</a>.</li>
+    <li>El sonido de Apocalipsis está recortado de un video de FuriusAO, con su permiso.</li>
+    <li>Argentum Online fue creado por Pablo Márquez (Gulfas Morgolock).</li>
+    <li>El código de Mazo de Nix es AGPL-3.0. El arte y el sonido de Argentum Online no, y no se pueden usar fuera de este juego.</li>
+  </ul>
   </section>`;
 }
 main();

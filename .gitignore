@@ -7,3 +7,9 @@ arte-nuevo/
 # videos para redes (se arman con tools/video/grabar.cjs)
 compartir/
 tools/video/
+
+# licencia de Noland: paquete de recursos, lo extraído y certificado (no se publican, sección 3)
+ao1-classic-curated-*.zip
+AO-NC-*.pdf
+noland/
+assets/musica/

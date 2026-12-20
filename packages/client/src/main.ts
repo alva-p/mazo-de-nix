@@ -381,10 +381,10 @@ async function recibir(m: { t: string; [k: string]: any }) {
 const sinPartida = { rules: E.RULES } as E.State; // para leer cartas fuera de una partida
 const MANO = ['descarga', 'tajo', 'apocalipsis', 'curarHeridas', 'flechaElfica'];
 const carta = (id: string, attrs = '', tag = 'div') => { const d = E.cardOf(sinPartida, id); return `<${tag} class="card s-${d.school} r-${d.rar}" ${attrs}>${cardFace(d, d.cost, '', E.SCHOOLS[d.school].n)}</${tag}>`; };
-const creditos = `<p class="credits">Gráficos y sonidos de <a href="https://github.com/ao-libre" target="_blank" rel="noopener">Argentum Online Libre</a> (AGPL-3.0). <a href="/wiki.html">Wiki: reglas, cartas, arte y sonidos</a>.</p>`;
+const creditos = `<p class="credits">Arte y sonido de Argentum Online, de Noland Studios, con licencia comunitaria no comercial. No es un juego oficial. <a href="/wiki.html#creditos">Créditos</a> · <a href="/wiki.html">Wiki: reglas, cartas, arte y sonidos</a>.</p>`;
 function portada() {
   app.innerHTML = `<section class="portada" style="--bg:url(/${M.maps.find((m) => m.id === 'nix')?.background})">
-    <h1>Mazo de Nix</h1><p class="lema">Argentum Online, en cartas.</p>
+    <h1>Mazo de Nix</h1><p class="lema">Cartas de Ullathorpe.</p>
     <div class="abanico" aria-hidden="true">${MANO.map((id, i) => `<span style="--i:${i - (MANO.length - 1) / 2}">${carta(id)}</span>`).join('')}</div>
     <div class="row"><button class="primary big" data-modo="bot">Jugar contra la máquina</button>${SERVIDOR ? '<button class="big" data-modo="amigo">Jugar con un amigo</button>' : ''}</div>
     <p class="sub">Tres héroes · cada uno con sus cartas · todos juegan a la vez · <a href="/wiki.html">reglas</a></p>
