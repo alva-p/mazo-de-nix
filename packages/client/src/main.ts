@@ -73,6 +73,34 @@ async function animFig(id: string, slots: Slot[], ms = 65) {
   const el = heroEl(id)?.querySelector<HTMLElement>('.fig > i'), h = S && E.hero(S, id), [g, v] = h ? [heroGear(h), viewOf(h)] : verFig[id];
   if (el && !reduced) await animLayers(el, g, v, slots, ms);
 }
+// música de zona: sale del paquete de Noland (licencia AO-NC-000001), que no va a git; `npm run musica` la copia a assets/musica.
+// Sin esos archivos (la versión que arma Vercel desde git) el juego sigue callado.
+// El tema sale del leame.txt de los MIDI del paquete (n.º de MIDI en el comentario). Los ost_N del paquete van con otra numeración:
+// cada MIDI se emparejó con su OGG comparando croma. Inferno y cementerio no tienen tema propio en la lista y usan el más parecido.
+const TEMAS: Record<string, string> = {
+  portada: 'ost_1', // 6 Intro
+  seleccion: 'ost_21', // 2 Creación de personajes
+  ullathorpe: 'ost_2', // 4 Ullathorpe
+  nix: 'ost_3', // 5 Nix
+  muelle: 'ost_5', // 12 Banderbill norte (AO Libre le pone el mismo al mapa 61)
+  catacumbas: 'ost_15', minas: 'ost_15', // 9 Catacumbas (AO Libre usa el mismo en las minas)
+  veriil: 'ost_14', // 18 Dungeon Veril
+  inferno: 'ost_11', // 1 cueva de los golems en la zona de lava
+  cementerio: 'ost_16', // 14 Prisión / DD (AO Libre usa una versión de Evanescence que el paquete no trae)
+};
+let temaAhora = 'portada';
+let volMus = Number(localStorage.getItem('te-musica') ?? .3);
+const musica = new Audio(); musica.loop = true; musica.onerror = () => musica.removeAttribute('src');
+function tema(id: string) {
+  temaAhora = id;
+  const src = `/musica/${TEMAS[id] ?? TEMAS.portada}.ogg`;
+  if (!musica.src.endsWith(src)) musica.src = src;
+  musica.volume = volMus;
+  if (!volMus) musica.pause(); else if (musica.paused) musica.play().catch(() => {});
+}
+// el navegador no deja sonar nada antes del primer toque: ahí arranca
+addEventListener('pointerdown', () => { if (volMus && musica.paused && musica.getAttribute('src')) musica.play().catch(() => {}); });
+const volMusHTML = () => `<label class="vol">Música <input id="volmus" type="range" min="0" max="1" step="0.05" value="${volMus}"></label>`;
 function playSound(src?: string) {
   if (!src || !vol) return;
   const a = new Audio(src); a.volume = vol; a.play().catch(() => {});
@@ -390,11 +418,12 @@ function portada() {
     <div class="row"><button class="primary big" data-modo="bot">Jugar contra la máquina</button>${SERVIDOR ? '<button class="big" data-modo="amigo">Jugar con un amigo</button>' : ''}</div>
     <p class="sub">Tres héroes · cada uno con sus cartas · todos juegan a la vez · <a href="/wiki.html">reglas</a></p>
     <div class="fila" aria-hidden="true">${E.CLASS_IDS.map((id, i) => figure(gearOf(id), 'front', i, 1.8)).join('')}</div>
-    ${creditos}
+    ${volMusHTML()}${creditos}
   </section>`;
+  tema('portada');
 }
 function selectScreen() {
-  S = null; vence = 0; online?.es.close(); online = null; rpsBox?.remove(); rpsBox = null; ME = 'p'; BOT = 'e';
+  S = null; vence = 0; online?.es.close(); online = null; rpsBox?.remove(); rpsBox = null; ME = 'p'; BOT = 'e'; tema('seleccion');
   app.innerHTML = `<section class="select">
     <button class="volver" data-inicio>‹ Inicio</button><h1>Mazo de Nix</h1><p>Elegí tres héroes para tu compañía. Tocá <b>?</b> para ver sus cartas.</p>
     <div class="picks">${E.CLASS_IDS.map((id) => {
@@ -528,13 +557,14 @@ function render() {
   const mine = (simul() || S.turn === ME) && !busy && !S.over;
   const mana = P.mana - (simul() ? E.planCost(S, ME, planned) : 0);
   const antes = new Map([...app.querySelectorAll<HTMLElement>('.hand [data-uid]')].map((el) => [el.dataset.uid, getComputedStyle(el).transform]));
+  tema(field.id);
   app.innerHTML = `<div class="board" style="--bg:url(/${field.background})">
     <header class="top">
       <div class="izq"><span class="round">Ronda <b>${S.round}</b>${S.rules.bleedFrom && S.round >= S.rules.bleedFrom ? ' <em>Sangrado</em>' : ''}</span>
       <span class="turn ${mine ? 'mine' : ''}">${S.over ? 'Fin' : simul() ? (busy ? 'Se juega la ronda' : 'Elegí tus cartas') : S.turn === ME ? 'Tu turno' : 'Turno del rival'}${vence && !S.over ? ` <b class="reloj" title="Si se termina el tiempo, el turno pasa solo">${relojTxt()}</b>` : ''}</span></div>
       ${simul() && S.order.length ? ordenHTML() : '<span></span>'}
       <div class="der"><span class="foeinfo">Rival: ${F.hand.length} en mano · ${F.deck.length} en mazo${F.prepared.length ? ` · ${'<span class="facedown"></span>'.repeat(F.prepared.length)} preparadas` : ''}</span>
-      <label class="vol">Sonido <input id="vol" type="range" min="0" max="1" step="0.05" value="${vol}"></label>
+      <label class="vol">Sonido <input id="vol" type="range" min="0" max="1" step="0.05" value="${vol}"></label>${volMusHTML()}
       <button id="quit">Salir</button></div>
     </header>
     <div class="field">
@@ -650,6 +680,7 @@ app.addEventListener('click', (ev) => {
 app.addEventListener('change', (ev) => {
   const t = ev.target as HTMLInputElement;
   if (t.id === 'vol') { vol = Number(t.value); localStorage.setItem('te-volumen', t.value); playSound(M.sounds.swing); }
+  if (t.id === 'volmus') { volMus = Number(t.value); localStorage.setItem('te-musica', t.value); tema(temaAhora); }
 });
 app.addEventListener('submit', (ev) => {
   ev.preventDefault();

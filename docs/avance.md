@@ -180,4 +180,4 @@ http://localhost:5173/wiki.html tiene todo junto: reglas, clases y cartas, estad
 ## Licencias
 - Gráficos y sonidos de **Argentum Online Libre** y **aoweb**. Damián Catanzaro confirmó que los gráficos son libres, y AO Libre se publica bajo AGPL-3.0. Ver `assets/Creditos-AO.txt` y `LICENSE`.
 - **Sonido de Apocalipsis**: recortado de un video de YouTube de FuriusAO. Tenemos su permiso para usarlo (15/12/2026).
-- **No se usan** los recursos de Noland Studios (`ao-org/Recursos`, CC BY-NC-ND).
+- **Noland Studios**: licencia comunitaria no comercial (registro AO-NC-000001, aceptada 18/12/2026) para el paquete `ao1-classic-curated-2026.12.16`. El paquete y el certificado no van a git. Del paquete se usa la música de zona: `npm run musica` copia 9 OGG a `assets/musica/` (también fuera de git). Sin esos archivos el juego anda callado.

@@ -11,7 +11,8 @@
     "typecheck": "tsc -p tsconfig.json",
     "sim": "tsx packages/sim/src/sim.ts",
     "mesa": "tsx packages/sim/src/mesa.ts",
-    "dev": "npm run dev -w @te/client"
+    "dev": "npm run dev -w @te/client",
+    "musica": "unzip -o -j ao1-classic-curated-*.zip collection/licence.txt collection/OGG/ost_1.ogg collection/OGG/ost_2.ogg collection/OGG/ost_3.ogg collection/OGG/ost_5.ogg collection/OGG/ost_11.ogg collection/OGG/ost_14.ogg collection/OGG/ost_15.ogg collection/OGG/ost_16.ogg collection/OGG/ost_21.ogg -d assets/musica"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
