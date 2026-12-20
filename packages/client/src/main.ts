@@ -534,8 +534,11 @@ function apunta(id: string | null | undefined) {
   return `<span class="apunta ${h.side === ME ? 'you' : 'foe'}" title="Va a ${heroName(id)}">${figure(heroGear(h), 'front', 0, .7)}<small>${heroName(id)}</small></span>`;
 }
 function cardHTML(c: E.CardInst) {
-  const card = E.cardOf(S!, c.card), h = E.hero(S!, c.owner), cost = E.effCost(S!, c, h);
+  const card = E.cardOf(S!, c.card), h = E.hero(S!, c.owner);
   const n = planned.findIndex((p) => p.uid === c.uid) + 1;
+  // a la vez: lo que suma al plan (la rebaja del gnomo es para una sola carta de Arcana por ronda, no para todas)
+  const antes = n ? planned.slice(0, n - 1) : planned;
+  const cost = simul() ? E.planCost(S!, ME, [...antes, { uid: c.uid, target: null }]) - E.planCost(S!, ME, antes) : E.effCost(S!, c, h);
   const why = busy ? 'Esperá tu turno' : simul() ? (n ? null : planWhy(c)) : E.whyNot(S!, ME, c);
   const owner = figure(h.side === ME ? gearOf(h.cls) : M.heroes[h.cls].default, 'front', 0, .8);
   return `<button class="card s-${card.school} r-${card.rar}${selected === c.uid ? ' sel' : ''}${n ? ' jugada' : ''}${why ? ' off' : ''}" data-uid="${c.uid}" aria-disabled="${!!why}" aria-pressed="${!!n}" title="${n ? 'Elegida: tocala para sacarla' : why ?? E.CLASSES[h.cls].n}">
