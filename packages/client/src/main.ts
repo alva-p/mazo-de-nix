@@ -7,7 +7,12 @@ import { type MapInfo, animLayers, cardArt, cardFace, figure, M, setManifest, ty
 let ME: E.Side = 'p', BOT: E.Side = 'e'; // en el 1 contra 1, el que se une a la sala juega del lado e
 const app = document.getElementById('app')!, fxLayer = document.getElementById('fx')!, toastEl = document.getElementById('toast')!;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
+// velocidad de la mesa (×1 o ×2): escala las esperas, los cuadros de las figuras y todo lo que se anima con el.animate.
+// Lo que es animación de CSS (respirar, hover, los números que flotan) queda igual, para que se siga leyendo.
+let vel = Number(localStorage.getItem('te-vel')) === 2 ? 2 : 1;
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, reduced ? 0 : ms / vel));
+const animar = Element.prototype.animate; // ponytail: un solo lugar en vez de tocar cada .animate(); afecta a todo main.ts
+Element.prototype.animate = function (this: Element, ...a: Parameters<Element['animate']>) { const x = animar.apply(this, a); x.playbackRate = vel; return x; };
 
 let S: E.State | null = null;
 let botRand: () => number;
@@ -71,7 +76,7 @@ const heroSprite = (h: E.Hero) => figure(heroGear(h), viewOf(h), Number(h.id.sli
 // pasa por los cuadros de las piezas pedidas de un héroe y vuelve al cuadro quieto
 async function animFig(id: string, slots: Slot[], ms = 65) {
   const el = heroEl(id)?.querySelector<HTMLElement>('.fig > i'), h = S && E.hero(S, id), [g, v] = h ? [heroGear(h), viewOf(h)] : verFig[id];
-  if (el && !reduced) await animLayers(el, g, v, slots, ms);
+  if (el && !reduced) await animLayers(el, g, v, slots, ms / vel);
 }
 // música de zona: sale del paquete de Noland (licencia AO-NC-000001), que no va a git; `npm run musica` la copia a assets/musica.
 // Sin esos archivos (la versión que arma Vercel desde git) el juego sigue callado.
@@ -143,10 +148,10 @@ async function shoot(from: string, to: string) {
 }
 const heroEl = (id: string) => app.querySelector<HTMLElement>(`[data-id="${id}"]`);
 // golpe cuerpo a cuerpo: el héroe se lanza hacia el objetivo, tajo y sonido de impacto, y vuelve a su lugar
-async function lunge(from: string, to: string, hit: string | undefined, missed: boolean) {
+async function lunge(from: string, to: string, hit: string | undefined, missed: boolean, onHit = () => {}) {
   const el = heroEl(from), fig = el?.querySelector<HTMLElement>('.fig'), tg = heroEl(to)?.querySelector<HTMLElement>('.fig');
   playSound(M.sounds.swing);
-  if (!el || !fig || !tg || reduced) { if (!missed) playSound(hit); return; }
+  if (!el || !fig || !tg || reduced) { if (!missed) playSound(hit); onHit(); return; }
   const a = fig.getBoundingClientRect(), b = tg.getBoundingClientRect();
   const dx = (b.left - a.left) * .72, dy = (b.top - a.top) * .72;
   // en tierra camina; desde el agua la barca se acerca un tercio (así no se sube a la costa) y el héroe salta el resto
@@ -161,6 +166,7 @@ async function lunge(from: string, to: string, hit: string | undefined, missed: 
   const swing = animFig(from, ['arma', 'escudo'], 55);
   await sleep(140);
   if (!missed) { playSound(hit); slash(to); }
+  onHit();
   await swing;
   await Promise.all([animFig(from, walk, 56), ...sail(0, { duration: 280, easing: 'ease-out', fill: 'forwards' }),
     fig.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: `translate(${dx * .5}px,${dy * .5 + hop}px)`, offset: .5 }, { transform: 'none' }], { duration: 280, easing: 'ease-out', fill: 'forwards' }).finished]);
@@ -218,18 +224,22 @@ async function animate(ev: E.GameEvent[]) {
     playSound(a?.sound);
     await (a?.fx ? playFx(a.fx, trig.on, trig.on) : sleep(500));
   }
+  // los números salen cuando pega (a mitad del golpe o al empezar el efecto), no después de todo
+  let k = 0;
+  const numeros = () => { if (!k) k = floats(ev); };
   if (cast && !cast.fizzle) {
     heroEl(cast.hero)?.classList.add('acting');
     const a = M.cards[cast.card] ?? { art: {} };
-    if (a.melee && cast.target) await lunge(cast.hero, cast.target, M.sounds[ev.some((e) => e.t === 'hit' && e.block) ? 'escudo' : a.hit ?? 'impacto'], ev.some((e) => e.t === 'miss'));
+    if (a.melee && cast.target) await lunge(cast.hero, cast.target, M.sounds[ev.some((e) => e.t === 'hit' && e.block) ? 'escudo' : a.hit ?? 'impacto'], ev.some((e) => e.t === 'miss'), numeros);
     else await castPose(cast.hero);
     if (a.proyectil && cast.target) await shoot(cast.hero, cast.target);
     if (!a.melee && E.cardOf(S!, cast.card).school === 'arcana' && M.fx.carga) await playFx('carga', cast.hero);
     playSound(a.sound);
     if (a.fx) {
       if (a.shake && !reduced) app.querySelector('.board')?.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(-6px,3px)' }, { transform: 'translate(5px,-4px)' }, { transform: 'translate(-3px,2px)' }, { transform: 'translate(0,0)' }], { duration: 500, delay: 450, iterations: 2 });
-      await Promise.all(fxTargets(a.on, cast, ev).map((id) => playFx(a.fx!, id, cast.hero, a.tint)));
-    } else if (!a.melee) await sleep(350);
+      const fx = Promise.all(fxTargets(a.on, cast, ev).map((id) => playFx(a.fx!, id, cast.hero, a.tint)));
+      await sleep(180); numeros(); await fx;
+    } else if (!a.melee) { numeros(); await sleep(350); }
     // crítico que pega: la línea roja y otro sonido encima del golpe
     if (cast.crit && cast.target && ev.some((e) => e.t === 'hit' && e.id === cast.target)) { playSound(M.sounds.sacarArma); await playFx('critico', cast.target, cast.hero); }
   }
@@ -246,6 +256,11 @@ async function animate(ev: E.GameEvent[]) {
   await Promise.all([...marks.values()].map(([k, id]) => playFx(k, id!, cast?.hero)));
   if (ev.some((e) => e.t === 'ghost' || e.t === 'out')) playSound(M.sounds.muerte);
   render();
+  if (k) await sleep(150); // ya se están leyendo desde el golpe
+  else if ((k = floats(ev))) await sleep(450);
+}
+// los números y avisos que flotan sobre los héroes; devuelve cuántos eventos pasó (0 = no había nada)
+function floats(ev: E.GameEvent[]) {
   let k = 0;
   for (const e of ev) {
     const d = (k++) * 90;
@@ -261,7 +276,7 @@ async function animate(ev: E.GameEvent[]) {
     else if (e.t === 'prepare') float(e.hero, 'Preparada', 'info', d);
     else if (e.t === 'trigger') float(e.on, cardName(e.card), 'info', d);
   }
-  if (k) await sleep(450);
+  return k;
 }
 
 // ---------- flujo ----------
@@ -511,13 +526,19 @@ function heroHTML(h: E.Hero, targets: string[]) {
     <span class="hp">${h.state === 'ghost' ? `Fantasma · ${souls(h.ghost)}` : h.state === 'out' ? 'Fuera' : `${h.hp}/${h.max}`}</span>
     <span class="chips">${chips}</span></span></button>`;
 }
+// en una carta elegida: a quién va (cara del objetivo y su nombre), para no perderlo al armar varias
+function apunta(id: string | null | undefined) {
+  if (!id) return '';
+  const h = E.hero(S!, id);
+  return `<span class="apunta ${h.side === ME ? 'you' : 'foe'}" title="Va a ${heroName(id)}">${figure(heroGear(h), 'front', 0, .7)}<small>${heroName(id)}</small></span>`;
+}
 function cardHTML(c: E.CardInst) {
   const card = E.cardOf(S!, c.card), h = E.hero(S!, c.owner), cost = E.effCost(S!, c, h);
   const n = planned.findIndex((p) => p.uid === c.uid) + 1;
   const why = busy ? 'Esperá tu turno' : simul() ? (n ? null : planWhy(c)) : E.whyNot(S!, ME, c);
   const owner = figure(h.side === ME ? gearOf(h.cls) : M.heroes[h.cls].default, 'front', 0, .8);
   return `<button class="card s-${card.school} r-${card.rar}${selected === c.uid ? ' sel' : ''}${n ? ' jugada' : ''}${why ? ' off' : ''}" data-uid="${c.uid}" aria-disabled="${!!why}" aria-pressed="${!!n}" title="${n ? 'Elegida: tocala para sacarla' : why ?? E.CLASSES[h.cls].n}">
-    ${cardFace(card, cost, owner, E.SCHOOLS[card.school].n)}${n ? `<span class="nro">${n}</span>` : ''}</button>`;
+    ${cardFace(card, cost, owner, E.SCHOOLS[card.school].n)}${n ? `<span class="nro">${n}</span>${apunta(planned[n - 1].target)}` : ''}</button>`;
 }
 // la mano agrupada por héroe, en el orden del equipo
 const handHTML = (P: E.SideState) => P.heroes.map((h) => {
@@ -565,6 +586,7 @@ function render() {
       ${simul() && S.order.length ? ordenHTML() : '<span></span>'}
       <div class="der"><span class="foeinfo">Rival: ${F.hand.length} en mano · ${F.deck.length} en mazo${F.prepared.length ? ` · ${'<span class="facedown"></span>'.repeat(F.prepared.length)} preparadas` : ''}</span>
       <label class="vol">Sonido <input id="vol" type="range" min="0" max="1" step="0.05" value="${vol}"></label>${volMusHTML()}
+      <button id="vel" title="Velocidad de la animación" aria-label="Velocidad de la animación: ×${vel}">×${vel}</button>
       <button id="quit">Salir</button></div>
     </header>
     <div class="field">
@@ -610,6 +632,8 @@ addEventListener('resize', () => { if (S && !busy) render(); });
 // ---------- entrada ----------
 app.addEventListener('click', (ev) => {
   const t = ev.target as HTMLElement;
+  const vb = t.closest<HTMLElement>('#vel');
+  if (vb) { vel = vel === 1 ? 2 : 1; localStorage.setItem('te-vel', String(vel)); vb.textContent = '×' + vel; vb.ariaLabel = `Velocidad de la animación: ×${vel}`; return; }
   const ed = t.closest<HTMLElement>('[data-edit]');
   if (ed) { editing = ed.dataset.edit!; return selectScreen(); }
   const md = t.closest<HTMLElement>('[data-modo]');
